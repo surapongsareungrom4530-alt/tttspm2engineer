@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TORAY TEXTILE (THAILAND) — SPM2 LAYOUT (UPDATE 2026)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Sarabun & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            toray: {
+              DEFAULT: '#004691',
+              dark: '#00326a',
+              light: '#e8f0fa',
+              accent: '#0066cc'
+            }
+          },
+          fontFamily: {
+            sans: ['Sarabun', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Sarabun', 'Inter', sans-serif;
+      overscroll-behavior: none;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Hotspot Pin Pulse Animation */
+    @keyframes pinPulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    .pin-pulse::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: inherit;
+      z-index: -1;
+      animation: pinPulse 2.2s infinite;
+    }
+    /* Focus Highlight Animation */
+    @keyframes highlightRing {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 70, 145, 0.7); }
+      50% { transform: scale(1.35); box-shadow: 0 0 0 12px rgba(0, 70, 145, 0); }
+    }
+    .pin-highlight {
+      animation: highlightRing 0.9s ease-in-out 2;
+      z-index: 40 !important;
+    }
+    /* Canvas Grid Pattern */
+    .canvas-bg {
+      background-color: #eef2f6;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .cursor-crosshair-edit {
+      cursor: crosshair;
+    }
+    .cursor-grab-pan {
+      cursor: grab;
+    }
+    .cursor-grab-pan:active {
+      cursor: grabbing;
+    }
+    /* Factory Announcement Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+    .marquee-track {
+      display: inline-block;
+      white-space: nowrap;
+      padding-left: 100%;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 h-screen flex flex-col overflow-hidden select-none">
+
+  <!-- HEADER -->
+  <header class="bg-toray text-white shadow-md z-30 shrink-0">
+    <div class="px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="toggleSidebarBtn" title="เปิด/ปิดแถบรายการ" class="p-2 rounded-lg hover:bg-white/10 transition-colors lg:hidden">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div class="bg-white text-toray font-extrabold px-2.5 py-1 rounded tracking-wider text-sm sm:text-base shadow-sm shrink-0 italic">
+          'TORAY'
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base md:text-lg font-bold leading-tight truncate">
+            TORAY TEXTILE (THAILAND) — SPM2 LAYOUT <span class="font-normal text-blue-200 text-xs sm:text-sm">(UPDATE 2026)</span>
+          </h1>
+          <p class="text-[11px] text-blue-100/90 hidden sm:block">แผนผังโรงงานแบบโต้ตอบ (Interactive Factory Layout & Hotspot Link Map)</p>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Firebase Connection Status Badge -->
+        <div id="dbStatusBadge" class="flex items-center gap-1.5 bg-white/10 border border-white/20 px-2.5 py-1 rounded-full text-[11px] font-medium text-blue-100" title="สถานะการเชื่อมต่อฐานข้อมูล Firebase">
+          <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="dbStatusText">กำลังเชื่อมต่อ...</span>
+        </div>
+
+        <!-- Settings Button (shown when user has any edit/upload/admin permission) -->
+        <button id="openSettingsBtn" class="hidden items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/25 text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-colors" title="ตั้งค่าระบบ แผนผัง และผู้ใช้งาน">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>ตั้งค่า</span>
+        </button>
+
+        <!-- Auth Button / Profile -->
+        <div class="flex items-center gap-1.5 pl-1 border-l border-white/20">
+          <button id="openLoginBtn" class="flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-amber-950 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>เข้าสู่ระบบ</span>
+          </button>
+          <div id="userProfileBar" class="hidden items-center gap-2 bg-white/15 border border-white/25 px-2.5 py-1 rounded-xl">
+            <div class="w-6 h-6 rounded-full bg-white text-toray flex items-center justify-center font-bold text-xs shrink-0" id="userAvatarLetter">A</div>
+            <div class="leading-tight hidden sm:block">
+              <div id="userDisplayName" class="text-xs font-bold text-white truncate max-w-[100px]">admin</div>
+              <div id="userRoleBadge" class="text-[10px] text-blue-100">Admin</div>
+            </div>
+            <button id="logoutBtn" title="ออกจากระบบ" class="p-1 rounded-lg hover:bg-white/20 text-blue-100 hover:text-white transition">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Mode Banner -->
+    <div id="editModeBanner" class="hidden bg-amber-400 text-amber-950 text-xs sm:text-sm font-medium px-4 py-1.5 flex items-center justify-between gap-2 shadow-inner">
+      <div class="flex items-center gap-2">
+        <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
+        <span id="editModeBannerText"><strong>โหมดแก้ไข:</strong> คลิกบนพื้นที่แผนผังเพื่อปักหมุดใหม่ • ลากหมุดเพื่อย้ายตำแหน่ง • คลิกหมุดเดิมเพื่อแก้ไข/ลบ</span>
+      </div>
+      <button id="quickDoneEditBtn" class="underline font-bold hover:text-black shrink-0">เสร็จสิ้น</button>
+    </div>
+
+    <!-- Factory Announcement Ticker (22px Bold Scrolling) -->
+    <div class="bg-toray-dark border-t border-white/15 overflow-hidden py-1.5 flex items-center">
+      <div class="bg-amber-400 text-amber-950 px-3 py-0.5 text-xs font-bold rounded-r-full flex items-center gap-1.5 shrink-0 z-10 shadow-sm">
+        <i data-lucide="megaphone" class="w-4 h-4"></i>
+        <span>ประกาศ</span>
+      </div>
+      <div class="marquee-wrapper flex-1 overflow-hidden">
+        <div id="announcementText" class="marquee-track text-white font-bold text-[22px] leading-snug tracking-wide">
+          📢 ประกาศจากโรงงาน TORAY TEXTILE (THAILAND) SPM2: ขอความร่วมมือทุกหน่วยงานตรวจสอบความปลอดภัยและปฏิบัติตามมาตรฐาน 5ส. อย่างเคร่งครัด เพื่อความปลอดภัยสูงสุดในการทำงาน
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex flex-1 min-h-0 relative overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="w-80 max-w-[85vw] bg-white border-r border-slate-200 flex flex-col shrink-0 z-20 transition-transform duration-300 absolute inset-y-0 left-0 lg:static -translate-x-full lg:translate-x-0 shadow-xl lg:shadow-none">
+      <!-- Search & Filter -->
+      <div class="p-3.5 border-b border-slate-100 space-y-2.5 bg-slate-50/70">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
+            <i data-lucide="list-filter" class="w-4 h-4 text-toray"></i>
+            รายการจุด / ลิงก์ (<span id="pinCount">0</span>)
+          </h2>
+          <button id="closeSidebarBtn" class="lg:hidden p-1 text-slate-400 hover:text-slate-600 rounded">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="searchInput" type="text" placeholder="ค้นหาชื่อจุด, โซน, หรือคำอธิบาย..." class="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-toray/30 focus:border-toray transition" />
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="categoryFilters">
+          <!-- Category pills generated by JS -->
+        </div>
+      </div>
+
+      <!-- Pin List -->
+      <div id="pinList" class="flex-1 overflow-y-auto p-3 space-y-2">
+        <!-- Items generated by JS -->
+      </div>
+
+      <!-- Data Tools (Import / Export / Reset Layout) -->
+      <div class="p-3 border-t border-slate-200 bg-slate-50 space-y-2">
+        <div class="grid grid-cols-2 gap-2">
+          <button id="exportJsonBtn" class="flex items-center justify-center gap-1.5 px-2.5 py-2 bg-white hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-toray"></i>
+            Export JSON
+          </button>
+          <label for="importJsonInput" class="cursor-pointer flex items-center justify-center gap-1.5 px-2.5 py-2 bg-white hover:bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 transition">
+            <i data-lucide="upload" class="w-3.5 h-3.5 text-toray"></i>
+            Import JSON
+          </label>
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-slate-500 px-1 pt-0.5">
+          <span id="layoutSourceLabel" class="truncate">พื้นหลัง: ผังจำลอง SVG</span>
+          <button id="resetBgBtn" class="text-toray hover:underline hidden shrink-0 ml-2">ใช้ผังจำลอง</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Sidebar Backdrop (Mobile) -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/40 z-10 hidden lg:hidden"></div>
+
+    <!-- MAP VIEWPORT -->
+    <main id="mapViewport" class="flex-1 relative overflow-hidden canvas-bg cursor-grab-pan touch-none">
+      <!-- Drag-and-drop image overlay -->
+      <div id="dropOverlay" class="hidden absolute inset-0 z-50 bg-toray/85 backdrop-blur-sm flex flex-col items-center justify-center text-white border-4 border-dashed border-white/70 m-3 rounded-2xl pointer-events-none">
+        <i data-lucide="image-plus" class="w-16 h-16 mb-3 animate-bounce"></i>
+        <p class="text-xl font-bold">วางรูปภาพแผนผังที่นี่</p>
+        <p class="text-sm text-blue-100 mt-1">รองรับไฟล์ PNG, JPG, WEBP หรือ SVG</p>
+      </div>
+
+      <!-- Transformable Map Stage -->
+      <div id="mapStage" class="origin-top-left will-change-transform relative inline-block shadow-2xl rounded-lg bg-white" style="transform: translate(0px, 0px) scale(1);">
+        <!-- Layout Image / SVG Container -->
+        <div id="layoutContainer" class="relative w-[1280px] h-[640px] bg-white rounded-lg overflow-hidden border border-slate-300">
+          <!-- Default SVG Factory Layout (Rendered by JS if no custom image) -->
+          <img id="customLayoutImg" class="hidden w-full h-full object-contain pointer-events-none select-none" alt="Factory Layout" />
+          <div id="defaultSvgContainer" class="w-full h-full pointer-events-none select-none"></div>
+
+          <!-- Hotspots Layer -->
+          <div id="hotspotsLayer" class="absolute inset-0"></div>
+        </div>
+      </div>
+
+      <!-- Bottom-Right Floating Zoom Controls -->
+      <div class="absolute bottom-4 right-4 z-20 flex flex-col gap-1.5 bg-white/95 backdrop-blur border border-slate-200 p-1.5 rounded-2xl shadow-lg">
+        <button id="zoomInBtn" title="ขยาย (Zoom In)" class="p-2 rounded-xl hover:bg-slate-100 text-slate-700 transition">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+        </button>
+        <div id="zoomLevelText" class="text-[11px] font-bold text-center text-toray py-0.5 select-none">100%</div>
+        <button id="zoomOutBtn" title="ย่อ (Zoom Out)" class="p-2 rounded-xl hover:bg-slate-100 text-slate-700 transition">
+          <i data-lucide="minus" class="w-4 h-4"></i>
+        </button>
+        <div class="h-px bg-slate-200 mx-1"></div>
+        <button id="resetViewBtn" title="รีเซ็ตมุมมอง (Fit Screen)" class="p-2 rounded-xl hover:bg-slate-100 text-slate-700 transition">
+          <i data-lucide="maximize-2" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Bottom-Left Coordinates & Status Pill -->
+      <div class="absolute bottom-4 left-4 z-20 flex items-center gap-2 bg-white/95 backdrop-blur border border-slate-200 px-3 py-1.5 rounded-full shadow-lg text-xs text-slate-600 font-medium">
+        <i data-lucide="crosshair" class="w-3.5 h-3.5 text-toray"></i>
+        <span id="coordDisplay">X: --%, Y: --%</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD / EDIT HOTSPOT -->
+  <div id="editModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200 animate-[fadeIn_0.15s_ease-out]">
+      <div class="bg-toray text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 id="editModalTitle" class="font-bold text-base flex items-center gap-2">
+          <i data-lucide="map-pin" class="w-5 h-5"></i>
+          เพิ่มจุดเชื่อมโยงใหม่
+        </h3>
+        <button id="closeEditModalBtn" class="p-1 rounded-lg hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="hotspotForm" class="p-5 space-y-4">
+        <input type="hidden" id="pinIdInput" />
+        <div class="grid grid-cols-2 gap-3 text-xs text-slate-500 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+          <div>พิกัด X: <strong id="modalCoordX" class="text-slate-800">0%</strong></div>
+          <div>พิกัด Y: <strong id="modalCoordY" class="text-slate-800">0%</strong></div>
+        </div>
+
+        <div>
+          <label for="pinTitleInput" class="block text-sm font-semibold text-slate-700 mb-1">ชื่อจุด / โซน <span class="text-red-500">*</span></label>
+          <input id="pinTitleInput" type="text" required placeholder="เช่น Main Production, Substation 1, Warehouse A" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-toray/30 focus:border-toray" />
+        </div>
+
+        <div>
+          <label for="pinUrlInput" class="block text-sm font-semibold text-slate-700 mb-1">ลิงก์ปลายทาง (URL)</label>
+          <input id="pinUrlInput" type="url" placeholder="https://example.com/document-or-dashboard" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-toray/30 focus:border-toray" />
+          <p class="text-[11px] text-slate-400 mt-1">เว้นว่างได้หากต้องการแสดงเฉพาะข้อมูลรายละเอียด</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">หมวดหมู่ / สีของหมุด</label>
+          <div id="modalCategoryOptions" class="grid grid-cols-2 gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div>
+          <label for="pinDescInput" class="block text-sm font-semibold text-slate-700 mb-1">คำอธิบายเพิ่มเติม</label>
+          <textarea id="pinDescInput" rows="2" placeholder="รายละเอียดโซน, ผู้รับผิดชอบ, หรือหมายเหตุ..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-toray/30 focus:border-toray resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" id="deletePinBtn" class="hidden flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-red-600 hover:bg-red-50 rounded-xl transition">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            ลบหมุดนี้
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" id="cancelEditBtn" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition">
+              ยกเลิก
+            </button>
+            <button type="submit" class="px-5 py-2 text-sm font-semibold bg-toray hover:bg-toray-dark text-white rounded-xl shadow-sm transition flex items-center gap-1.5">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              บันทึกข้อมูล
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: VIEW HOTSPOT DETAILS -->
+  <div id="viewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden border border-slate-200">
+      <div id="viewModalHeader" class="px-5 py-4 text-white flex items-start justify-between gap-3 bg-toray">
+        <div class="min-w-0">
+          <span id="viewModalCategory" class="inline-block text-[11px] font-semibold uppercase tracking-wide bg-white/20 px-2 py-0.5 rounded-full mb-1">การผลิต</span>
+          <h3 id="viewModalTitle" class="font-bold text-lg leading-snug break-words">Zone Name</h3>
+        </div>
+        <button id="closeViewModalBtn" class="p-1 rounded-lg hover:bg-white/20 transition shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="viewModalDesc" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">คำอธิบาย</p>
+        <div class="flex flex-col gap-1.5 text-xs text-slate-500 bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-100">
+          <div class="flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-toray shrink-0"></i>
+            <span id="viewModalCoords">X: 0%, Y: 0%</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="user-check" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+            <span id="viewModalAudit">สร้างโดย: admin • แก้ไขล่าสุดโดย: admin</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <a id="viewModalLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-toray hover:bg-toray-dark text-white text-sm font-semibold rounded-xl shadow-sm transition">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            เปิดลิงก์ (Open Link)
+          </a>
+          <button id="switchToEditFromViewBtn" class="px-3.5 py-2.5 border border-slate-200 hover:bg-slate-100 text-slate-700 rounded-xl text-sm font-semibold transition" title="แก้ไขจุดนี้">
+            <i data-lucide="pencil" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LOGIN -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden border border-slate-200">
+      <div class="bg-toray text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+            เข้าสู่ระบบจัดการแผนผัง
+          </h3>
+          <p class="text-[11px] text-blue-100 mt-0.5">Toray SPM2 Layout — User Authentication</p>
+        </div>
+        <button id="closeLoginModalBtn" class="p-1 rounded-lg hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="loginForm" class="p-5 space-y-4">
+        <div id="loginErrorMsg" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 px-3 py-2 rounded-xl flex items-center gap-2">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+          <span>ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</span>
+        </div>
+
+        <div>
+          <label for="loginUsername" class="block text-sm font-semibold text-slate-700 mb-1">ชื่อผู้ใช้ (Username)</label>
+          <input id="loginUsername" type="text" required autocomplete="username" placeholder="เช่น admin" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-toray/30 focus:border-toray" />
+        </div>
+
+        <div>
+          <label for="loginPassword" class="block text-sm font-semibold text-slate-700 mb-1">รหัสผ่าน / PIN</label>
+          <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-toray/30 focus:border-toray" />
+        </div>
+
+        <div class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl">
+          💡 ผู้ดูแลระบบเริ่มต้น: <strong>admin</strong> / รหัสผ่าน (PIN): <strong>9921</strong>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" id="cancelLoginBtn" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition">ยกเลิก</button>
+          <button type="submit" class="px-5 py-2 text-sm font-semibold bg-toray hover:bg-toray-dark text-white rounded-xl shadow-sm transition flex items-center gap-1.5">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            เข้าสู่ระบบ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS & USER MANAGEMENT (RBAC) -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/55 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="bg-toray text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <i data-lucide="settings" class="w-5 h-5"></i>
+            ตั้งค่าระบบ (แผนผัง, ปักหมุด และจัดการผู้ใช้)
+          </h3>
+          <p class="text-[11px] text-blue-100">จัดการโหมดแก้ไข อัปโหลดรูป Layout เพิ่มจุด และกำหนดสิทธิ์ผู้ใช้งาน</p>
+        </div>
+        <button id="closeSettingsModalBtn" class="p-1 rounded-lg hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Quick Controls Bar: Mode Toggle & Upload Layout -->
+      <div class="bg-slate-50 border-b border-slate-200 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-slate-600 mr-1">โหมดการทำงาน:</span>
+          <div id="modeToggleGroup" class="bg-slate-200/80 p-1 rounded-xl flex items-center border border-slate-300/60">
+            <button id="modeViewBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-toray shadow-sm">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>โหมดดู</span>
+            </button>
+            <button id="modeEditBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+              <i data-lucide="map-pin-plus" class="w-3.5 h-3.5"></i>
+              <span>โหมดแก้ไข/ปักหมุด</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label id="uploadLayoutLabel" for="layoutUploadInput" class="cursor-pointer flex items-center gap-1.5 bg-toray hover:bg-toray-dark text-white px-3 py-1.5 rounded-xl text-xs font-semibold shadow-sm transition-colors" title="อัปโหลดรูปแผนผังจริง (PNG, JPG)">
+            <i data-lucide="image-up" class="w-4 h-4"></i>
+            <span>อัปโหลดรูป Layout</span>
+          </label>
+          <input id="layoutUploadInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" />
+        </div>
+      </div>
+
+      <div id="userManagementSection" class="flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: User List -->
+        <div class="lg:col-span-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-slate-700">รายชื่อผู้ใช้งานทั้งหมด (<span id="userCountLabel">0</span>)</h4>
+            <button id="newUserBtn" class="text-xs font-semibold bg-toray-light text-toray hover:bg-blue-100 px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+              เพิ่มผู้ใช้ใหม่
+            </button>
+          </div>
+          <div id="userListContainer" class="space-y-2 max-h-[55vh] overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Add / Edit User Form -->
+        <div class="lg:col-span-6 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <h4 id="userFormTitle" class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-1.5">
+            <i data-lucide="user-plus" class="w-4 h-4 text-toray"></i>
+            เพิ่มผู้ใช้งานใหม่
+          </h4>
+          <form id="userForm" class="space-y-3">
+            <input type="hidden" id="editUserOriginalUsername" />
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Username <span class="text-red-500">*</span></label>
+                <input id="formUsername" type="text" required placeholder="เช่น tech01" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-toray/30 focus:border-toray" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Password / PIN <span class="text-red-500">*</span></label>
+                <input id="formPassword" type="text" required placeholder="เช่น 1234" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-toray/30 focus:border-toray" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อ-นามสกุล / แผนก</label>
+                <input id="formDisplayName" type="text" placeholder="เช่น สมชาย (ซ่อมบำรุง)" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-toray/30 focus:border-toray" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อบทบาท (Role)</label>
+                <input id="formRoleName" type="text" placeholder="เช่น Technician" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-toray/30 focus:border-toray" />
+              </div>
+            </div>
+
+            <!-- Preset Buttons -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1.5">เลือกสิทธิ์ด่วน (Role Presets)</label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-preset="admin" class="preset-btn text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">Admin (ทุกสิทธิ์)</button>
+                <button type="button" data-preset="editor" class="preset-btn text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100">Editor (เพิ่ม/แก้ไข)</button>
+                <button type="button" data-preset="technician" class="preset-btn text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">Technician (เพิ่มอย่างเดียว)</button>
+                <button type="button" data-preset="viewer" class="preset-btn text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 border border-slate-300 hover:bg-slate-300">Viewer (ดูอย่างเดียว)</button>
+              </div>
+            </div>
+
+            <!-- Granular Permissions -->
+            <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
+              <div class="text-xs font-bold text-slate-700 mb-1">กำหนดสิทธิ์รายรายการ (Permissions)</div>
+              <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                <input type="checkbox" id="permCanAdd" class="rounded text-toray focus:ring-toray" />
+                <span><strong>canAdd</strong> — เพิ่มตำแหน่งจุด (Pin) ใหม่บนแผนผังได้</span>
+              </label>
+              <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                <input type="checkbox" id="permCanEdit" class="rounded text-toray focus:ring-toray" />
+                <span><strong>canEdit</strong> — แก้ไขข้อมูลและลากย้ายตำแหน่งจุด (Drag & Drop) ได้</span>
+              </label>
+              <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                <input type="checkbox" id="permCanDelete" class="rounded text-toray focus:ring-toray" />
+                <span><strong>canDelete</strong> — ลบตำแหน่งจุดออกจากแผนผังได้</span>
+              </label>
+              <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                <input type="checkbox" id="permCanUpload" class="rounded text-toray focus:ring-toray" />
+                <span><strong>canUpload</strong> — อัปโหลด/เปลี่ยนรูป Layout แผนผังได้</span>
+              </label>
+              <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                <input type="checkbox" id="permCanExport" class="rounded text-toray focus:ring-toray" />
+                <span><strong>canExport</strong> — Export / Import ไฟล์ JSON ได้</span>
+              </label>
+              <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                <input type="checkbox" id="permCanManageUsers" class="rounded text-toray focus:ring-toray" />
+                <span><strong>canManageUsers</strong> — เข้าหน้าตั้งค่าจัดการผู้ใช้และสิทธิ์ได้</span>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2">
+              <button type="button" id="resetUserFormBtn" class="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200 rounded-xl transition">ล้างฟอร์ม</button>
+              <button type="submit" class="px-4 py-1.5 text-xs font-semibold bg-toray hover:bg-toray-dark text-white rounded-xl shadow-sm transition flex items-center gap-1.5">
+                <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                บันทึกผู้ใช้
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-20 right-4 z-[60] hidden items-center gap-2 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-xl transition-all">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toastText">บันทึกเรียบร้อย</span>
+  </div>
+
+  <!-- Firebase SDK (Modular v11.6.1) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+    let db = null;
+    let auth = null;
+    let fbUser = null;
+
+    window.FB = {
+      ready: false,
+      savePin: async (pin) => {
+        if (!db || !fbUser) return;
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_pins', pin.id), pin);
+        } catch (err) {
+          console.error('Firebase savePin error:', err);
+        }
+      },
+      deletePin: async (pinId) => {
+        if (!db || !fbUser) return;
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_pins', pinId));
+        } catch (err) {
+          console.error('Firebase deletePin error:', err);
+        }
+      },
+      saveUser: async (userObj) => {
+        if (!db || !fbUser) return;
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_users', userObj.username), userObj);
+        } catch (err) {
+          console.error('Firebase saveUser error:', err);
+        }
+      },
+      deleteUser: async (username) => {
+        if (!db || !fbUser) return;
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_users', username));
+        } catch (err) {
+          console.error('Firebase deleteUser error:', err);
+        }
+      },
+      saveLayoutImage: async (dataUrl) => {
+        if (!db || !fbUser) return;
+        try {
+          if (dataUrl && dataUrl.length > 950000) {
+            if (typeof window.showToast === 'function') {
+              window.showToast('รูปมีขนาดใหญ่เกิน 1MB ไม่สามารถบันทึกลงฐานข้อมูลคลาวด์ได้');
+            }
+            return;
+          }
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_meta', 'layout'), {
+            dataUrl: dataUrl || '',
+            updatedAt: new Date().toISOString()
+          });
+        } catch (err) {
+          console.error('Firebase saveLayoutImage error:', err);
+        }
+      }
+    };
+
+    async function initFirebase() {
+      const updateDbStatus = (status, text) => {
+        if (typeof window.setDbStatus === 'function') {
+          window.setDbStatus(status, text);
+        }
+      };
+
+      if (!firebaseConfig) {
+        console.warn('No __firebase_config found. Running in local fallback mode.');
+        updateDbStatus('offline', 'ออฟไลน์ (Local)');
+        return;
+      }
+      updateDbStatus('connecting', 'กำลังเชื่อมต่อ...');
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          fbUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          fbUser = cred.user;
+        }
+
+        if (!fbUser) {
+          updateDbStatus('error', 'เชื่อมต่อไม่สำเร็จ');
+          return;
+        }
+        window.FB.ready = true;
+        updateDbStatus('online', 'เชื่อมต่อแล้ว (Live)');
+
+        // 1. Real-time listener: Hotspots / Pins
+        const pinsCol = collection(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_pins');
+        onSnapshot(pinsCol, (snapshot) => {
+          const remotePins = [];
+          snapshot.forEach((d) => remotePins.push(d.data()));
+          if (remotePins.length === 0 && typeof window.DEFAULT_PINS !== 'undefined') {
+            window.DEFAULT_PINS.forEach(p => window.FB.savePin(p));
+          } else if (typeof window.syncPinsFromFirebase === 'function') {
+            window.syncPinsFromFirebase(remotePins);
+          }
+        }, (err) => {
+          console.error('Pins snapshot error:', err);
+          updateDbStatus('error', 'ซิงก์ข้อมูลขัดข้อง');
+        });
+
+        // 2. Real-time listener: Users & Permissions
+        const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_users');
+        onSnapshot(usersCol, (snapshot) => {
+          const remoteUsers = [];
+          snapshot.forEach((d) => remoteUsers.push(d.data()));
+          if (remoteUsers.length === 0 && typeof window.DEFAULT_USERS !== 'undefined') {
+            window.DEFAULT_USERS.forEach(u => window.FB.saveUser(u));
+          } else if (typeof window.syncUsersFromFirebase === 'function') {
+            window.syncUsersFromFirebase(remoteUsers);
+          }
+        }, (err) => {
+          console.error('Users snapshot error:', err);
+          updateDbStatus('error', 'ซิงก์ผู้ใช้ขัดข้อง');
+        });
+
+        // 3. Real-time listener: Custom Layout Image
+        const layoutDoc = doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_meta', 'layout');
+        onSnapshot(layoutDoc, (docSnap) => {
+          if (docSnap.exists() && typeof window.syncLayoutFromFirebase === 'function') {
+            const data = docSnap.data();
+            window.syncLayoutFromFirebase(data.dataUrl || '');
+          }
+        }, (err) => {
+          console.error('Layout snapshot error:', err);
+        });
+
+        if (typeof window.showToast === 'function') {
+          window.showToast('เชื่อมต่อฐานข้อมูล Firebase สำเร็จ');
+        }
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        updateDbStatus('error', 'เชื่อมต่อไม่สำเร็จ');
+      }
+    }
+
+    initFirebase();
+  </script>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION & INITIAL DATA
+    // =========================================================================
+    const STORAGE_KEY_PINS = 'toray_spm2_hotspots_v1';
+    const STORAGE_KEY_LAYOUT = 'toray_spm2_layout_img_v1';
+    const STORAGE_KEY_USERS = 'toray_spm2_users_v1';
+    const STORAGE_KEY_SESSION = 'toray_spm2_session_v1';
+
+    const DEFAULT_USERS = [
+      {
+        username: 'admin',
+        password: '9921',
+        displayName: 'ผู้ดูแลระบบหลัก (Admin)',
+        roleName: 'Admin',
+        isSystemAdmin: true,
+        permissions: {
+          canAdd: true,
+          canEdit: true,
+          canDelete: true,
+          canUpload: true,
+          canExport: true,
+          canManageUsers: true
+        }
+      },
+      {
+        username: 'editor',
+        password: '1234',
+        displayName: 'วิศวกรแผนผัง (Editor)',
+        roleName: 'Editor',
+        permissions: {
+          canAdd: true,
+          canEdit: true,
+          canDelete: false,
+          canUpload: false,
+          canExport: true,
+          canManageUsers: false
+        }
+      },
+      {
+        username: 'tech01',
+        password: '1111',
+        displayName: 'ช่างเทคนิค (Technician)',
+        roleName: 'Technician',
+        permissions: {
+          canAdd: true,
+          canEdit: false,
+          canDelete: false,
+          canUpload: false,
+          canExport: false,
+          canManageUsers: false
+        }
+      }
+    ];
+
+    const ROLE_PRESETS = {
+      admin:      { roleName: 'Admin',      permissions: { canAdd: true,  canEdit: true,  canDelete: true,  canUpload: true,  canExport: true,  canManageUsers: true  } },
+      editor:     { roleName: 'Editor',     permissions: { canAdd: true,  canEdit: true,  canDelete: false, canUpload: false, canExport: true,  canManageUsers: false } },
+      technician: { roleName: 'Technician', permissions: { canAdd: true,  canEdit: false, canDelete: false, canUpload: false, canExport: false, canManageUsers: false } },
+      viewer:     { roleName: 'Viewer',     permissions: { canAdd: false, canEdit: false, canDelete: false, canUpload: false, canExport: false, canManageUsers: false } }
+    };
+
+    const CATEGORIES = {
+      production: { id: 'production', label: 'การผลิต', color: '#004691', bg: 'bg-blue-50', text: 'text-blue-800', border: 'border-blue-200', icon: 'factory' },
+      electrical: { id: 'electrical', label: 'ไฟฟ้า/อุปกรณ์', color: '#ea580c', bg: 'bg-orange-50', text: 'text-orange-800', border: 'border-orange-200', icon: 'zap' },
+      warehouse:  { id: 'warehouse',  label: 'คลังสินค้า', color: '#16a34a', bg: 'bg-emerald-50', text: 'text-emerald-800', border: 'border-emerald-200', icon: 'package' },
+      safety:     { id: 'safety',     label: 'ความปลอดภัย', color: '#dc2626', bg: 'bg-red-50', text: 'text-red-800', border: 'border-red-200', icon: 'shield-alert' },
+      utility:    { id: 'utility',    label: 'ระบบน้ำ/สาธารณูปโภค', color: '#0284c7', bg: 'bg-sky-50', text: 'text-sky-800', border: 'border-sky-200', icon: 'droplets' },
+    };
+
+    const DEFAULT_PINS = [
+      {
+        id: 'pin-main-prod',
+        title: 'อาคารผลิตหลัก (Main Production)',
+        url: 'https://www.toray.co.th/',
+        category: 'production',
+        description: 'โซนสายการผลิตหลัก SPM2 รวมไลน์ทอผ้าและตรวจสอบคุณภาพอัตโนมัติ',
+        x: 34.5,
+        y: 38.0,
+        createdBy: 'admin',
+        updatedBy: 'admin'
+      },
+      {
+        id: 'pin-warehouse-e',
+        title: 'คลังสินค้าตะวันออก (Warehouse Area)',
+        url: 'https://www.toray.co.th/',
+        category: 'warehouse',
+        description: 'พื้นที่จัดเก็บวัตถุดิบและสินค้าสำเร็จรูปฝั่งตะวันออก พร้อมท่าโหลดสินค้า',
+        x: 82.0,
+        y: 78.0,
+        createdBy: 'admin',
+        updatedBy: 'admin'
+      },
+      {
+        id: 'pin-wwtp',
+        title: 'ระบบบำบัดน้ำเสียและถังเก็บน้ำ',
+        url: 'https://www.toray.co.th/',
+        category: 'utility',
+        description: 'สถานีสูบน้ำ ถังตกตะกอน และระบบบำบัดน้ำเสีย (WWTP) ประจำโรงงาน',
+        x: 61.5,
+        y: 46.5,
+        createdBy: 'admin',
+        updatedBy: 'admin'
+      },
+      {
+        id: 'pin-substation',
+        title: 'สถานีไฟฟ้าหลัก (Substation)',
+        url: 'https://www.toray.co.th/',
+        category: 'electrical',
+        description: 'ศูนย์ควบคุมระบบไฟฟ้าแรงสูงและหม้อแปลงหลักของ SPM2',
+        x: 42.0,
+        y: 83.5,
+        createdBy: 'admin',
+        updatedBy: 'admin'
+      }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let state = {
+      mode: 'view', // 'view' | 'edit'
+      pins: [],
+      users: [],
+      currentUser: null, // null = Guest/Viewer
+      selectedCategory: 'all',
+      searchQuery: '',
+      scale: 1,
+      panX: 0,
+      panY: 0,
+      isPanning: false,
+      panStartX: 0,
+      panStartY: 0,
+      draggingPinId: null,
+      hasDraggedPin: false,
+      pendingCoord: { x: 50, y: 50 },
+      activeViewPinId: null
+    };
+
+    // DOM References
+    const el = {
+      modeToggleGroup: document.getElementById('modeToggleGroup'),
+      modeViewBtn: document.getElementById('modeViewBtn'),
+      modeEditBtn: document.getElementById('modeEditBtn'),
+      editModeBanner: document.getElementById('editModeBanner'),
+      editModeBannerText: document.getElementById('editModeBannerText'),
+      quickDoneEditBtn: document.getElementById('quickDoneEditBtn'),
+      uploadLayoutLabel: document.getElementById('uploadLayoutLabel'),
+      layoutUploadInput: document.getElementById('layoutUploadInput'),
+      resetBgBtn: document.getElementById('resetBgBtn'),
+      layoutSourceLabel: document.getElementById('layoutSourceLabel'),
+      // Auth & Settings UI
+      openSettingsBtn: document.getElementById('openSettingsBtn'),
+      openLoginBtn: document.getElementById('openLoginBtn'),
+      userProfileBar: document.getElementById('userProfileBar'),
+      userAvatarLetter: document.getElementById('userAvatarLetter'),
+      userDisplayName: document.getElementById('userDisplayName'),
+      userRoleBadge: document.getElementById('userRoleBadge'),
+      logoutBtn: document.getElementById('logoutBtn'),
+      // Login Modal
+      loginModal: document.getElementById('loginModal'),
+      closeLoginModalBtn: document.getElementById('closeLoginModalBtn'),
+      cancelLoginBtn: document.getElementById('cancelLoginBtn'),
+      loginForm: document.getElementById('loginForm'),
+      loginUsername: document.getElementById('loginUsername'),
+      loginPassword: document.getElementById('loginPassword'),
+      loginErrorMsg: document.getElementById('loginErrorMsg'),
+      // Settings Modal
+      settingsModal: document.getElementById('settingsModal'),
+      closeSettingsModalBtn: document.getElementById('closeSettingsModalBtn'),
+      userManagementSection: document.getElementById('userManagementSection'),
+      userCountLabel: document.getElementById('userCountLabel'),
+      userListContainer: document.getElementById('userListContainer'),
+      newUserBtn: document.getElementById('newUserBtn'),
+      userForm: document.getElementById('userForm'),
+      userFormTitle: document.getElementById('userFormTitle'),
+      editUserOriginalUsername: document.getElementById('editUserOriginalUsername'),
+      formUsername: document.getElementById('formUsername'),
+      formPassword: document.getElementById('formPassword'),
+      formDisplayName: document.getElementById('formDisplayName'),
+      formRoleName: document.getElementById('formRoleName'),
+      permCanAdd: document.getElementById('permCanAdd'),
+      permCanEdit: document.getElementById('permCanEdit'),
+      permCanDelete: document.getElementById('permCanDelete'),
+      permCanUpload: document.getElementById('permCanUpload'),
+      permCanExport: document.getElementById('permCanExport'),
+      permCanManageUsers: document.getElementById('permCanManageUsers'),
+      resetUserFormBtn: document.getElementById('resetUserFormBtn'),
+      sidebar: document.getElementById('sidebar'),
+      sidebarBackdrop: document.getElementById('sidebarBackdrop'),
+      toggleSidebarBtn: document.getElementById('toggleSidebarBtn'),
+      closeSidebarBtn: document.getElementById('closeSidebarBtn'),
+      searchInput: document.getElementById('searchInput'),
+      categoryFilters: document.getElementById('categoryFilters'),
+      pinList: document.getElementById('pinList'),
+      pinCount: document.getElementById('pinCount'),
+      exportJsonBtn: document.getElementById('exportJsonBtn'),
+      importJsonInput: document.getElementById('importJsonInput'),
+      mapViewport: document.getElementById('mapViewport'),
+      mapStage: document.getElementById('mapStage'),
+      layoutContainer: document.getElementById('layoutContainer'),
+      customLayoutImg: document.getElementById('customLayoutImg'),
+      defaultSvgContainer: document.getElementById('defaultSvgContainer'),
+      hotspotsLayer: document.getElementById('hotspotsLayer'),
+      dropOverlay: document.getElementById('dropOverlay'),
+      zoomInBtn: document.getElementById('zoomInBtn'),
+      zoomOutBtn: document.getElementById('zoomOutBtn'),
+      resetViewBtn: document.getElementById('resetViewBtn'),
+      zoomLevelText: document.getElementById('zoomLevelText'),
+      coordDisplay: document.getElementById('coordDisplay'),
+      // Edit Modal
+      editModal: document.getElementById('editModal'),
+      editModalTitle: document.getElementById('editModalTitle'),
+      closeEditModalBtn: document.getElementById('closeEditModalBtn'),
+      cancelEditBtn: document.getElementById('cancelEditBtn'),
+      hotspotForm: document.getElementById('hotspotForm'),
+      pinIdInput: document.getElementById('pinIdInput'),
+      modalCoordX: document.getElementById('modalCoordX'),
+      modalCoordY: document.getElementById('modalCoordY'),
+      pinTitleInput: document.getElementById('pinTitleInput'),
+      pinUrlInput: document.getElementById('pinUrlInput'),
+      pinDescInput: document.getElementById('pinDescInput'),
+      modalCategoryOptions: document.getElementById('modalCategoryOptions'),
+      deletePinBtn: document.getElementById('deletePinBtn'),
+      // View Modal
+      viewModal: document.getElementById('viewModal'),
+      viewModalHeader: document.getElementById('viewModalHeader'),
+      viewModalCategory: document.getElementById('viewModalCategory'),
+      viewModalTitle: document.getElementById('viewModalTitle'),
+      viewModalDesc: document.getElementById('viewModalDesc'),
+      viewModalCoords: document.getElementById('viewModalCoords'),
+      viewModalAudit: document.getElementById('viewModalAudit'),
+      viewModalLinkBtn: document.getElementById('viewModalLinkBtn'),
+      closeViewModalBtn: document.getElementById('closeViewModalBtn'),
+      switchToEditFromViewBtn: document.getElementById('switchToEditFromViewBtn'),
+      // Toast
+      toast: document.getElementById('toast'),
+      toastText: document.getElementById('toastText')
+    };
+
+    // =========================================================================
+    // DEFAULT SVG FACTORY LAYOUT (Inspired by SPM2 Layout)
+    // =========================================================================
+    function renderDefaultSvg() {
+      el.defaultSvgContainer.innerHTML = `
+        <svg viewBox="0 0 1280 640" class="w-full h-full bg-white" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#f1f5f9" stroke-width="1"/>
+            </pattern>
+            <pattern id="seaHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#bae6fd" stroke-width="2" />
+            </pattern>
+          </defs>
+
+          <!-- Background Grid -->
+          <rect width="1280" height="640" fill="url(#grid)" />
+
+          <!-- Outer Factory Boundary -->
+          <rect x="30" y="30" width="1140" height="580" rx="6" fill="#fcfdff" stroke="#94a3b8" stroke-width="2" />
+
+          <!-- Compass (Top-Left) -->
+          <g transform="translate(65, 65)">
+            <circle cx="0" cy="0" r="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <polygon points="0,-13 5,2 0,-1 -5,2" fill="#004691"/>
+            <polygon points="0,13 5,-2 0,1 -5,-2" fill="#94a3b8"/>
+            <text x="0" y="-16" text-anchor="middle" font-size="9" font-weight="bold" fill="#004691">N</text>
+          </g>
+
+          <!-- Title Watermark inside Layout -->
+          <text x="110" y="64" font-size="22" font-weight="800" fill="#004691" opacity="0.18" font-style="italic">'TORAY'</text>
+          <text x="210" y="63" font-size="16" font-weight="700" fill="#334155" opacity="0.22">TORAY TEXTILE (THAILAND) SPM2 LAYOUT (2026)</text>
+
+          <!-- Top Auxiliary Buildings -->
+          <g fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5">
+            <rect x="45" y="88" width="160" height="44" rx="2"/>
+            <rect x="215" y="88" width="75" height="44" rx="2"/>
+            <rect x="300" y="88" width="85" height="44" rx="2"/>
+            <rect x="395" y="88" width="110" height="44" rx="2"/>
+            <rect x="515" y="88" width="145" height="44" rx="2"/>
+            <rect x="670" y="88" width="60" height="44" rx="2"/>
+          </g>
+          <text x="125" y="114" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600">OFFICE / ADMIN</text>
+          <text x="587" y="114" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600">UTILITY ZONE</text>
+
+          <!-- Main Production Building (Center-Left) -->
+          <g>
+            <rect x="45" y="148" width="615" height="295" rx="4" fill="#eff6ff" stroke="#004691" stroke-width="2" />
+            <!-- Internal Production Lines -->
+            <rect x="65" y="168" width="575" height="155" rx="2" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,3"/>
+            <!-- Machine Rows -->
+            <g fill="#dbeafe" stroke="#60a5fa" stroke-width="1">
+              <rect x="85" y="185" width="160" height="14" rx="2"/>
+              <rect x="265" y="185" width="180" height="14" rx="2"/>
+              <rect x="465" y="185" width="155" height="14" rx="2"/>
+              <rect x="85" y="218" width="220" height="16" rx="2"/>
+              <rect x="325" y="218" width="295" height="16" rx="2"/>
+              <rect x="85" y="252" width="190" height="18" rx="2"/>
+              <rect x="295" y="252" width="150" height="18" rx="2"/>
+              <rect x="465" y="252" width="155" height="18" rx="2"/>
+              <rect x="85" y="286" width="535" height="20" rx="2"/>
+            </g>
+            <!-- Lower Main Factory Rooms -->
+            <rect x="65" y="340" width="230" height="88" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+            <rect x="310" y="340" width="330" height="88" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+            <text x="352" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#004691">MAIN PRODUCTION HALL</text>
+            <text x="180" y="388" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600">INSPECTION & PACKING</text>
+            <text x="475" y="388" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600">FINISHING / WEAVING</text>
+          </g>
+
+          <!-- Bottom-Left Buildings & Substation -->
+          <g fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5">
+            <rect x="45" y="468" width="80" height="122" rx="2"/>
+            <rect x="138" y="468" width="80" height="122" rx="2"/>
+            <rect x="230" y="468" width="80" height="122" rx="2"/>
+            <rect x="335" y="468" width="325" height="122" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+          </g>
+          <text x="497" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">SUBSTATION & ENGINEERING</text>
+          <text x="178" y="532" text-anchor="middle" font-size="10" fill="#64748b">PARKING / STORE</text>
+
+          <!-- Top-Right Grey Block (Future / Storage) -->
+          <rect x="745" y="88" width="235" height="82" rx="3" fill="#94a3b8" opacity="0.75"/>
+          <text x="862" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">WAREHOUSE / EXPANSION</text>
+
+          <!-- Small Tanks / Utility Grid -->
+          <g fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3">
+            <rect x="700" y="148" width="35" height="35"/>
+            <rect x="700" y="190" width="35" height="35"/>
+            <rect x="742" y="190" width="45" height="45"/>
+            <rect x="700" y="232" width="35" height="35"/>
+          </g>
+
+          <!-- Circular Water Treatment Tanks (WWTP) -->
+          <g>
+            <circle cx="788" cy="298" r="34" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="788" cy="298" r="22" fill="#bae6fd" stroke="#0284c7" stroke-width="1"/>
+            <text x="788" y="302" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">WWTP 1</text>
+
+            <circle cx="855" cy="368" r="28" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="855" cy="368" r="17" fill="#bae6fd" stroke="#0284c7" stroke-width="1"/>
+            <text x="855" y="372" text-anchor="middle" font-size="8" font-weight="700" fill="#0369a1">TANK 2</text>
+
+            <circle cx="918" cy="388" r="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+          </g>
+
+          <!-- Holding Pond Shape -->
+          <path d="M 885 245 Q 925 220 960 250 Q 980 285 955 320 Q 930 345 895 315 Q 870 285 885 245 Z" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5" />
+          <text x="925" y="286" text-anchor="middle" font-size="9" fill="#0284c7">POND</text>
+
+          <!-- Lower Center Engineering Block -->
+          <rect x="690" y="458" width="135" height="132" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="757" y="528" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600">WORKSHOP</text>
+
+          <!-- Right Side Warehouse Blocks -->
+          <g>
+            <!-- Upper Right Vertical Blocks -->
+            <rect x="995" y="88" width="38" height="90" rx="2" fill="#94a3b8" opacity="0.8"/>
+            <rect x="1042" y="88" width="38" height="90" rx="2" fill="#94a3b8" opacity="0.8"/>
+            <rect x="1089" y="88" width="38" height="90" rx="2" fill="#94a3b8" opacity="0.8"/>
+            <!-- Mid Right Blocks -->
+            <rect x="1008" y="255" width="70" height="150" rx="3" fill="#64748b" opacity="0.75"/>
+            <rect x="1088" y="255" width="70" height="150" rx="3" fill="#64748b" opacity="0.75"/>
+            <!-- Bottom Right Warehouse Blocks -->
+            <rect x="860" y="458" width="60" height="132" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+            <rect x="932" y="458" width="70" height="132" rx="3" fill="#64748b" opacity="0.75"/>
+            <rect x="1012" y="458" width="70" height="132" rx="3" fill="#64748b" opacity="0.75"/>
+            <rect x="1092" y="458" width="70" height="132" rx="3" fill="#64748b" opacity="0.75"/>
+            <text x="1048" y="528" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">WAREHOUSE</text>
+          </g>
+
+          <!-- Internal Roads -->
+          <line x1="675" y1="88" x2="675" y2="600" stroke="#e2e8f0" stroke-width="12"/>
+          <line x1="45" y1="448" x2="1165" y2="448" stroke="#e2e8f0" stroke-width="10"/>
+
+          <!-- Coastal / Sea Edge (Right Side) -->
+          <rect x="1182" y="30" width="90" height="580" fill="url(#seaHatch)" opacity="0.6"/>
+          <path d="M 1185 30 Q 1200 180 1190 320 Q 1180 460 1192 610" fill="none" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+          <text x="1235" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1" letter-spacing="2">SEA</text>
+          <text x="1235" y="330" text-anchor="middle" font-size="10" font-weight="600" fill="#475569" transform="rotate(-90 1235 330)">FLOOD PROTECTION WALL</text>
+          <text x="1235" y="540" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1" letter-spacing="2">SEA</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // STORAGE HELPERS
+    // =========================================================================
+    function loadData() {
+      try {
+        const savedPins = localStorage.getItem(STORAGE_KEY_PINS);
+        state.pins = savedPins ? JSON.parse(savedPins) : [...DEFAULT_PINS];
+      } catch {
+        state.pins = [...DEFAULT_PINS];
+      }
+
+      try {
+        const savedUsers = localStorage.getItem(STORAGE_KEY_USERS);
+        state.users = savedUsers ? JSON.parse(savedUsers) : JSON.parse(JSON.stringify(DEFAULT_USERS));
+      } catch {
+        state.users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+      }
+
+      try {
+        const savedSessionUsername = localStorage.getItem(STORAGE_KEY_SESSION);
+        if (savedSessionUsername) {
+          state.currentUser = state.users.find(u => u.username === savedSessionUsername) || null;
+        }
+      } catch {
+        state.currentUser = null;
+      }
+
+      try {
+        const savedLayout = localStorage.getItem(STORAGE_KEY_LAYOUT);
+        if (savedLayout) {
+          applyCustomLayoutImage(savedLayout, false);
+        }
+      } catch (e) {
+        console.warn('Could not load saved layout image', e);
+      }
+    }
+
+    function saveUsers() {
+      try {
+        localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(state.users));
+      } catch (e) {
+        showToast('ไม่สามารถบันทึกข้อมูลผู้ใช้ได้');
+      }
+    }
+
+    function hasPerm(permKey) {
+      if (!state.currentUser || !state.currentUser.permissions) return false;
+      return Boolean(state.currentUser.permissions[permKey]);
+    }
+
+    function applyAuthUI() {
+      const user = state.currentUser;
+      const canEnterEditMode = hasPerm('canAdd') || hasPerm('canEdit') || hasPerm('canDelete');
+
+      // Header Auth Area
+      if (user) {
+        el.openLoginBtn.classList.add('hidden');
+        el.userProfileBar.classList.remove('hidden');
+        el.userProfileBar.classList.add('flex');
+        el.userAvatarLetter.textContent = (user.displayName || user.username).charAt(0).toUpperCase();
+        el.userDisplayName.textContent = user.displayName || user.username;
+        el.userRoleBadge.textContent = user.roleName || 'User';
+      } else {
+        el.openLoginBtn.classList.remove('hidden');
+        el.userProfileBar.classList.add('hidden');
+        el.userProfileBar.classList.remove('flex');
+      }
+
+      // Settings button (shown if user has any management/edit/upload permission)
+      const canOpenSettings = canEnterEditMode || hasPerm('canUpload') || hasPerm('canManageUsers');
+      if (canOpenSettings) {
+        el.openSettingsBtn.classList.remove('hidden');
+        el.openSettingsBtn.classList.add('flex');
+      } else {
+        el.openSettingsBtn.classList.add('hidden');
+        el.openSettingsBtn.classList.remove('flex');
+      }
+
+      // User Management section inside Settings Modal (Admin only)
+      if (el.userManagementSection) {
+        el.userManagementSection.classList.toggle('hidden', !hasPerm('canManageUsers'));
+      }
+
+      // Mode Toggle (Edit Mode)
+      if (canEnterEditMode) {
+        el.modeEditBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+        el.modeEditBtn.title = 'สลับเป็นโหมดแก้ไข/ปักหมุด';
+      } else {
+        el.modeEditBtn.classList.add('opacity-40', 'cursor-not-allowed');
+        el.modeEditBtn.title = 'กรุณาเข้าสู่ระบบด้วยบัญชีที่มีสิทธิ์เพิ่ม/แก้ไขจุด';
+        if (state.mode === 'edit') setMode('view');
+      }
+
+      // Upload Layout Button
+      if (hasPerm('canUpload')) {
+        el.uploadLayoutLabel.classList.remove('opacity-40', 'cursor-not-allowed', 'pointer-events-none');
+        el.resetBgBtn.classList.toggle('hidden', el.customLayoutImg.classList.contains('hidden'));
+      } else {
+        el.uploadLayoutLabel.classList.add('opacity-40', 'cursor-not-allowed', 'pointer-events-none');
+        el.resetBgBtn.classList.add('hidden');
+      }
+
+      // Export / Import JSON Buttons
+      const canExport = hasPerm('canExport');
+      el.exportJsonBtn.disabled = !canExport;
+      el.exportJsonBtn.classList.toggle('opacity-40', !canExport);
+      el.exportJsonBtn.classList.toggle('cursor-not-allowed', !canExport);
+      el.importJsonInput.disabled = !canExport;
+      el.importJsonInput.parentElement.classList.toggle('opacity-40', !canExport);
+      el.importJsonInput.parentElement.classList.toggle('pointer-events-none', !canExport);
+
+      // Update Edit Banner text based on permissions
+      const actions = [];
+      if (hasPerm('canAdd')) actions.push('คลิกบนแผนผังเพื่อปักหมุดใหม่');
+      if (hasPerm('canEdit')) actions.push('ลากหมุดเพื่อย้ายตำแหน่ง / แก้ไข');
+      if (hasPerm('canDelete')) actions.push('ลบหมุด');
+      el.editModeBannerText.innerHTML = `<strong>โหมดแก้ไข (${escapeHtml(user ? user.username : '')}):</strong> ${actions.join(' • ')}`;
+
+      renderHotspots();
+    }
+
+    function savePins() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PINS, JSON.stringify(state.pins));
+      } catch (e) {
+        showToast('ไม่สามารถบันทึกข้อมูลได้ (พื้นที่จัดเก็บเต็ม)');
+      }
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATION
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      el.toastText.textContent = message;
+      el.toast.classList.remove('hidden');
+      el.toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.toast.classList.add('hidden');
+        el.toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // MODE MANAGEMENT
+    // =========================================================================
+    function setMode(mode) {
+      if (mode === 'edit' && !(hasPerm('canAdd') || hasPerm('canEdit') || hasPerm('canDelete'))) {
+        showToast('คุณไม่มีสิทธิ์แก้ไขแผนผัง กรุณาเข้าสู่ระบบ');
+        openLoginModal();
+        return;
+      }
+      state.mode = mode;
+      const isEdit = mode === 'edit';
+
+      if (isEdit) {
+        el.modeEditBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-400 text-amber-950 shadow-sm';
+        el.modeViewBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
+        el.editModeBanner.classList.remove('hidden');
+        el.layoutContainer.classList.add('cursor-crosshair-edit');
+      } else {
+        el.modeViewBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-toray shadow-sm';
+        el.modeEditBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
+        el.editModeBanner.classList.add('hidden');
+        el.layoutContainer.classList.remove('cursor-crosshair-edit');
+      }
+      renderHotspots();
+    }
+
+    // =========================================================================
+    // RENDERING: CATEGORY FILTERS, SIDEBAR, HOTSPOTS
+    // =========================================================================
+    function renderCategoryFilters() {
+      let html = `<button data-cat="all" class="cat-filter-btn px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
+        state.selectedCategory === 'all'
+          ? 'bg-toray text-white border-toray shadow-sm'
+          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+      }">ทั้งหมด</button>`;
+
+      Object.values(CATEGORIES).forEach(cat => {
+        const active = state.selectedCategory === cat.id;
+        html += `<button data-cat="${cat.id}" class="cat-filter-btn flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
+          active
+            ? 'text-white border-transparent shadow-sm'
+            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+        }" style="${active ? `background-color:${cat.color}` : ''}">
+          <span class="w-2 h-2 rounded-full" style="background-color:${active ? '#ffffff' : cat.color}"></span>
+          ${cat.label}
+        </button>`;
+      });
+
+      el.categoryFilters.innerHTML = html;
+      el.categoryFilters.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCategory = btn.dataset.cat;
+          renderCategoryFilters();
+          renderSidebarList();
+          renderHotspots();
+        });
+      });
+    }
+
+    function getFilteredPins() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.pins.filter(pin => {
+        const matchCat = state.selectedCategory === 'all' || pin.category === state.selectedCategory;
+        const matchText = !q ||
+          pin.title.toLowerCase().includes(q) ||
+          (pin.description || '').toLowerCase().includes(q) ||
+          (pin.url || '').toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+    }
+
+    function renderSidebarList() {
+      const filtered = getFilteredPins();
+      el.pinCount.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        el.pinList.innerHTML = `
+          <div class="text-center py-10 px-4 text-slate-400">
+            <i data-lucide="map-pin-off" class="w-8 h-8 mx-auto mb-2 opacity-60"></i>
+            <p class="text-sm font-medium">ไม่พบรายการจุดที่ตรงกับเงื่อนไข</p>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      el.pinList.innerHTML = filtered.map(pin => {
+        const cat = CATEGORIES[pin.category] || CATEGORIES.production;
+        return `
+          <div data-pin-id="${pin.id}" class="pin-list-item group p-3 rounded-xl border border-slate-200 bg-white hover:border-toray/50 hover:shadow-md transition cursor-pointer flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-white shadow-sm mt-0.5" style="background-color:${cat.color}">
+              <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <h4 class="text-sm font-bold text-slate-800 group-hover:text-toray truncate">${escapeHtml(pin.title)}</h4>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${cat.bg} ${cat.text}">${cat.label}</span>
+                <span class="text-[10px] text-slate-400">${pin.x.toFixed(1)}%, ${pin.y.toFixed(1)}%</span>
+              </div>
+              ${pin.description ? `<p class="text-xs text-slate-500 line-clamp-1 mt-1">${escapeHtml(pin.description)}</p>` : ''}
+            </div>
+            ${pin.url ? `<i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-300 group-hover:text-toray shrink-0 mt-1"></i>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      el.pinList.querySelectorAll('.pin-list-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const pin = state.pins.find(p => p.id === item.dataset.pinId);
+          if (pin) {
+            focusOnPin(pin);
+            if (window.innerWidth < 1024) closeSidebar();
+          }
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderHotspots() {
+      const filtered = getFilteredPins();
+      const isEdit = state.mode === 'edit';
+
+      el.hotspotsLayer.innerHTML = filtered.map(pin => {
+        const cat = CATEGORIES[pin.category] || CATEGORIES.production;
+        return `
+          <div
+            data-pin-id="${pin.id}"
+            style="left: ${pin.x}%; top: ${pin.y}%;"
+            class="hotspot-pin absolute -translate-x-1/2 -translate-y-1/2 z-10 group ${isEdit ? 'cursor-move' : 'cursor-pointer'}"
+          >
+            <!-- Pin Circle -->
+            <div class="pin-pulse relative w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-white shadow-lg border-2 border-white transition-transform duration-150 group-hover:scale-110" style="background-color: ${cat.color};">
+              <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+            </div>
+            <!-- Hover Label -->
+            <div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-1/2 -translate-x-1/2 -top-9 whitespace-nowrap bg-slate-900/90 text-white text-xs font-semibold px-2.5 py-1 rounded-lg shadow-md z-30">
+              ${escapeHtml(pin.title)}
+              <div class="absolute left-1/2 -translate-x-1/2 -bottom-1 w-2 h-2 bg-slate-900/90 rotate-45"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      el.hotspotsLayer.querySelectorAll('.hotspot-pin').forEach(pinEl => {
+        const pinId = pinEl.dataset.pinId;
+
+        pinEl.addEventListener('pointerdown', (e) => {
+          if (state.mode !== 'edit') return;
+          e.stopPropagation();
+          state.draggingPinId = pinId;
+          state.hasDraggedPin = false;
+          pinEl.setPointerCapture(e.pointerId);
+        });
+
+        pinEl.addEventListener('pointermove', (e) => {
+          if (state.draggingPinId !== pinId || !hasPerm('canEdit')) return;
+          e.stopPropagation();
+          state.hasDraggedPin = true;
+          const coords = getPercentCoords(e.clientX, e.clientY);
+          const pin = state.pins.find(p => p.id === pinId);
+          if (pin) {
+            pin.x = coords.x;
+            pin.y = coords.y;
+            pinEl.style.left = `${coords.x}%`;
+            pinEl.style.top = `${coords.y}%`;
+            el.coordDisplay.textContent = `X: ${coords.x.toFixed(1)}%, Y: ${coords.y.toFixed(1)}%`;
+          }
+        });
+
+        pinEl.addEventListener('pointerup', (e) => {
+          if (state.draggingPinId === pinId) {
+            e.stopPropagation();
+            pinEl.releasePointerCapture(e.pointerId);
+            const wasDrag = state.hasDraggedPin;
+            state.draggingPinId = null;
+            if (wasDrag) {
+              const pin = state.pins.find(p => p.id === pinId);
+              if (pin && state.currentUser) pin.updatedBy = state.currentUser.username;
+              savePins();
+              renderSidebarList();
+              showToast('ย้ายตำแหน่งหมุดเรียบร้อย');
+            } else {
+              const pin = state.pins.find(p => p.id === pinId);
+              if (pin && (hasPerm('canEdit') || hasPerm('canDelete'))) {
+                openEditModal(pin);
+              } else if (pin) {
+                openViewModal(pin);
+              }
+            }
+          }
+        });
+
+        pinEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (state.mode === 'view') {
+            const pin = state.pins.find(p => p.id === pinId);
+            if (pin) openViewModal(pin);
+          }
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderModalCategoryOptions(selected = 'production') {
+      el.modalCategoryOptions.innerHTML = Object.values(CATEGORIES).map(cat => `
+        <label class="cursor-pointer flex items-center gap-2 p-2 rounded-xl border transition text-xs font-semibold ${
+          selected === cat.id ? 'border-toray bg-blue-50/60 ring-1 ring-toray/30' : 'border-slate-200 hover:bg-slate-50'
+        }">
+          <input type="radio" name="pinCategory" value="${cat.id}" ${selected === cat.id ? 'checked' : ''} class="sr-only" />
+          <span class="w-4 h-4 rounded-full shrink-0 flex items-center justify-center text-white" style="background-color:${cat.color}">
+            <i data-lucide="${cat.icon}" class="w-2.5 h-2.5"></i>
+          </span>
+          <span class="text-slate-700 truncate">${cat.label}</span>
+        </label>
+      `).join('');
+
+      el.modalCategoryOptions.querySelectorAll('input[name="pinCategory"]').forEach(radio => {
+        radio.addEventListener('change', () => renderModalCategoryOptions(radio.value));
+      });
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // PAN, ZOOM & COORDINATES
+    // =========================================================================
+    function applyTransform() {
+      el.mapStage.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.scale})`;
+      el.zoomLevelText.textContent = `${Math.round(state.scale * 100)}%`;
+    }
+
+    function fitToViewport() {
+      const vw = el.mapViewport.clientWidth;
+      const vh = el.mapViewport.clientHeight;
+      const cw = el.layoutContainer.offsetWidth || 1280;
+      const ch = el.layoutContainer.offsetHeight || 640;
+
+      const padding = 32;
+      const scaleX = (vw - padding) / cw;
+      const scaleY = (vh - padding) / ch;
+      state.scale = Math.max(0.25, Math.min(scaleX, scaleY, 1.2));
+      state.panX = (vw - cw * state.scale) / 2;
+      state.panY = (vh - ch * state.scale) / 2;
+      applyTransform();
+    }
+
+    function zoomAt(factor, centerX, centerY) {
+      const oldScale = state.scale;
+      const newScale = Math.max(0.25, Math.min(3.5, oldScale * factor));
+      if (newScale === oldScale) return;
+
+      const rect = el.mapViewport.getBoundingClientRect();
+      const cx = (centerX ?? (rect.left + rect.width / 2)) - rect.left;
+      const cy = (centerY ?? (rect.top + rect.height / 2)) - rect.top;
+
+      state.panX = cx - (cx - state.panX) * (newScale / oldScale);
+      state.panY = cy - (cy - state.panY) * (newScale / oldScale);
+      state.scale = newScale;
+      applyTransform();
+    }
+
+    function focusOnPin(pin) {
+      const vw = el.mapViewport.clientWidth;
+      const vh = el.mapViewport.clientHeight;
+      const cw = el.layoutContainer.offsetWidth || 1280;
+      const ch = el.layoutContainer.offsetHeight || 640;
+
+      state.scale = Math.max(state.scale, 1.15);
+      const px = (pin.x / 100) * cw;
+      const py = (pin.y / 100) * ch;
+
+      state.panX = vw / 2 - px * state.scale;
+      state.panY = vh / 2 - py * state.scale;
+      applyTransform();
+
+      // Highlight pin
+      const pinEl = el.hotspotsLayer.querySelector(`[data-pin-id="${pin.id}"]`);
+      if (pinEl) {
+        pinEl.classList.remove('pin-highlight');
+        void pinEl.offsetWidth;
+        pinEl.classList.add('pin-highlight');
+      }
+    }
+
+    function getPercentCoords(clientX, clientY) {
+      const rect = el.layoutContainer.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * 100;
+      const y = ((clientY - rect.top) / rect.height) * 100;
+      return {
+        x: Math.max(0, Math.min(100, Number(x.toFixed(2)))),
+        y: Math.max(0, Math.min(100, Number(y.toFixed(2))))
+      };
+    }
+
+    // =========================================================================
+    // MODALS
+    // =========================================================================
+    function openEditModal(pin = null, coords = null) {
+      if (pin) {
+        if (!hasPerm('canEdit') && !hasPerm('canDelete')) {
+          showToast('คุณไม่มีสิทธิ์แก้ไขหรือลบหมุดนี้');
+          return;
+        }
+        el.editModalTitle.innerHTML = '<i data-lucide="pencil" class="w-5 h-5"></i> แก้ไขข้อมูลจุดเชื่อมโยง';
+        el.pinIdInput.value = pin.id;
+        el.pinTitleInput.value = pin.title;
+        el.pinUrlInput.value = pin.url || '';
+        el.pinDescInput.value = pin.description || '';
+        state.pendingCoord = { x: pin.x, y: pin.y };
+        renderModalCategoryOptions(pin.category);
+        el.deletePinBtn.classList.toggle('hidden', !hasPerm('canDelete'));
+      } else {
+        if (!hasPerm('canAdd')) {
+          showToast('คุณไม่มีสิทธิ์เพิ่มจุดใหม่บนแผนผัง');
+          return;
+        }
+        el.editModalTitle.innerHTML = '<i data-lucide="map-pin-plus" class="w-5 h-5"></i> เพิ่มจุดเชื่อมโยงใหม่';
+        el.pinIdInput.value = '';
+        el.pinTitleInput.value = '';
+        el.pinUrlInput.value = '';
+        el.pinDescInput.value = '';
+        state.pendingCoord = coords || { x: 50, y: 50 };
+        renderModalCategoryOptions('production');
+        el.deletePinBtn.classList.add('hidden');
+      }
+
+      el.modalCoordX.textContent = `${state.pendingCoord.x.toFixed(1)}%`;
+      el.modalCoordY.textContent = `${state.pendingCoord.y.toFixed(1)}%`;
+      el.editModal.classList.remove('hidden');
+      lucide.createIcons();
+      setTimeout(() => el.pinTitleInput.focus(), 50);
+    }
+
+    function closeEditModal() {
+      el.editModal.classList.add('hidden');
+    }
+
+    function openViewModal(pin) {
+      state.activeViewPinId = pin.id;
+      const cat = CATEGORIES[pin.category] || CATEGORIES.production;
+      el.viewModalHeader.style.backgroundColor = cat.color;
+      el.viewModalCategory.textContent = cat.label;
+      el.viewModalTitle.textContent = pin.title;
+      el.viewModalDesc.textContent = pin.description || 'ไม่มีคำอธิบายเพิ่มเติมสำหรับจุดนี้';
+      el.viewModalCoords.textContent = `ตำแหน่งบนแผนผัง: X ${pin.x.toFixed(1)}%, Y ${pin.y.toFixed(1)}%`;
+      el.viewModalAudit.textContent = `สร้างโดย: ${pin.createdBy || 'admin'} • แก้ไขล่าสุดโดย: ${pin.updatedBy || pin.createdBy || 'admin'}`;
+
+      if (hasPerm('canEdit') || hasPerm('canDelete')) {
+        el.switchToEditFromViewBtn.classList.remove('hidden');
+      } else {
+        el.switchToEditFromViewBtn.classList.add('hidden');
+      }
+
+      if (pin.url) {
+        el.viewModalLinkBtn.href = pin.url;
+        el.viewModalLinkBtn.classList.remove('opacity-50', 'pointer-events-none');
+      } else {
+        el.viewModalLinkBtn.href = '#';
+        el.viewModalLinkBtn.classList.add('opacity-50', 'pointer-events-none');
+      }
+
+      el.viewModal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeViewModal() {
+      el.viewModal.classList.add('hidden');
+      state.activeViewPinId = null;
+    }
+
+    // =========================================================================
+    // LOGIN & USER MANAGEMENT (RBAC)
+    // =========================================================================
+    function openLoginModal() {
+      el.loginErrorMsg.classList.add('hidden');
+      el.loginUsername.value = '';
+      el.loginPassword.value = '';
+      el.loginModal.classList.remove('hidden');
+      setTimeout(() => el.loginUsername.focus(), 50);
+    }
+
+    function closeLoginModal() {
+      el.loginModal.classList.add('hidden');
+    }
+
+    function openSettingsModal() {
+      const canEnterEditMode = hasPerm('canAdd') || hasPerm('canEdit') || hasPerm('canDelete');
+      if (!canEnterEditMode && !hasPerm('canUpload') && !hasPerm('canManageUsers')) {
+        showToast('กรุณาเข้าสู่ระบบด้วยบัญชีที่มีสิทธิ์ตั้งค่า');
+        return;
+      }
+      if (hasPerm('canManageUsers')) {
+        resetUserForm();
+        renderUserList();
+      }
+      el.settingsModal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeSettingsModal() {
+      el.settingsModal.classList.add('hidden');
+    }
+
+    function renderUserList() {
+      el.userCountLabel.textContent = state.users.length;
+      el.userListContainer.innerHTML = state.users.map(u => {
+        const badges = [];
+        if (u.permissions.canAdd) badges.push('<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded text-[10px] font-semibold">เพิ่มจุด</span>');
+        if (u.permissions.canEdit) badges.push('<span class="bg-blue-50 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded text-[10px] font-semibold">แก้ไข</span>');
+        if (u.permissions.canDelete) badges.push('<span class="bg-red-50 text-red-700 border border-red-200 px-1.5 py-0.5 rounded text-[10px] font-semibold">ลบ</span>');
+        if (u.permissions.canUpload) badges.push('<span class="bg-purple-50 text-purple-700 border border-purple-200 px-1.5 py-0.5 rounded text-[10px] font-semibold">อัปโหลด</span>');
+        if (u.permissions.canExport) badges.push('<span class="bg-amber-50 text-amber-700 border border-amber-200 px-1.5 py-0.5 rounded text-[10px] font-semibold">Export</span>');
+        if (u.permissions.canManageUsers) badges.push('<span class="bg-indigo-50 text-indigo-700 border border-indigo-200 px-1.5 py-0.5 rounded text-[10px] font-semibold">Admin</span>');
+
+        const isProtected = u.username === 'admin' || u.isSystemAdmin;
+        return `
+          <div class="p-3 bg-white border border-slate-200 rounded-xl hover:border-toray/40 transition flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm text-slate-800">${escapeHtml(u.displayName || u.username)}</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">${escapeHtml(u.username)}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-0.5">บทบาท: <strong>${escapeHtml(u.roleName || 'User')}</strong> • รหัสผ่าน: <code class="bg-slate-100 px-1 rounded">${escapeHtml(u.password)}</code></div>
+              <div class="flex flex-wrap gap-1 mt-1.5">${badges.length ? badges.join('') : '<span class="text-[10px] text-slate-400">ดูอย่างเดียว (Viewer)</span>'}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-edit-user="${escapeHtml(u.username)}" class="p-1.5 text-slate-500 hover:text-toray hover:bg-blue-50 rounded-lg transition" title="แก้ไขผู้ใช้">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              ${!isProtected ? `
+                <button type="button" data-delete-user="${escapeHtml(u.username)}" class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition" title="ลบผู้ใช้">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              ` : `<span class="text-[10px] text-indigo-500 font-semibold px-1.5" title="บัญชีผู้ดูแลหลักไม่สามารถลบได้">หลัก</span>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      el.userListContainer.querySelectorAll('[data-edit-user]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const user = state.users.find(u => u.username === btn.dataset.editUser);
+          if (user) loadUserIntoForm(user);
+        });
+      });
+
+      el.userListContainer.querySelectorAll('[data-delete-user]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const username = btn.dataset.deleteUser;
+          if (username === 'admin') {
+            showToast('ไม่สามารถลบผู้ดูแลระบบหลัก (admin) ได้');
+            return;
+          }
+          state.users = state.users.filter(u => u.username !== username);
+          saveUsers();
+          if (state.currentUser && state.currentUser.username === username) {
+            state.currentUser = null;
+            localStorage.removeItem(STORAGE_KEY_SESSION);
+            applyAuthUI();
+          }
+          renderUserList();
+          showToast(`ลบผู้ใช้ "${username}" เรียบร้อย`);
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function resetUserForm() {
+      el.editUserOriginalUsername.value = '';
+      el.userFormTitle.innerHTML = '<i data-lucide="user-plus" class="w-4 h-4 text-toray"></i> เพิ่มผู้ใช้งานใหม่';
+      el.formUsername.value = '';
+      el.formUsername.disabled = false;
+      el.formPassword.value = '';
+      el.formDisplayName.value = '';
+      el.formRoleName.value = 'Technician';
+      applyPresetToForm('technician');
+      lucide.createIcons();
+    }
+
+    function loadUserIntoForm(user) {
+      el.editUserOriginalUsername.value = user.username;
+      el.userFormTitle.innerHTML = `<i data-lucide="pencil" class="w-4 h-4 text-toray"></i> แก้ไขผู้ใช้: ${escapeHtml(user.username)}`;
+      el.formUsername.value = user.username;
+      el.formUsername.disabled = true;
+      el.formPassword.value = user.password;
+      el.formDisplayName.value = user.displayName || '';
+      el.formRoleName.value = user.roleName || '';
+      el.permCanAdd.checked = Boolean(user.permissions.canAdd);
+      el.permCanEdit.checked = Boolean(user.permissions.canEdit);
+      el.permCanDelete.checked = Boolean(user.permissions.canDelete);
+      el.permCanUpload.checked = Boolean(user.permissions.canUpload);
+      el.permCanExport.checked = Boolean(user.permissions.canExport);
+      el.permCanManageUsers.checked = Boolean(user.permissions.canManageUsers);
+      lucide.createIcons();
+    }
+
+    function applyPresetToForm(presetKey) {
+      const preset = ROLE_PRESETS[presetKey];
+      if (!preset) return;
+      el.formRoleName.value = preset.roleName;
+      el.permCanAdd.checked = preset.permissions.canAdd;
+      el.permCanEdit.checked = preset.permissions.canEdit;
+      el.permCanDelete.checked = preset.permissions.canDelete;
+      el.permCanUpload.checked = preset.permissions.canUpload;
+      el.permCanExport.checked = preset.permissions.canExport;
+      el.permCanManageUsers.checked = preset.permissions.canManageUsers;
+    }
+
+    // =========================================================================
+    // CUSTOM LAYOUT IMAGE UPLOAD
+    // =========================================================================
+    function applyCustomLayoutImage(dataUrl, save = true) {
+      el.customLayoutImg.src = dataUrl;
+      el.customLayoutImg.onload = () => {
+        el.customLayoutImg.classList.remove('hidden');
+        el.defaultSvgContainer.classList.add('hidden');
+        el.resetBgBtn.classList.remove('hidden');
+        el.layoutSourceLabel.textContent = 'พื้นหลัง: รูปภาพที่อัปโหลด';
+        fitToViewport();
+      };
+
+      if (save) {
+        try {
+          localStorage.setItem(STORAGE_KEY_LAYOUT, dataUrl);
+          showToast('อัปโหลดและบันทึกรูป Layout เรียบร้อย');
+        } catch {
+          showToast('แสดงรูปแล้ว (ไฟล์ใหญ่เกินไปสำหรับ localStorage)');
+        }
+      }
+    }
+
+    function handleImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('กรุณาเลือกไฟล์รูปภาพ (PNG, JPG, WEBP, SVG)');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => applyCustomLayoutImage(e.target.result, true);
+      reader.readAsDataURL(file);
+    }
+
+    function resetLayoutToDefault() {
+      localStorage.removeItem(STORAGE_KEY_LAYOUT);
+      el.customLayoutImg.classList.add('hidden');
+      el.customLayoutImg.src = '';
+      el.defaultSvgContainer.classList.remove('hidden');
+      el.resetBgBtn.classList.add('hidden');
+      el.layoutSourceLabel.textContent = 'พื้นหลัง: ผังจำลอง SVG';
+      fitToViewport();
+      showToast('กลับไปใช้แผนผังจำลอง SVG แล้ว');
+    }
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function openSidebar() {
+      el.sidebar.classList.remove('-translate-x-full');
+      el.sidebarBackdrop.classList.remove('hidden');
+    }
+
+    function closeSidebar() {
+      el.sidebar.classList.add('-translate-x-full');
+      el.sidebarBackdrop.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    function bindEvents() {
+      // Mode toggle
+      el.modeViewBtn.addEventListener('click', () => setMode('view'));
+      el.modeEditBtn.addEventListener('click', () => {
+        setMode('edit');
+        closeSettingsModal();
+      });
+      el.quickDoneEditBtn.addEventListener('click', () => setMode('view'));
+
+      // Auth & Login
+      el.openLoginBtn.addEventListener('click', openLoginModal);
+      el.closeLoginModalBtn.addEventListener('click', closeLoginModal);
+      el.cancelLoginBtn.addEventListener('click', closeLoginModal);
+      el.loginModal.addEventListener('click', (e) => {
+        if (e.target === el.loginModal) closeLoginModal();
+      });
+
+      el.loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = el.loginUsername.value.trim();
+        const password = el.loginPassword.value;
+        const user = state.users.find(u => u.username === username && u.password === password);
+        if (!user) {
+          el.loginErrorMsg.classList.remove('hidden');
+          return;
+        }
+        state.currentUser = user;
+        localStorage.setItem(STORAGE_KEY_SESSION, user.username);
+        closeLoginModal();
+        applyAuthUI();
+        showToast(`ยินดีต้อนรับ ${user.displayName || user.username} (${user.roleName})`);
+      });
+
+      el.logoutBtn.addEventListener('click', () => {
+        state.currentUser = null;
+        localStorage.removeItem(STORAGE_KEY_SESSION);
+        setMode('view');
+        applyAuthUI();
+        showToast('ออกจากระบบเรียบร้อย (โหมดผู้เยี่ยมชม)');
+      });
+
+      // Settings / User Management Modal
+      el.openSettingsBtn.addEventListener('click', openSettingsModal);
+      el.closeSettingsModalBtn.addEventListener('click', closeSettingsModal);
+      el.settingsModal.addEventListener('click', (e) => {
+        if (e.target === el.settingsModal) closeSettingsModal();
+      });
+      el.newUserBtn.addEventListener('click', resetUserForm);
+      el.resetUserFormBtn.addEventListener('click', resetUserForm);
+
+      el.settingsModal.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyPresetToForm(btn.dataset.preset));
+      });
+
+      el.userForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const originalUsername = el.editUserOriginalUsername.value;
+        const username = el.formUsername.value.trim();
+        const password = el.formPassword.value;
+        const displayName = el.formDisplayName.value.trim() || username;
+        const roleName = el.formRoleName.value.trim() || 'User';
+
+        const isMainAdmin = originalUsername === 'admin' || username === 'admin';
+        const permissions = {
+          canAdd: el.permCanAdd.checked,
+          canEdit: el.permCanEdit.checked,
+          canDelete: el.permCanDelete.checked,
+          canUpload: el.permCanUpload.checked,
+          canExport: el.permCanExport.checked,
+          canManageUsers: isMainAdmin ? true : el.permCanManageUsers.checked
+        };
+
+        if (originalUsername) {
+          const idx = state.users.findIndex(u => u.username === originalUsername);
+          if (idx !== -1) {
+            state.users[idx] = { ...state.users[idx], password, displayName, roleName, permissions };
+            if (state.currentUser && state.currentUser.username === originalUsername) {
+              state.currentUser = state.users[idx];
+              applyAuthUI();
+            }
+          }
+          showToast(`อัปเดตสิทธิ์ผู้ใช้ "${originalUsername}" เรียบร้อย`);
+        } else {
+          if (state.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+            showToast(`มีชื่อผู้ใช้ "${username}" อยู่ในระบบแล้ว`);
+            return;
+          }
+          state.users.push({ username, password, displayName, roleName, permissions });
+          showToast(`เพิ่มผู้ใช้ "${username}" เรียบร้อย`);
+        }
+
+        saveUsers();
+        renderUserList();
+        resetUserForm();
+      });
+
+      // Sidebar mobile
+      el.toggleSidebarBtn.addEventListener('click', openSidebar);
+      el.closeSidebarBtn.addEventListener('click', closeSidebar);
+      el.sidebarBackdrop.addEventListener('click', closeSidebar);
+
+      // Search
+      el.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderSidebarList();
+        renderHotspots();
+      });
+
+      // Upload image
+      el.layoutUploadInput.addEventListener('change', (e) => {
+        if (e.target.files[0]) handleImageFile(e.target.files[0]);
+        e.target.value = '';
+      });
+      el.resetBgBtn.addEventListener('click', resetLayoutToDefault);
+
+      // Drag & drop image onto viewport
+      el.mapViewport.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        if (hasPerm('canUpload')) el.dropOverlay.classList.remove('hidden');
+      });
+      el.mapViewport.addEventListener('dragleave', (e) => {
+        if (e.target === el.mapViewport) el.dropOverlay.classList.add('hidden');
+      });
+      el.mapViewport.addEventListener('drop', (e) => {
+        e.preventDefault();
+        el.dropOverlay.classList.add('hidden');
+        if (!hasPerm('canUpload')) {
+          showToast('คุณไม่มีสิทธิ์อัปโหลดรูปแผนผัง');
+          return;
+        }
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleImageFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      // Panning & Click-to-pin
+      let mouseDownPos = { x: 0, y: 0 };
+
+      el.mapViewport.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.hotspot-pin') || e.button !== 0) return;
+        state.isPanning = true;
+        mouseDownPos = { x: e.clientX, y: e.clientY };
+        state.panStartX = e.clientX - state.panX;
+        state.panStartY = e.clientY - state.panY;
+        el.mapViewport.setPointerCapture(e.pointerId);
+      });
+
+      el.mapViewport.addEventListener('pointermove', (e) => {
+        // Update coords display
+        const coords = getPercentCoords(e.clientX, e.clientY);
+        el.coordDisplay.textContent = `X: ${coords.x.toFixed(1)}%, Y: ${coords.y.toFixed(1)}%`;
+
+        if (!state.isPanning) return;
+        state.panX = e.clientX - state.panStartX;
+        state.panY = e.clientY - state.panStartY;
+        applyTransform();
+      });
+
+      el.mapViewport.addEventListener('pointerup', (e) => {
+        if (!state.isPanning) return;
+        state.isPanning = false;
+        el.mapViewport.releasePointerCapture(e.pointerId);
+
+        const movedDist = Math.hypot(e.clientX - mouseDownPos.x, e.clientY - mouseDownPos.y);
+        // If clicked without panning while in Edit Mode -> add pin
+        if (movedDist < 5 && state.mode === 'edit' && e.target.closest('#layoutContainer')) {
+          if (!hasPerm('canAdd')) {
+            showToast('คุณไม่มีสิทธิ์เพิ่มจุดใหม่บนแผนผัง');
+            return;
+          }
+          const coords = getPercentCoords(e.clientX, e.clientY);
+          openEditModal(null, coords);
+        }
+      });
+
+      // Mouse wheel zoom
+      el.mapViewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        zoomAt(factor, e.clientX, e.clientY);
+      }, { passive: false });
+
+      // Zoom buttons
+      el.zoomInBtn.addEventListener('click', () => zoomAt(1.2));
+      el.zoomOutBtn.addEventListener('click', () => zoomAt(0.82));
+      el.resetViewBtn.addEventListener('click', fitToViewport);
+
+      // Edit Modal events
+      el.closeEditModalBtn.addEventListener('click', closeEditModal);
+      el.cancelEditBtn.addEventListener('click', closeEditModal);
+      el.editModal.addEventListener('click', (e) => {
+        if (e.target === el.editModal) closeEditModal();
+      });
+
+      el.hotspotForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = el.pinIdInput.value;
+        const category = (el.modalCategoryOptions.querySelector('input[name="pinCategory"]:checked') || {}).value || 'production';
+        const existingPin = id ? state.pins.find(p => p.id === id) : null;
+        const actor = state.currentUser ? state.currentUser.username : 'admin';
+
+        const data = {
+          id: id || `pin-${Date.now()}`,
+          title: el.pinTitleInput.value.trim(),
+          url: el.pinUrlInput.value.trim(),
+          category,
+          description: el.pinDescInput.value.trim(),
+          x: state.pendingCoord.x,
+          y: state.pendingCoord.y,
+          createdBy: existingPin ? (existingPin.createdBy || actor) : actor,
+          updatedBy: actor
+        };
+
+        if (id) {
+          const idx = state.pins.findIndex(p => p.id === id);
+          if (idx !== -1) state.pins[idx] = data;
+          showToast('อัปเดตข้อมูลหมุดเรียบร้อย');
+        } else {
+          state.pins.push(data);
+          showToast('เพิ่มหมุดใหม่เรียบร้อย');
+        }
+
+        savePins();
+        renderSidebarList();
+        renderHotspots();
+        closeEditModal();
+      });
+
+      el.deletePinBtn.addEventListener('click', () => {
+        const id = el.pinIdInput.value;
+        if (!id) return;
+        state.pins = state.pins.filter(p => p.id !== id);
+        savePins();
+        renderSidebarList();
+        renderHotspots();
+        closeEditModal();
+        showToast('ลบหมุดเรียบร้อย');
+      });
+
+      // View Modal events
+      el.closeViewModalBtn.addEventListener('click', closeViewModal);
+      el.viewModal.addEventListener('click', (e) => {
+        if (e.target === el.viewModal) closeViewModal();
+      });
+      el.switchToEditFromViewBtn.addEventListener('click', () => {
+        const pin = state.pins.find(p => p.id === state.activeViewPinId);
+        closeViewModal();
+        if (pin) {
+          setMode('edit');
+          openEditModal(pin);
+        }
+      });
+
+      // Export JSON
+      el.exportJsonBtn.addEventListener('click', () => {
+        if (!hasPerm('canExport')) {
+          showToast('คุณไม่มีสิทธิ์ Export ข้อมูล');
+          return;
+        }
+        const payload = {
+          project: 'TORAY TEXTILE (THAILAND) — SPM2 LAYOUT (UPDATE 2026)',
+          exportedAt: new Date().toISOString(),
+          hotspots: state.pins,
+          users: hasPerm('canManageUsers') ? state.users : undefined
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'toray-spm2-layout-links.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('ส่งออกไฟล์ JSON เรียบร้อย');
+      });
+
+      // Import JSON
+      el.importJsonInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const list = Array.isArray(parsed) ? parsed : parsed.hotspots;
+            if (!Array.isArray(list)) throw new Error('Invalid format');
+            state.pins = list;
+            savePins();
+            if (hasPerm('canManageUsers') && Array.isArray(parsed.users) && parsed.users.length > 0) {
+              state.users = parsed.users;
+              saveUsers();
+            }
+            renderSidebarList();
+            renderHotspots();
+            showToast(`นำเข้าข้อมูลสำเร็จ (${list.length} จุด)`);
+          } catch {
+            showToast('ไฟล์ JSON ไม่ถูกต้อง');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Resize handler
+      window.addEventListener('resize', () => fitToViewport());
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    window.DEFAULT_PINS = DEFAULT_PINS;
+    window.DEFAULT_USERS = DEFAULT_USERS;
+    window.showToast = showToast;
+
+    window.setDbStatus = (status, text) => {
+      const dot = document.getElementById('dbStatusDot');
+      const label = document.getElementById('dbStatusText');
+      if (!dot || !label) return;
+      label.textContent = text;
+      dot.className = 'w-2 h-2 rounded-full shrink-0 ';
+      if (status === 'online') {
+        dot.className += 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]';
+      } else if (status === 'connecting') {
+        dot.className += 'bg-amber-400 animate-pulse';
+      } else if (status === 'error') {
+        dot.className += 'bg-red-400';
+      } else {
+        dot.className += 'bg-slate-400';
+      }
+    };
+
+    window.syncPinsFromFirebase = (remotePins) => {
+      state.pins = remotePins;
+      try { localStorage.setItem(STORAGE_KEY_PINS, JSON.stringify(state.pins)); } catch {}
+      renderSidebarList();
+      renderHotspots();
+    };
+
+    window.syncUsersFromFirebase = (remoteUsers) => {
+      state.users = remoteUsers;
+      try { localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(state.users)); } catch {}
+      if (state.currentUser) {
+        const refreshed = state.users.find(u => u.username === state.currentUser.username);
+        state.currentUser = refreshed || null;
+        applyAuthUI();
+      }
+      if (!el.settingsModal.classList.contains('hidden') && hasPerm('canManageUsers')) {
+        renderUserList();
+      }
+    };
+
+    window.syncLayoutFromFirebase = (dataUrl) => {
+      if (dataUrl) {
+        applyCustomLayoutImage(dataUrl, false);
+      } else {
+        el.customLayoutImg.classList.add('hidden');
+        el.customLayoutImg.src = '';
+        el.defaultSvgContainer.classList.remove('hidden');
+        el.resetBgBtn.classList.add('hidden');
+        el.layoutSourceLabel.textContent = 'พื้นหลัง: ผังจำลอง SVG';
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof renderDefaultSvg === 'function') {
+        renderDefaultSvg();
+      }
+      loadData();
+      applyAuthUI();
+      renderCategoryFilters();
+      renderSidebarList();
+      renderHotspots();
+      bindEvents();
+      setTimeout(fitToViewport, 60);
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
