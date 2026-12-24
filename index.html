@@ -254,7 +254,7 @@
           </div>
           <div>
             <h3 class="text-lg font-bold text-white">Admin Settings Panel</h3>
-            <p class="text-xs text-slate-400">จัดการประกาศ แผนงานตรวจสอบ และลิงก์กิจกรรม</p>
+            <p class="text-xs text-slate-400">จัดการประกาศ แผนงานตรวจสอบ ลิงก์กิจกรรม และตั้งค่าระบบ</p>
           </div>
         </div>
         <button id="logoutAdminBtn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-sm font-medium text-rose-300 transition hover:bg-rose-500/20">
@@ -273,6 +273,9 @@
         </button>
         <button type="button" data-tab="links" class="admin-tab whitespace-nowrap border-b-2 border-transparent px-5 py-3.5 text-sm font-semibold text-slate-400 transition hover:text-white">
           <i class="fa-solid fa-link mr-2"></i>3. ลิงก์งานกิจกรรมอื่นๆ
+        </button>
+        <button type="button" data-tab="settings" class="admin-tab whitespace-nowrap border-b-2 border-transparent px-5 py-3.5 text-sm font-semibold text-slate-400 transition hover:text-white">
+          <i class="fa-solid fa-gear mr-2"></i>4. ตั้งค่าระบบ
         </button>
       </div>
 
@@ -320,6 +323,38 @@
             </button>
           </div>
           <div id="adminLinksList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Tab 4: System Settings (Auto-Refresh) -->
+        <div id="tab-settings" class="hidden space-y-6">
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h4 class="flex items-center gap-2 text-base font-bold text-white">
+                  <i class="fa-solid fa-rotate text-sky-400"></i>
+                  รีเฟรชหน้าเว็บอัตโนมัติ (Auto-Refresh)
+                </h4>
+                <p class="mt-1 text-sm text-slate-400">
+                  ช่วยล้างหน่วยความจำและรีเฟรชการเชื่อมต่อสำหรับหน้าจอที่เปิดทิ้งไว้ทั้งวัน (ระบบจะไม่รีเฟรชขณะเปิดหน้าต่าง Admin อยู่)
+                </p>
+              </div>
+              <label class="relative inline-flex shrink-0 cursor-pointer items-center">
+                <input id="settingAutoRefreshEnabled" type="checkbox" class="peer sr-only" />
+                <div class="h-6 w-11 rounded-full bg-slate-700 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all peer-checked:bg-sky-500 peer-checked:after:translate-x-full"></div>
+              </label>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
+              <label for="settingAutoRefreshMinutes" class="text-sm font-medium text-slate-300">รีเฟรชทุกๆ:</label>
+              <input id="settingAutoRefreshMinutes" type="number" min="1" max="1440" value="10"
+                class="w-24 rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-center font-mono text-sm font-semibold text-white focus:border-sky-400 focus:outline-none" />
+              <span class="text-sm text-slate-400">นาที</span>
+              <button id="saveSettingsBtn" type="button" class="ml-auto inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-500">
+                <i class="fa-solid fa-floppy-disk"></i> บันทึกการตั้งค่า
+              </button>
+            </div>
+            <p id="settingsStatusText" class="mt-3 text-xs text-slate-400"></p>
+          </div>
         </div>
       </div>
 
@@ -372,13 +407,18 @@
         { title: "กิจกรรม 5ส. ประจำเดือน (รายงานภาพถ่าย)", url: "https://drive.google.com", desc: "อัปโหลดภาพก่อน-หลังทำกิจกรรม" },
         { title: "แบบฟอร์มแจ้งซ่อมออนไลน์ (CMMS)", url: "https://forms.google.com", desc: "แจ้งซ่อมเครื่องจักรและอาคาร" },
         { title: "รายงานความปลอดภัยและ Near Miss", url: "https://forms.google.com", desc: "ร่วมแจ้งจุดเสี่ยงเพื่อป้องกันอุบัติเหตุ" }
-      ]
+      ],
+      settings: {
+        autoRefreshEnabled: true,
+        autoRefreshMinutes: 10
+      }
     };
 
     let portalData = loadLocalData();
     let currentTickerIndex = 0;
     let tickerInterval = null;
     let isTickerPaused = false;
+    let autoRefreshTimer = null;
 
     // เชื่อมต่อ Firebase
     let db = null;
@@ -413,10 +453,22 @@
       }
     }
 
+    function normalizeSettings(raw) {
+      const enabled = raw && typeof raw.autoRefreshEnabled === "boolean" ? raw.autoRefreshEnabled : true;
+      const mins = raw && Number.isFinite(Number(raw.autoRefreshMinutes)) && Number(raw.autoRefreshMinutes) >= 1
+        ? Math.min(1440, Math.round(Number(raw.autoRefreshMinutes)))
+        : 10;
+      return { autoRefreshEnabled: enabled, autoRefreshMinutes: mins };
+    }
+
     function loadLocalData() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) return JSON.parse(saved);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          parsed.settings = normalizeSettings(parsed.settings);
+          return parsed;
+        }
       } catch (_) {}
       return structuredClone(defaultData);
     }
@@ -425,6 +477,33 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(portalData));
       } catch (_) {}
+    }
+
+    function applyAutoRefresh() {
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+      }
+      const { autoRefreshEnabled, autoRefreshMinutes } = normalizeSettings(portalData.settings);
+      const statusEl = document.getElementById("settingsStatusText");
+      if (autoRefreshEnabled) {
+        autoRefreshTimer = setInterval(() => {
+          const isAdminOpen = !document.getElementById("adminModal").classList.contains("hidden");
+          const isPinOpen = !document.getElementById("pinModal").classList.contains("hidden");
+          if (!isAdminOpen && !isPinOpen) {
+            window.location.reload();
+          }
+        }, autoRefreshMinutes * 60 * 1000);
+        if (statusEl) {
+          statusEl.textContent = `สถานะปัจจุบัน: เปิดใช้งานรีเฟรชอัตโนมัติทุกๆ ${autoRefreshMinutes} นาที`;
+          statusEl.className = "mt-3 text-xs text-emerald-400";
+        }
+      } else {
+        if (statusEl) {
+          statusEl.textContent = "สถานะปัจจุบัน: ปิดการรีเฟรชอัตโนมัติ";
+          statusEl.className = "mt-3 text-xs text-slate-400";
+        }
+      }
     }
 
     function initRealtimeSync() {
@@ -438,12 +517,12 @@
             portalData = {
               announcements: Array.isArray(remote.announcements) ? remote.announcements : [],
               inspections: Array.isArray(remote.inspections) ? remote.inspections : [],
-              links: Array.isArray(remote.links) ? remote.links : []
+              links: Array.isArray(remote.links) ? remote.links : [],
+              settings: normalizeSettings(remote.settings)
             };
             saveLocalData();
             renderAll();
           } else {
-            // ถ้าใน Firestore ยังไม่มีเอกสาร ให้บันทึกข้อมูลเริ่มต้นขึ้นไปครั้งแรก
             saveToFirebase();
           }
         },
@@ -464,6 +543,7 @@
           announcements: portalData.announcements,
           inspections: portalData.inspections,
           links: portalData.links,
+          settings: normalizeSettings(portalData.settings),
           updatedAt: new Date().toISOString()
         });
         setDbStatus("connected");
@@ -489,304 +569,4 @@
     setInterval(updateClock, 1000);
 
     function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    // Render 1: Marquee ประกาศจากโรงงาน (24px ตัวหนา)
-    function renderMarquee() {
-      const track = document.getElementById("marqueeTrack");
-      const items = portalData.announcements.length > 0
-        ? portalData.announcements
-        : ["ยังไม่มีประกาศจากโรงงานในขณะนี้"];
-
-      const chunk = items
-        .map(text => `<span class="marquee-text mx-10 inline-flex items-center gap-3 text-white"><i class="fa-solid fa-circle text-[8px] text-sky-400"></i>${escapeHtml(text)}</span>`)
-        .join("");
-
-      track.innerHTML = chunk + chunk;
-    }
-
-    // Render 2: แผนงานตรวจสอบตามกฎหมาย (1 บรรทัด เลื่อนขึ้น-ลง)
-    function renderTicker() {
-      const track = document.getElementById("tickerTrack");
-      const list = portalData.inspections.length > 0
-        ? portalData.inspections
-        : [{ title: "ยังไม่มีแผนงานตรวจสอบตามกฎหมาย", day: "--", month: "---" }];
-
-      if (currentTickerIndex >= list.length) currentTickerIndex = 0;
-
-      track.innerHTML = list.map((item, idx) => `
-        <div class="ticker-item gap-4 px-3 sm:px-5">
-          <div class="flex min-w-0 items-center gap-4">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-500/15 font-mono text-sm font-bold text-sky-300">
-              ${String(idx + 1).padStart(2, "0")}
-            </span>
-            <p class="truncate text-lg font-semibold text-white sm:text-xl">${escapeHtml(item.title)}</p>
-          </div>
-          <div class="shrink-0 rounded-xl border border-white/10 bg-white/5 px-4 py-1.5 text-center">
-            <div class="text-xl font-bold leading-none text-sky-400">${escapeHtml(item.day)}</div>
-            <div class="mt-1 text-xs font-medium text-slate-300">${escapeHtml(item.month)}</div>
-          </div>
-        </div>
-      `).join("");
-
-      updateTickerPosition();
-    }
-
-    function updateTickerPosition() {
-      const listLen = Math.max(portalData.inspections.length, 1);
-      const track = document.getElementById("tickerTrack");
-      track.style.transform = `translateY(-${currentTickerIndex * 84}px)`;
-      document.getElementById("tickerCounter").textContent =
-        `${String(currentTickerIndex + 1).padStart(2, "0")} / ${String(listLen).padStart(2, "0")}`;
-    }
-
-    function nextTicker() {
-      const listLen = portalData.inspections.length;
-      if (listLen <= 1) return;
-      currentTickerIndex = (currentTickerIndex + 1) % listLen;
-      updateTickerPosition();
-    }
-
-    function prevTicker() {
-      const listLen = portalData.inspections.length;
-      if (listLen <= 1) return;
-      currentTickerIndex = (currentTickerIndex - 1 + listLen) % listLen;
-      updateTickerPosition();
-    }
-
-    function startTickerAuto() {
-      if (tickerInterval) clearInterval(tickerInterval);
-      tickerInterval = setInterval(() => {
-        if (!isTickerPaused) nextTicker();
-      }, 3500);
-    }
-
-    const tickerWrapper = document.getElementById("tickerWrapper");
-    tickerWrapper.addEventListener("mouseenter", () => {
-      isTickerPaused = true;
-      const badge = document.getElementById("tickerAutoBadge");
-      badge.className = "inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-300";
-      badge.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>PAUSED`;
-    });
-    tickerWrapper.addEventListener("mouseleave", () => {
-      isTickerPaused = false;
-      const badge = document.getElementById("tickerAutoBadge");
-      badge.className = "inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300";
-      badge.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>AUTO`;
-    });
-
-    document.getElementById("tickerNextBtn").addEventListener("click", nextTicker);
-    document.getElementById("tickerPrevBtn").addEventListener("click", prevTicker);
-
-    // Render 3: ลิงก์งานกิจกรรมอื่นๆ
-    function renderLinks() {
-      const grid = document.getElementById("linksGrid");
-      if (portalData.links.length === 0) {
-        grid.innerHTML = `<p class="col-span-full py-8 text-center text-sm text-slate-500">ยังไม่มีลิงก์งานกิจกรรมในระบบ</p>`;
-        return;
-      }
-
-      grid.innerHTML = portalData.links.map(link => `
-        <a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer"
-          class="group flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-sky-500/10">
-          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#005bac]/40 to-sky-500/20 text-sky-400 transition group-hover:scale-105">
-            <i class="fa-solid fa-arrow-up-right-from-square text-lg"></i>
-          </div>
-          <div class="min-w-0 flex-1">
-            <h3 class="font-semibold text-white transition group-hover:text-sky-300">${escapeHtml(link.title)}</h3>
-            <p class="mt-1 line-clamp-2 text-xs text-slate-400">${escapeHtml(link.desc || link.url)}</p>
-          </div>
-        </a>
-      `).join("");
-    }
-
-    // Render Admin Lists
-    function renderAdminLists() {
-      // Announcements
-      const aList = document.getElementById("adminAnnouncementsList");
-      aList.innerHTML = portalData.announcements.map((text, idx) => `
-        <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-black/40 p-2.5">
-          <input type="text" value="${escapeHtml(text)}" data-type="announcement" data-index="${idx}"
-            class="admin-edit-input flex-1 rounded-lg bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400" />
-          <button type="button" data-delete="announcement" data-index="${idx}"
-            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-500/20 hover:text-rose-400">
-            <i class="fa-solid fa-trash-can"></i>
-          </button>
-        </div>
-      `).join("");
-
-      // Inspections
-      const iList = document.getElementById("adminInspectionsList");
-      iList.innerHTML = portalData.inspections.map((item, idx) => `
-        <div class="flex flex-col gap-2 rounded-xl border border-white/10 bg-black/40 p-3 sm:flex-row sm:items-center">
-          <input type="text" value="${escapeHtml(item.title)}" data-type="inspection-title" data-index="${idx}"
-            class="admin-edit-input flex-1 rounded-lg bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400" />
-          <input type="text" value="${escapeHtml(item.day)}" data-type="inspection-day" data-index="${idx}"
-            class="admin-edit-input w-full rounded-lg bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400 sm:w-20" />
-          <input type="text" value="${escapeHtml(item.month)}" data-type="inspection-month" data-index="${idx}"
-            class="admin-edit-input w-full rounded-lg bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400 sm:w-32" />
-          <button type="button" data-delete="inspection" data-index="${idx}"
-            class="flex h-9 w-9 shrink-0 items-center justify-center self-end rounded-lg text-slate-400 transition hover:bg-rose-500/20 hover:text-rose-400 sm:self-center">
-            <i class="fa-solid fa-trash-can"></i>
-          </button>
-        </div>
-      `).join("");
-
-      // Links
-      const lList = document.getElementById("adminLinksList");
-      lList.innerHTML = portalData.links.map((item, idx) => `
-        <div class="flex flex-col gap-2 rounded-xl border border-white/10 bg-black/40 p-3 sm:flex-row sm:items-center">
-          <input type="text" value="${escapeHtml(item.title)}" data-type="link-title" data-index="${idx}"
-            class="admin-edit-input flex-1 rounded-lg bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400" />
-          <input type="url" value="${escapeHtml(item.url)}" data-type="link-url" data-index="${idx}"
-            class="admin-edit-input flex-1 rounded-lg bg-white/5 px-3 py-2 text-sm text-slate-300 focus:outline-none focus:ring-1 focus:ring-sky-400" />
-          <input type="text" value="${escapeHtml(item.desc || "")}" data-type="link-desc" data-index="${idx}" placeholder="คำอธิบาย"
-            class="admin-edit-input w-full rounded-lg bg-white/5 px-3 py-2 text-sm text-slate-300 focus:outline-none focus:ring-1 focus:ring-sky-400 sm:w-44" />
-          <button type="button" data-delete="link" data-index="${idx}"
-            class="flex h-9 w-9 shrink-0 items-center justify-center self-end rounded-lg text-slate-400 transition hover:bg-rose-500/20 hover:text-rose-400 sm:self-center">
-            <i class="fa-solid fa-trash-can"></i>
-          </button>
-        </div>
-      `).join("");
-
-      // Bind inline edits
-      document.querySelectorAll(".admin-edit-input").forEach(input => {
-        input.addEventListener("change", (e) => {
-          const idx = Number(e.target.dataset.index);
-          const type = e.target.dataset.type;
-          const val = e.target.value.trim();
-
-          if (type === "announcement") portalData.announcements[idx] = val;
-          if (type === "inspection-title") portalData.inspections[idx].title = val;
-          if (type === "inspection-day") portalData.inspections[idx].day = val;
-          if (type === "inspection-month") portalData.inspections[idx].month = val;
-          if (type === "link-title") portalData.links[idx].title = val;
-          if (type === "link-url") portalData.links[idx].url = val;
-          if (type === "link-desc") portalData.links[idx].desc = val;
-          saveToFirebase();
-        });
-      });
-
-      // Bind deletes
-      document.querySelectorAll("[data-delete]").forEach(btn => {
-        btn.addEventListener("click", (e) => {
-          const idx = Number(e.currentTarget.dataset.index);
-          const type = e.currentTarget.dataset.delete;
-          if (type === "announcement") portalData.announcements.splice(idx, 1);
-          if (type === "inspection") portalData.inspections.splice(idx, 1);
-          if (type === "link") portalData.links.splice(idx, 1);
-          saveToFirebase();
-        });
-      });
-    }
-
-    function renderAll() {
-      renderMarquee();
-      renderTicker();
-      renderLinks();
-      renderAdminLists();
-    }
-
-    // Add Actions
-    document.getElementById("addAnnouncementBtn").addEventListener("click", () => {
-      const input = document.getElementById("newAnnouncementInput");
-      const val = input.value.trim();
-      if (!val) return;
-      portalData.announcements.unshift(val);
-      input.value = "";
-      saveToFirebase();
-    });
-
-    document.getElementById("addInspectionBtn").addEventListener("click", () => {
-      const title = document.getElementById("newInspectionTitle").value.trim();
-      const day = document.getElementById("newInspectionDay").value.trim() || "-";
-      const month = document.getElementById("newInspectionMonth").value.trim() || "-";
-      if (!title) return;
-      portalData.inspections.push({ title, day, month });
-      document.getElementById("newInspectionTitle").value = "";
-      document.getElementById("newInspectionDay").value = "";
-      document.getElementById("newInspectionMonth").value = "";
-      saveToFirebase();
-    });
-
-    document.getElementById("addLinkBtn").addEventListener("click", () => {
-      const title = document.getElementById("newLinkTitle").value.trim();
-      const url = document.getElementById("newLinkUrl").value.trim();
-      const desc = document.getElementById("newLinkDesc").value.trim();
-      if (!title || !url) return;
-      portalData.links.push({ title, url, desc });
-      document.getElementById("newLinkTitle").value = "";
-      document.getElementById("newLinkUrl").value = "";
-      document.getElementById("newLinkDesc").value = "";
-      saveToFirebase();
-    });
-
-    // Modal & Auth Controls
-    const pinModal = document.getElementById("pinModal");
-    const adminModal = document.getElementById("adminModal");
-    const pinInput = document.getElementById("pinInput");
-    const pinError = document.getElementById("pinError");
-
-    document.getElementById("openAdminBtn").addEventListener("click", () => {
-      pinError.classList.add("hidden");
-      pinInput.value = "";
-      pinModal.classList.remove("hidden");
-      pinModal.classList.add("flex");
-      setTimeout(() => pinInput.focus(), 50);
-    });
-
-    document.getElementById("closePinModalBtn").addEventListener("click", () => {
-      pinModal.classList.add("hidden");
-      pinModal.classList.remove("flex");
-    });
-
-    document.getElementById("pinForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (pinInput.value === ADMIN_PIN) {
-        pinModal.classList.add("hidden");
-        pinModal.classList.remove("flex");
-        adminModal.classList.remove("hidden");
-        adminModal.classList.add("flex");
-        renderAdminLists();
-      } else {
-        pinError.classList.remove("hidden");
-        pinInput.select();
-      }
-    });
-
-    const closeAdmin = () => {
-      adminModal.classList.add("hidden");
-      adminModal.classList.remove("flex");
-    };
-    document.getElementById("closeAdminModalBtn").addEventListener("click", closeAdmin);
-    document.getElementById("logoutAdminBtn").addEventListener("click", closeAdmin);
-
-    // Admin Tabs
-    document.querySelectorAll(".admin-tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        const target = tab.dataset.tab;
-        document.querySelectorAll(".admin-tab").forEach(t => {
-          t.classList.remove("border-sky-400", "text-sky-300");
-          t.classList.add("border-transparent", "text-slate-400");
-        });
-        tab.classList.add("border-sky-400", "text-sky-300");
-        tab.classList.remove("border-transparent", "text-slate-400");
-
-        ["announcements", "inspections", "links"].forEach(id => {
-          document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== target);
-        });
-      });
-    });
-
-    // Initial Render
-    renderAll();
-    startTickerAuto();
-  </script>
-</body>
-</html>
+      return String(str
