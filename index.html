@@ -150,9 +150,7 @@
         <span>LIVE • ประกาศจากโรงงาน</span>
       </div>
       <div class="marquee-wrapper py-3">
-        <div id="marqueeTrack" class="marquee-track text-slate-100">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="marqueeTrack" class="marquee-track text-slate-100"></div>
       </div>
     </section>
 
@@ -177,14 +175,10 @@
         </div>
       </div>
 
-      <!-- Ticker Container -->
       <div id="tickerWrapper" class="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/40 p-2 sm:p-3">
         <div class="ticker-viewport flex-1">
-          <div id="tickerTrack" class="ticker-track">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="tickerTrack" class="ticker-track"></div>
         </div>
-        <!-- Up/Down Controls -->
         <div class="flex shrink-0 flex-col gap-1.5 pr-1">
           <button id="tickerPrevBtn" type="button" title="รายการก่อนหน้า" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:border-sky-400/50 hover:bg-sky-500/20 hover:text-white">
             <i class="fa-solid fa-chevron-up text-xs"></i>
@@ -209,9 +203,7 @@
         <p class="text-sm text-slate-400">รวบรวมลิงก์เอกสาร แบบฟอร์ม และกิจกรรมสำคัญของฝ่าย</p>
       </div>
 
-      <div id="linksGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <!-- Rendered by JS -->
-      </div>
+      <div id="linksGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
   </main>
 
@@ -254,7 +246,7 @@
           </div>
           <div>
             <h3 class="text-lg font-bold text-white">Admin Settings Panel</h3>
-            <p class="text-xs text-slate-400">จัดการประกาศ แผนงานตรวจสอบ ลิงก์กิจกรรม และตั้งค่าระบบ</p>
+            <p class="text-xs text-slate-400">จัดการประกาศ แผนงานตรวจสอบ ลิงก์กิจกรรม สำรองข้อมูล และตั้งค่าระบบ</p>
           </div>
         </div>
         <button id="logoutAdminBtn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-sm font-medium text-rose-300 transition hover:bg-rose-500/20">
@@ -275,7 +267,7 @@
           <i class="fa-solid fa-link mr-2"></i>3. ลิงก์งานกิจกรรมอื่นๆ
         </button>
         <button type="button" data-tab="settings" class="admin-tab whitespace-nowrap border-b-2 border-transparent px-5 py-3.5 text-sm font-semibold text-slate-400 transition hover:text-white">
-          <i class="fa-solid fa-gear mr-2"></i>4. ตั้งค่าระบบ
+          <i class="fa-solid fa-gear mr-2"></i>4. ตั้งค่า & สำรองข้อมูล
         </button>
       </div>
 
@@ -325,8 +317,9 @@
           <div id="adminLinksList" class="space-y-2.5"></div>
         </div>
 
-        <!-- Tab 4: System Settings (Auto-Refresh) -->
+        <!-- Tab 4: System Settings & Backup/Restore -->
         <div id="tab-settings" class="hidden space-y-6">
+          <!-- Auto-Refresh Card -->
           <div class="rounded-2xl border border-white/10 bg-black/40 p-5 sm:p-6">
             <div class="flex items-start justify-between gap-4">
               <div>
@@ -355,6 +348,31 @@
             </div>
             <p id="settingsStatusText" class="mt-3 text-xs text-slate-400"></p>
           </div>
+
+          <!-- Backup & Restore Card -->
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-5 sm:p-6">
+            <h4 class="flex items-center gap-2 text-base font-bold text-white">
+              <i class="fa-solid fa-database text-emerald-400"></i>
+              สำรองและกู้คืนข้อมูล (Backup &amp; Restore)
+            </h4>
+            <p class="mt-1 text-sm text-slate-400">
+              ดาวน์โหลดข้อมูลทั้งหมด (ประกาศ แผนงานตรวจสอบ ลิงก์กิจกรรม และการตั้งค่า) เป็นไฟล์ <code class="rounded bg-white/10 px-1.5 py-0.5 text-xs text-sky-300">.json</code> หรือนำเข้าไฟล์ที่สำรองไว้เพื่อกู้คืนข้อมูลทันที
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-3 border-t border-white/10 pt-5">
+              <button id="exportBackupBtn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500">
+                <i class="fa-solid fa-download"></i> ดาวน์โหลดไฟล์สำรอง (.json)
+              </button>
+              <button id="copyBackupBtn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10">
+                <i class="fa-solid fa-copy"></i> คัดลอก JSON
+              </button>
+              <label for="importBackupInput" class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-sky-400/40 bg-sky-500/15 px-5 py-2.5 text-sm font-semibold text-sky-300 transition hover:bg-sky-500/25">
+                <i class="fa-solid fa-upload"></i> นำเข้าไฟล์สำรอง (.json)
+                <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+            <p id="backupStatusText" class="mt-3 text-xs text-slate-400"></p>
+          </div>
         </div>
       </div>
 
@@ -371,26 +389,11 @@
     </div>
   </div>
 
-  <!-- Firebase + App Logic -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    // ค่า Firebase Config ของโปรเจกต์ tttspm2engineer
-    const firebaseConfig = {
-      apiKey: "AIzaSyCj4-sD4QHNMaU5Szh5gISw17QQLq16MPo",
-      authDomain: "tttspm2engineer.firebaseapp.com",
-      projectId: "tttspm2engineer",
-      storageBucket: "tttspm2engineer.firebasestorage.app",
-      messagingSenderId: "515886569027",
-      appId: "1:515886569027:web:2c90ee5a4071ed695a26f6",
-      measurementId: "G-T239B1TQZ8"
-    };
-
+  <!-- 1. Main UI Script (ทำงานทันทีไม่ต้องรอ Firebase CDN) -->
+  <script>
     const ADMIN_PIN = "9921";
     const STORAGE_KEY = "toray_engineering_portal_v2";
 
-    // ข้อมูลเริ่มต้น (กรณีฐานข้อมูลว่างหรือยังไม่ได้เชื่อมต่อ)
     const defaultData = {
       announcements: [
         "แจ้งปิดซ่อมบำรุงระบบไฟฟ้าอาคาร A วันเสาร์ที่ 26 ธ.ค. เวลา 08:00 - 12:00 น. กรุณาสำรองข้อมูลก่อนเวลาดังกล่าว",
@@ -414,29 +417,47 @@
       }
     };
 
+    function normalizeSettings(raw) {
+      const enabled = raw && typeof raw.autoRefreshEnabled === "boolean" ? raw.autoRefreshEnabled : true;
+      const mins = raw && Number.isFinite(Number(raw.autoRefreshMinutes)) && Number(raw.autoRefreshMinutes) >= 1
+        ? Math.min(1440, Math.round(Number(raw.autoRefreshMinutes)))
+        : 10;
+      return { autoRefreshEnabled: enabled, autoRefreshMinutes: mins };
+    }
+
+    function loadLocalData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            announcements: Array.isArray(parsed.announcements) ? parsed.announcements : defaultData.announcements,
+            inspections: Array.isArray(parsed.inspections) ? parsed.inspections : defaultData.inspections,
+            links: Array.isArray(parsed.links) ? parsed.links : defaultData.links,
+            settings: normalizeSettings(parsed.settings)
+          };
+        }
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(defaultData));
+    }
+
+    function saveLocalData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(portalData));
+      } catch (_) {}
+    }
+
     let portalData = loadLocalData();
     let currentTickerIndex = 0;
     let tickerInterval = null;
     let isTickerPaused = false;
     let autoRefreshTimer = null;
 
-    // เชื่อมต่อ Firebase
-    let db = null;
-    let portalDocRef = null;
-    try {
-      const app = initializeApp(firebaseConfig);
-      db = getFirestore(app);
-      portalDocRef = doc(db, "toray_portal", "main_data");
-      initRealtimeSync();
-    } catch (err) {
-      console.error("Firebase Init Error:", err);
-      setDbStatus("offline");
-    }
-
-    function setDbStatus(status) {
+    window.setDbStatus = function(status) {
       const badge = document.getElementById("dbStatusBadge");
       const dot = document.getElementById("dbStatusDot");
       const text = document.getElementById("dbStatusText");
+      if (!badge || !dot || !text) return;
 
       if (status === "connected") {
         badge.className = "inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300";
@@ -451,32 +472,29 @@
         dot.className = "h-2 w-2 rounded-full bg-rose-400";
         text.textContent = "Offline";
       }
-    }
+    };
 
-    function normalizeSettings(raw) {
-      const enabled = raw && typeof raw.autoRefreshEnabled === "boolean" ? raw.autoRefreshEnabled : true;
-      const mins = raw && Number.isFinite(Number(raw.autoRefreshMinutes)) && Number(raw.autoRefreshMinutes) >= 1
-        ? Math.min(1440, Math.round(Number(raw.autoRefreshMinutes)))
-        : 10;
-      return { autoRefreshEnabled: enabled, autoRefreshMinutes: mins };
-    }
+    window.getPortalData = function() {
+      return portalData;
+    };
 
-    function loadLocalData() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          parsed.settings = normalizeSettings(parsed.settings);
-          return parsed;
-        }
-      } catch (_) {}
-      return structuredClone(defaultData);
-    }
+    window.applyRemoteData = function(remote) {
+      portalData = {
+        announcements: Array.isArray(remote.announcements) ? remote.announcements : [],
+        inspections: Array.isArray(remote.inspections) ? remote.inspections : [],
+        links: Array.isArray(remote.links) ? remote.links : [],
+        settings: normalizeSettings(remote.settings)
+      };
+      saveLocalData();
+      renderAll();
+    };
 
-    function saveLocalData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(portalData));
-      } catch (_) {}
+    function persistData() {
+      saveLocalData();
+      renderAll();
+      if (typeof window.savePortalDataToFirebase === "function") {
+        window.savePortalDataToFirebase(portalData);
+      }
     }
 
     function applyAutoRefresh() {
@@ -506,54 +524,6 @@
       }
     }
 
-    function initRealtimeSync() {
-      setDbStatus("syncing");
-      onSnapshot(
-        portalDocRef,
-        (snapshot) => {
-          setDbStatus("connected");
-          if (snapshot.exists()) {
-            const remote = snapshot.data();
-            portalData = {
-              announcements: Array.isArray(remote.announcements) ? remote.announcements : [],
-              inspections: Array.isArray(remote.inspections) ? remote.inspections : [],
-              links: Array.isArray(remote.links) ? remote.links : [],
-              settings: normalizeSettings(remote.settings)
-            };
-            saveLocalData();
-            renderAll();
-          } else {
-            saveToFirebase();
-          }
-        },
-        (error) => {
-          console.error("Firestore Sync Error:", error);
-          setDbStatus("offline");
-        }
-      );
-    }
-
-    async function saveToFirebase() {
-      saveLocalData();
-      renderAll();
-      if (!portalDocRef) return;
-      setDbStatus("syncing");
-      try {
-        await setDoc(portalDocRef, {
-          announcements: portalData.announcements,
-          inspections: portalData.inspections,
-          links: portalData.links,
-          settings: normalizeSettings(portalData.settings),
-          updatedAt: new Date().toISOString()
-        });
-        setDbStatus("connected");
-      } catch (err) {
-        console.error("Save Error:", err);
-        setDbStatus("offline");
-        alert("ไม่สามารถบันทึกข้อมูลขึ้น Firebase ได้: " + err.message);
-      }
-    }
-
     // นาฬิกาเรียลไทม์ภาษาไทย
     function updateClock() {
       const now = new Date();
@@ -569,4 +539,453 @@
     setInterval(updateClock, 1000);
 
     function escapeHtml(str) {
-      return String(str
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderMarquee() {
+      const track = document.getElementById("marqueeTrack");
+      const items = portalData.announcements.length > 0
+        ? portalData.announcements
+        : ["ยังไม่มีประกาศจากโรงงานในขณะนี้"];
+
+      const chunk = items
+        .map(text => `<span class="marquee-text mx-10 inline-flex items-center gap-3 text-white"><i class="fa-solid fa-circle text-[8px] text-sky-400"></i>${escapeHtml(text)}</span>`)
+        .join("");
+
+      track.innerHTML = chunk + chunk;
+    }
+
+    function renderTicker() {
+      const track = document.getElementById("tickerTrack");
+      const list = portalData.inspections.length > 0
+        ? portalData.inspections
+        : [{ title: "ยังไม่มีแผนงานตรวจสอบตามกฎหมาย", day: "--", month: "---" }];
+
+      if (currentTickerIndex >= list.length) currentTickerIndex = 0;
+
+      track.innerHTML = list.map((item, idx) => `
+        <div class="ticker-item gap-4 px-3 sm:px-5">
+          <div class="flex min-w-0 items-center gap-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-500/15 font-mono text-sm font-bold text-sky-300">
+              ${String(idx + 1).padStart(2, "0")}
+            </span>
+            <p class="truncate text-lg font-semibold text-white sm:text-xl">${escapeHtml(item.title)}</p>
+          </div>
+          <div class="shrink-0 rounded-xl border border-white/10 bg-white/5 px-4 py-1.5 text-center">
+            <div class="text-xl font-bold leading-none text-sky-400">${escapeHtml(item.day)}</div>
+            <div class="mt-1 text-xs font-medium text-slate-300">${escapeHtml(item.month)}</div>
+          </div>
+        </div>
+      `).join("");
+
+      updateTickerPosition();
+    }
+
+    function updateTickerPosition() {
+      const listLen = Math.max(portalData.inspections.length, 1);
+      const track = document.getElementById("tickerTrack");
+      track.style.transform = `translateY(-${currentTickerIndex * 84}px)`;
+      document.getElementById("tickerCounter").textContent =
+        `${String(currentTickerIndex + 1).padStart(2, "0")} / ${String(listLen).padStart(2, "0")}`;
+    }
+
+    function nextTicker() {
+      const listLen = portalData.inspections.length;
+      if (listLen <= 1) return;
+      currentTickerIndex = (currentTickerIndex + 1) % listLen;
+      updateTickerPosition();
+    }
+
+    function prevTicker() {
+      const listLen = portalData.inspections.length;
+      if (listLen <= 1) return;
+      currentTickerIndex = (currentTickerIndex - 1 + listLen) % listLen;
+      updateTickerPosition();
+    }
+
+    function startTickerAuto() {
+      if (tickerInterval) clearInterval(tickerInterval);
+      tickerInterval = setInterval(() => {
+        if (!isTickerPaused) nextTicker();
+      }, 3500);
+    }
+
+    const tickerWrapper = document.getElementById("tickerWrapper");
+    tickerWrapper.addEventListener("mouseenter", () => {
+      isTickerPaused = true;
+      const badge = document.getElementById("tickerAutoBadge");
+      badge.className = "inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-300";
+      badge.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>PAUSED`;
+    });
+    tickerWrapper.addEventListener("mouseleave", () => {
+      isTickerPaused = false;
+      const badge = document.getElementById("tickerAutoBadge");
+      badge.className = "inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300";
+      badge.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>AUTO`;
+    });
+
+    document.getElementById("tickerNextBtn").addEventListener("click", nextTicker);
+    document.getElementById("tickerPrevBtn").addEventListener("click", prevTicker);
+
+    function renderLinks() {
+      const grid = document.getElementById("linksGrid");
+      if (portalData.links.length === 0) {
+        grid.innerHTML = `<p class="col-span-full py-8 text-center text-sm text-slate-500">ยังไม่มีลิงก์งานกิจกรรมในระบบ</p>`;
+        return;
+      }
+
+      grid.innerHTML = portalData.links.map(link => `
+        <a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer"
+          class="group flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-sky-500/10">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#005bac]/40 to-sky-500/20 text-sky-400 transition group-hover:scale-105">
+            <i class="fa-solid fa-arrow-up-right-from-square text-lg"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="font-semibold text-white transition group-hover:text-sky-300">${escapeHtml(link.title)}</h3>
+            <p class="mt-1 line-clamp-2 text-xs text-slate-400">${escapeHtml(link.desc || link.url)}</p>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    function renderAdminSettings() {
+      const s = normalizeSettings(portalData.settings);
+      document.getElementById("settingAutoRefreshEnabled").checked = s.autoRefreshEnabled;
+      document.getElementById("settingAutoRefreshMinutes").value = s.autoRefreshMinutes;
+    }
+
+    function renderAdminLists() {
+      const aList = document.getElementById("adminAnnouncementsList");
+      aList.innerHTML = portalData.announcements.map((text, idx) => `
+        <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-black/40 p-2.5">
+          <input type="text" value="${escapeHtml(text)}" data-type="announcement" data-index="${idx}"
+            class="admin-edit-input flex-1 rounded-lg bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400" />
+          <button type="button" data-delete="announcement" data-index="${idx}"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-500/20 hover:text-rose-400">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      `).join("");
+
+      const iList = document.getElementById("adminInspectionsList");
+      iList.innerHTML = portalData.inspections.map((item, idx) => `
+        <div class="flex flex-col gap-2 rounded-xl border border-white/10 bg-black/40 p-3 sm:flex-row sm:items-center">
+          <input type="text" value="${escapeHtml(item.title)}" data-type="inspection-title" data-index="${idx}"
+            class="admin-edit-input flex-1 rounded-lg bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400" />
+          <input type="text" value="${escapeHtml(item.day)}" data-type="inspection-day" data-index="${idx}"
+            class="admin-edit-input w-full rounded-lg bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400 sm:w-20" />
+          <input type="text" value="${escapeHtml(item.month)}" data-type="inspection-month" data-index="${idx}"
+            class="admin-edit-input w-full rounded-lg bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400 sm:w-32" />
+          <button type="button" data-delete="inspection" data-index="${idx}"
+            class="flex h-9 w-9 shrink-0 items-center justify-center self-end rounded-lg text-slate-400 transition hover:bg-rose-500/20 hover:text-rose-400 sm:self-center">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      `).join("");
+
+      const lList = document.getElementById("adminLinksList");
+      lList.innerHTML = portalData.links.map((item, idx) => `
+        <div class="flex flex-col gap-2 rounded-xl border border-white/10 bg-black/40 p-3 sm:flex-row sm:items-center">
+          <input type="text" value="${escapeHtml(item.title)}" data-type="link-title" data-index="${idx}"
+            class="admin-edit-input flex-1 rounded-lg bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400" />
+          <input type="url" value="${escapeHtml(item.url)}" data-type="link-url" data-index="${idx}"
+            class="admin-edit-input flex-1 rounded-lg bg-white/5 px-3 py-2 text-sm text-slate-300 focus:outline-none focus:ring-1 focus:ring-sky-400" />
+          <input type="text" value="${escapeHtml(item.desc || "")}" data-type="link-desc" data-index="${idx}" placeholder="คำอธิบาย"
+            class="admin-edit-input w-full rounded-lg bg-white/5 px-3 py-2 text-sm text-slate-300 focus:outline-none focus:ring-1 focus:ring-sky-400 sm:w-44" />
+          <button type="button" data-delete="link" data-index="${idx}"
+            class="flex h-9 w-9 shrink-0 items-center justify-center self-end rounded-lg text-slate-400 transition hover:bg-rose-500/20 hover:text-rose-400 sm:self-center">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".admin-edit-input").forEach(input => {
+        input.addEventListener("change", (e) => {
+          const idx = Number(e.target.dataset.index);
+          const type = e.target.dataset.type;
+          const val = e.target.value.trim();
+
+          if (type === "announcement") portalData.announcements[idx] = val;
+          if (type === "inspection-title") portalData.inspections[idx].title = val;
+          if (type === "inspection-day") portalData.inspections[idx].day = val;
+          if (type === "inspection-month") portalData.inspections[idx].month = val;
+          if (type === "link-title") portalData.links[idx].title = val;
+          if (type === "link-url") portalData.links[idx].url = val;
+          if (type === "link-desc") portalData.links[idx].desc = val;
+          persistData();
+        });
+      });
+
+      document.querySelectorAll("[data-delete]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const idx = Number(e.currentTarget.dataset.index);
+          const type = e.currentTarget.dataset.delete;
+          if (type === "announcement") portalData.announcements.splice(idx, 1);
+          if (type === "inspection") portalData.inspections.splice(idx, 1);
+          if (type === "link") portalData.links.splice(idx, 1);
+          persistData();
+        });
+      });
+    }
+
+    function renderAll() {
+      renderMarquee();
+      renderTicker();
+      renderLinks();
+      renderAdminLists();
+      renderAdminSettings();
+      applyAutoRefresh();
+    }
+
+    // Add Actions
+    document.getElementById("addAnnouncementBtn").addEventListener("click", () => {
+      const input = document.getElementById("newAnnouncementInput");
+      const val = input.value.trim();
+      if (!val) return;
+      portalData.announcements.unshift(val);
+      input.value = "";
+      persistData();
+    });
+
+    document.getElementById("addInspectionBtn").addEventListener("click", () => {
+      const title = document.getElementById("newInspectionTitle").value.trim();
+      const day = document.getElementById("newInspectionDay").value.trim() || "-";
+      const month = document.getElementById("newInspectionMonth").value.trim() || "-";
+      if (!title) return;
+      portalData.inspections.push({ title, day, month });
+      document.getElementById("newInspectionTitle").value = "";
+      document.getElementById("newInspectionDay").value = "";
+      document.getElementById("newInspectionMonth").value = "";
+      persistData();
+    });
+
+    document.getElementById("addLinkBtn").addEventListener("click", () => {
+      const title = document.getElementById("newLinkTitle").value.trim();
+      const url = document.getElementById("newLinkUrl").value.trim();
+      const desc = document.getElementById("newLinkDesc").value.trim();
+      if (!title || !url) return;
+      portalData.links.push({ title, url, desc });
+      document.getElementById("newLinkTitle").value = "";
+      document.getElementById("newLinkUrl").value = "";
+      document.getElementById("newLinkDesc").value = "";
+      persistData();
+    });
+
+    // Save Auto-Refresh Settings
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      const enabled = document.getElementById("settingAutoRefreshEnabled").checked;
+      const minsRaw = parseInt(document.getElementById("settingAutoRefreshMinutes").value, 10);
+      const mins = Number.isFinite(minsRaw) && minsRaw >= 1 ? Math.min(1440, minsRaw) : 10;
+      portalData.settings = {
+        autoRefreshEnabled: enabled,
+        autoRefreshMinutes: mins
+      };
+      persistData();
+    });
+
+    // Backup & Restore Actions
+    function setBackupStatus(message, isError = false) {
+      const el = document.getElementById("backupStatusText");
+      el.textContent = message;
+      el.className = isError ? "mt-3 text-xs text-rose-400" : "mt-3 text-xs text-emerald-400";
+    }
+
+    function buildBackupPayload() {
+      return JSON.stringify({
+        portal: "Toray Engineering Portal",
+        exportedAt: new Date().toISOString(),
+        data: {
+          announcements: portalData.announcements,
+          inspections: portalData.inspections,
+          links: portalData.links,
+          settings: normalizeSettings(portalData.settings)
+        }
+      }, null, 2);
+    }
+
+    document.getElementById("exportBackupBtn").addEventListener("click", () => {
+      const payload = buildBackupPayload();
+      const blob = new Blob([payload], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `toray-portal-backup-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setBackupStatus(`ดาวน์โหลดไฟล์สำรอง toray-portal-backup-${dateStr}.json เรียบร้อยแล้ว`);
+    });
+
+    document.getElementById("copyBackupBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildBackupPayload());
+        setBackupStatus("คัดลอกข้อมูลสำรอง (JSON) ลงคลิปบอร์ดแล้ว");
+      } catch (_) {
+        setBackupStatus("ไม่สามารถคัดลอกได้ กรุณาใช้ปุ่มดาวน์โหลดไฟล์สำรองแทน", true);
+      }
+    });
+
+    document.getElementById("importBackupInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const parsed = JSON.parse(event.target.result);
+          const source = parsed && parsed.data ? parsed.data : parsed;
+          if (!source || (!Array.isArray(source.announcements) && !Array.isArray(source.inspections) && !Array.isArray(source.links))) {
+            setBackupStatus("รูปแบบไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่ส่งออกจากระบบนี้", true);
+            return;
+          }
+
+          if (!confirm("ต้องการกู้คืนข้อมูลจากไฟล์นี้ใช่หรือไม่? ข้อมูลปัจจุบันจะถูกแทนที่ทันที")) {
+            return;
+          }
+
+          portalData = {
+            announcements: Array.isArray(source.announcements) ? source.announcements : [],
+            inspections: Array.isArray(source.inspections) ? source.inspections : [],
+            links: Array.isArray(source.links) ? source.links : [],
+            settings: normalizeSettings(source.settings)
+          };
+          persistData();
+          setBackupStatus(`กู้คืนข้อมูลจากไฟล์ ${file.name} และซิงก์ขึ้นระบบเรียบร้อยแล้ว`);
+        } catch (err) {
+          setBackupStatus("อ่านไฟล์ไม่สำเร็จ: " + err.message, true);
+        } finally {
+          e.target.value = "";
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    // Modal & Auth Controls
+    const pinModal = document.getElementById("pinModal");
+    const adminModal = document.getElementById("adminModal");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
+
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      pinError.classList.add("hidden");
+      pinInput.value = "";
+      pinModal.classList.remove("hidden");
+      pinModal.classList.add("flex");
+      setTimeout(() => pinInput.focus(), 50);
+    });
+
+    document.getElementById("closePinModalBtn").addEventListener("click", () => {
+      pinModal.classList.add("hidden");
+      pinModal.classList.remove("flex");
+    });
+
+    document.getElementById("pinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (pinInput.value === ADMIN_PIN) {
+        pinModal.classList.add("hidden");
+        pinModal.classList.remove("flex");
+        adminModal.classList.remove("hidden");
+        adminModal.classList.add("flex");
+        renderAdminLists();
+        renderAdminSettings();
+      } else {
+        pinError.classList.remove("hidden");
+        pinInput.select();
+      }
+    });
+
+    const closeAdmin = () => {
+      adminModal.classList.add("hidden");
+      adminModal.classList.remove("flex");
+    };
+    document.getElementById("closeAdminModalBtn").addEventListener("click", closeAdmin);
+    document.getElementById("logoutAdminBtn").addEventListener("click", closeAdmin);
+
+    // Admin Tabs
+    document.querySelectorAll(".admin-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.tab;
+        document.querySelectorAll(".admin-tab").forEach(t => {
+          t.classList.remove("border-sky-400", "text-sky-300");
+          t.classList.add("border-transparent", "text-slate-400");
+        });
+        tab.classList.add("border-sky-400", "text-sky-300");
+        tab.classList.remove("border-transparent", "text-slate-400");
+
+        ["announcements", "inspections", "links", "settings"].forEach(id => {
+          document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== target);
+        });
+      });
+    });
+
+    // Initial Render
+    renderAll();
+    startTickerAuto();
+  </script>
+
+  <!-- 2. Firebase Real-time Sync Module (แยกออกจากสคริปต์หลักเพื่อไม่ให้หน้าเว็บค้าง) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCj4-sD4QHNMaU5Szh5gISw17QQLq16MPo",
+      authDomain: "tttspm2engineer.firebaseapp.com",
+      projectId: "tttspm2engineer",
+      storageBucket: "tttspm2engineer.firebasestorage.app",
+      messagingSenderId: "515886569027",
+      appId: "1:515886569027:web:2c90ee5a4071ed695a26f6",
+      measurementId: "G-T239B1TQZ8"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const portalDocRef = doc(db, "toray_portal", "main_data");
+
+      window.savePortalDataToFirebase = async function(data) {
+        window.setDbStatus("syncing");
+        try {
+          await setDoc(portalDocRef, {
+            announcements: data.announcements,
+            inspections: data.inspections,
+            links: data.links,
+            settings: data.settings,
+            updatedAt: new Date().toISOString()
+          });
+          window.setDbStatus("connected");
+        } catch (err) {
+          console.error("Save Error:", err);
+          window.setDbStatus("offline");
+        }
+      };
+
+      onSnapshot(
+        portalDocRef,
+        (snapshot) => {
+          window.setDbStatus("connected");
+          if (snapshot.exists()) {
+            window.applyRemoteData(snapshot.data());
+          } else {
+            window.savePortalDataToFirebase(window.getPortalData());
+          }
+        },
+        (error) => {
+          console.error("Firestore Sync Error:", error);
+          window.setDbStatus("offline");
+        }
+      );
+    } catch (err) {
+      console.error("Firebase Init Error:", err);
+      window.setDbStatus("offline");
+    }
+  </script>
+</body>
+</html>
