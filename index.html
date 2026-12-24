@@ -1,1057 +1,792 @@
 <!DOCTYPE html>
 <html lang="th" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TORAY ENGINEERING PORTAL | ฝ่ายวิศวกรรม บริษัท โทเร เท็กซ์ไทล์ ประเทศไทย จำกัดมหาชน โรงงานที่ 2</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Noto Sans Thai & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Noto Sans Thai', 'Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        obsidian: '#050505',
-                        charcoal: '#0c0c0e',
-                        borderline: '#1f1f23',
-                        toray: {
-                            blue: '#005BAC',
-                            cyan: '#38bdf8',
-                            glow: 'rgba(0, 91, 172, 0.35)'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Luxury dark obsidian ambient background */
-        body {
-            background-color: #050505;
-            background-image: 
-                radial-gradient(circle at 15% 0%, rgba(0, 91, 172, 0.16) 0%, transparent 42%),
-                radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.09) 0%, transparent 38%),
-                radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.04) 0%, transparent 45%);
-            background-attachment: fixed;
-            color: #f4f4f5;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toray Engineering Portal | ฝ่ายวิศวกรรม บริษัท โทเร เท็กซ์ไทล์ ไทยแลนด์ โรงงานที่สอง</title>
 
-        /* Glassmorphism panels & cards */
-        .glass-panel {
-            background: rgba(14, 14, 18, 0.72);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
-        }
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-        .glass-card {
-            background: linear-gradient(145deg, rgba(22, 22, 28, 0.85), rgba(10, 10, 13, 0.92));
-            border: 1px solid #1f1f23;
-            transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+  <!-- Google Fonts: Noto Sans Thai & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-        .glass-card:hover {
-            border-color: rgba(56, 189, 248, 0.45);
-            box-shadow: 0 0 28px rgba(0, 91, 172, 0.24);
-            transform: translateY(-2px);
-        }
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-        /* Vertical Ticker (Single Row Viewport) */
-        .vertical-ticker-viewport {
-            position: relative;
-            height: 92px;
-            overflow: hidden;
-        }
+  <style>
+    :root {
+      --toray-blue: #005bac;
+      --toray-sky: #38bdf8;
+    }
 
-        @media (min-width: 640px) {
-            .vertical-ticker-viewport {
-                height: 84px;
-            }
-        }
+    body {
+      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+      background-color: #050505;
+      color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 91, 172, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.08), transparent 45%);
+      min-height: 100vh;
+    }
 
-        .vertical-ticker-track {
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
-            will-change: transform;
-        }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
 
-        .vertical-ticker-item {
-            height: 92px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
+    /* Marquee ตัววิ่งประกาศจากโรงงาน (24px ตัวหนา) */
+    .marquee-wrapper {
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+    }
 
-        @media (min-width: 640px) {
-            .vertical-ticker-item {
-                height: 84px;
-            }
-        }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 35s linear infinite;
+      align-items: center;
+    }
 
-        /* Infinite Horizontal Marquee Animation */
-        .marquee-wrapper {
-            overflow: hidden;
-            position: relative;
-            width: 100%;
-            mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
-        }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
 
-        .marquee-track {
-            display: flex;
-            width: max-content;
-            animation: marquee-scroll 38s linear infinite;
-        }
+    .marquee-text {
+      font-size: 24px !important;
+      font-weight: 700 !important;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+    }
 
-        .marquee-wrapper:hover .marquee-track {
-            animation-play-state: paused;
-        }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
 
-        @keyframes marquee-scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
+    /* แผนงานตรวจสอบตามกฎหมาย (1 บรรทัด เลื่อนขึ้น-ลง) */
+    .ticker-viewport {
+      height: 84px;
+      overflow: hidden;
+      position: relative;
+    }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #050505; }
-        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #005BAC; }
-    </style>
+    .ticker-track {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ticker-item {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Scrollbar สำหรับหน้า Admin */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.3);
+      border-radius: 9999px;
+    }
+  </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-toray-blue selection:text-white flex flex-col">
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-    <!-- ==================== HEADER ==================== -->
-    <header class="sticky top-0 z-40 glass-panel border-b border-borderline/90">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-            <!-- Logo & Title -->
-            <div class="flex items-center gap-3.5 min-w-0">
-                <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-toray-blue to-sky-700 flex items-center justify-center shadow-lg shadow-toray-blue/35 border border-sky-400/30 shrink-0">
-                    <span class="text-white font-bold text-xl tracking-tighter">T</span>
-                    <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-obsidian rounded-full"></span>
-                </div>
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-base sm:text-lg font-bold tracking-wide text-white truncate">
-                            TORAY <span class="text-toray-cyan font-light">ENGINEERING PORTAL</span>
-                        </h1>
-                        <!-- Firebase Connection Status Badge -->
-                        <span id="fb-status-badge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-amber-500/10 text-amber-300 border border-amber-500/25 tracking-wider">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                            <span>Syncing</span>
-                        </span>
-                    </div>
-                    <p class="text-[11px] sm:text-xs text-zinc-400 truncate">ฝ่ายวิศวกรรม บริษัท โทเร • ศูนย์กลางข้อมูลและการตรวจสอบ</p>
-                </div>
-            </div>
-
-            <!-- Clock & Admin Button -->
-            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
-                <div class="hidden sm:flex flex-col items-end pr-3.5 border-r border-borderline">
-                    <div id="live-time" class="text-sm font-semibold text-white tracking-widest font-mono">00:00:00</div>
-                    <div id="live-date" class="text-[11px] text-zinc-400">กำลังโหลดวันที่...</div>
-                </div>
-                <button onclick="openAdminAuth()" class="flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-zinc-900/90 hover:bg-toray-blue text-zinc-200 hover:text-white border border-borderline hover:border-toray-cyan/50 transition-all text-xs sm:text-sm font-medium cursor-pointer shadow-sm">
-                    <i class="fa-solid fa-lock text-toray-cyan"></i>
-                    <span>Admin</span>
-                </button>
-            </div>
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#050505]/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <!-- Logo & Title -->
+      <div class="flex items-center gap-3.5">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#005bac] to-sky-500 text-xl font-bold text-white shadow-lg shadow-sky-900/30">
+          T
         </div>
-    </header>
-
-    <!-- ==================== FACTORY ANNOUNCEMENTS MARQUEE ==================== -->
-    <section class="relative border-b border-borderline bg-gradient-to-r from-[#070b14] via-[#09090d] to-[#070b14]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-3.5">
-            <!-- LIVE Badge -->
-            <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-rose-500/15 border border-rose-500/40 shrink-0 shadow-[0_0_16px_rgba(244,63,94,0.2)]">
-                <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
-                </span>
-                <span class="text-[11px] font-semibold text-rose-300 tracking-wide whitespace-nowrap">
-                    LIVE <span class="hidden sm:inline">• ประกาศจากโรงงาน</span>
-                </span>
-            </div>
-
-            <!-- Marquee Text -->
-            <div class="marquee-wrapper flex-1 text-xs sm:text-sm text-zinc-100 py-0.5" title="วางเมาส์เพื่อหยุดอ่านชั่วคราว">
-                <div id="marquee-track" class="marquee-track flex items-center">
-                    <!-- Populated via JS -->
-                </div>
-            </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="text-lg font-bold tracking-wide text-white sm:text-xl">
+              TORAY <span class="text-sky-400">ENGINEERING PORTAL</span>
+            </h1>
+            <!-- Firebase Status Badge -->
+            <span id="dbStatusBadge" class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-300">
+              <span id="dbStatusDot" class="h-2 w-2 animate-pulse rounded-full bg-amber-400"></span>
+              <span id="dbStatusText">Syncing</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">ฝ่ายวิศวกรรม บริษัท โทเร เท็กซ์ไทล์ ไทยแลนด์ โรงงานที่สอง • ศูนย์กลางข้อมูลและการตรวจสอบ</p>
         </div>
+      </div>
+
+      <!-- Clock & Admin Button -->
+      <div class="flex items-center gap-4">
+        <div class="hidden text-right sm:block">
+          <div id="liveClock" class="font-mono text-base font-semibold text-white">--:--:--</div>
+          <div id="liveDate" class="text-xs text-slate-400">กำลังโหลดวันที่...</div>
+        </div>
+        <button id="openAdminBtn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition hover:border-sky-400/50 hover:bg-sky-500/15">
+          <i class="fa-solid fa-lock text-sky-400"></i>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
+
+    <!-- 1. ประกาศจากโรงงาน (ตัววิ่ง Marquee ขนาด 24px ตัวหนา) -->
+    <section class="glass-card flex items-center overflow-hidden rounded-2xl shadow-xl shadow-black/40">
+      <div class="z-10 flex shrink-0 items-center gap-2.5 bg-gradient-to-r from-[#005bac] to-sky-600 px-5 py-4 text-sm font-bold text-white shadow-lg">
+        <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-rose-400"></span>
+        <span>LIVE • ประกาศจากโรงงาน</span>
+      </div>
+      <div class="marquee-wrapper py-3">
+        <div id="marqueeTrack" class="marquee-track text-slate-100">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== MAIN CONTENT (CLEAN READ-ONLY VIEW) ==================== -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
-
-        <!-- ========== CENTERPIECE: STATUTORY INSPECTION PLAN (SINGLE ROW VERTICAL TICKER) ========== -->
-        <section class="glass-panel rounded-3xl p-5 sm:p-8 lg:p-10 relative overflow-hidden">
-            <!-- Top Accent Line -->
-            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-toray-cyan/70 to-transparent"></div>
-
-            <!-- Section Header -->
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-                <div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-toray-blue/15 border border-toray-cyan/30 text-toray-cyan text-[11px] font-semibold tracking-widest uppercase mb-2.5">
-                        <i class="fa-solid fa-scale-balanced"></i>
-                        <span>Statutory Inspection Schedule</span>
-                    </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                        แผนงานตรวจสอบตามกฎหมาย
-                    </h2>
-                    <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-                        แสดงทีละ 1 รายการแบบเลื่อนขึ้น-ลงอัตโนมัติ (วางเมาส์เพื่อหยุดอ่านชั่วคราว)
-                    </p>
-                </div>
-
-                <!-- Indicator Pill -->
-                <div class="flex items-center gap-2.5 shrink-0">
-                    <span id="ticker-counter" class="px-3 py-1.5 rounded-xl bg-zinc-900/90 border border-borderline text-xs font-mono text-toray-cyan font-semibold">
-                        01 / 03
-                    </span>
-                    <span id="ticker-status-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[11px] text-emerald-300">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>AUTO</span>
-                    </span>
-                </div>
-            </div>
-
-            <!-- Single-Row Vertical Ticker Container -->
-            <div id="statutory-ticker-box" class="flex items-center gap-3 sm:gap-4 rounded-2xl bg-gradient-to-r from-[#0f172a]/90 via-[#0d111a]/95 to-[#0b0e14]/95 border border-toray-cyan/25 px-4 sm:px-6 shadow-[0_0_30px_rgba(0,91,172,0.18)]">
-                <!-- Viewport showing strictly 1 row at a time -->
-                <div class="vertical-ticker-viewport flex-1 min-w-0">
-                    <div id="statutory-ticker-track" class="vertical-ticker-track">
-                        <!-- Populated dynamically via JS -->
-                    </div>
-                </div>
-
-                <!-- Up / Down Manual Controls -->
-                <div class="flex flex-col gap-1.5 shrink-0 border-l border-borderline/80 pl-3 sm:pl-4 py-2">
-                    <button type="button" onclick="prevStatutory()" title="เลื่อนขึ้น (รายการก่อนหน้า)"
-                        class="w-8 h-8 rounded-lg bg-zinc-900 hover:bg-toray-blue text-zinc-300 hover:text-white border border-borderline hover:border-toray-cyan/50 flex items-center justify-center transition-all cursor-pointer">
-                        <i class="fa-solid fa-chevron-up text-xs"></i>
-                    </button>
-                    <button type="button" onclick="nextStatutory()" title="เลื่อนลง (รายการถัดไป)"
-                        class="w-8 h-8 rounded-lg bg-zinc-900 hover:bg-toray-blue text-zinc-300 hover:text-white border border-borderline hover:border-toray-cyan/50 flex items-center justify-center transition-all cursor-pointer">
-                        <i class="fa-solid fa-chevron-down text-xs"></i>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========== ACTIVITY LINKS HUB ========== -->
-        <section class="glass-panel rounded-3xl p-5 sm:p-8 relative">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-borderline/80">
-                <div>
-                    <div class="flex items-center gap-2 text-amber-400/90 text-xs font-semibold tracking-wider uppercase mb-1">
-                        <i class="fa-solid fa-link"></i>
-                        <span>Activity Links Hub</span>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                        ลิงก์งานกิจกรรมอื่นๆ
-                    </h2>
-                </div>
-                <p class="text-xs text-zinc-500">รวบรวมลิงก์เอกสาร แบบฟอร์ม และกิจกรรมสำคัญของฝ่าย</p>
-            </div>
-
-            <!-- Saved Links Grid (Read-only on main screen) -->
-            <div id="links-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Populated via JS -->
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-borderline py-6 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
-            <p>© 2026 Toray Industries • ฝ่ายวิศวกรรม (Engineering Department)</p>
-            <p class="flex items-center gap-1.5">
-                <i class="fa-solid fa-shield-halved text-toray-cyan"></i>
-                จัดการข้อมูลผ่านระบบ Admin • บันทึกอัตโนมัติในเบราว์เซอร์
-            </p>
+    <!-- 2. แผนงานตรวจสอบตามกฎหมาย (1 บรรทัด เลื่อนขึ้น-ลง) -->
+    <section class="glass-card rounded-3xl p-6 shadow-2xl shadow-black/50 sm:p-8">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sky-300">
+            <i class="fa-solid fa-scale-balanced"></i>
+            Statutory Inspection Schedule
+          </span>
+          <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">แผนงานตรวจสอบตามกฎหมาย</h2>
+          <p class="mt-1 text-sm text-slate-400">แสดงทีละ 1 รายการแบบเลื่อนขึ้น-ลงอัตโนมัติ (วางเมาส์เพื่อหยุดอ่านชั่วคราว)</p>
         </div>
-    </footer>
 
-    <!-- ==================== MODAL: ADMIN PASSWORD (PIN: 9921) ==================== -->
-    <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-        <div class="glass-panel rounded-2xl w-full max-w-sm border border-zinc-700/80 shadow-2xl overflow-hidden">
-            <div class="p-6 text-center space-y-5">
-                <div class="w-14 h-14 mx-auto rounded-2xl bg-toray-blue/20 border border-toray-cyan/40 flex items-center justify-center text-toray-cyan text-2xl shadow-lg shadow-toray-blue/20">
-                    <i class="fa-solid fa-user-shield"></i>
-                </div>
-                <div>
-                    <h3 class="text-lg font-bold text-white">เข้าสู่ระบบ Admin</h3>
-                    <p class="text-xs text-zinc-400 mt-1">กรุณากรอกรหัสผ่านผู้ดูแลระบบเพื่อตั้งค่าข้อมูล</p>
-                </div>
-                <form id="admin-login-form" class="space-y-4">
-                    <div>
-                        <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="กรอกรหัสผ่าน"
-                            class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-borderline focus:border-toray-cyan focus:ring-1 focus:ring-toray-cyan/50 text-center text-lg tracking-[0.4em] text-white outline-none transition-all">
-                        <p id="admin-login-error" class="hidden text-xs text-rose-400 mt-2">
-                            <i class="fa-solid fa-circle-exclamation mr-1"></i>รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
-                        </p>
-                    </div>
-                    <div class="flex gap-2.5">
-                        <button type="button" onclick="closeAdminAuth()" class="flex-1 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-sm font-medium transition-colors cursor-pointer">
-                            ยกเลิก
-                        </button>
-                        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-toray-blue to-sky-600 hover:from-sky-600 hover:to-toray-cyan text-white text-sm font-medium transition-all shadow-lg shadow-toray-blue/30 cursor-pointer">
-                            ยืนยัน
-                        </button>
-                    </div>
-                </form>
-            </div>
+        <div class="flex items-center gap-2.5">
+          <span id="tickerCounter" class="rounded-lg border border-white/10 bg-black/40 px-3 py-1.5 font-mono text-xs font-semibold text-sky-300">01 / 01</span>
+          <span id="tickerAutoBadge" class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            AUTO
+          </span>
         </div>
+      </div>
+
+      <!-- Ticker Container -->
+      <div id="tickerWrapper" class="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/40 p-2 sm:p-3">
+        <div class="ticker-viewport flex-1">
+          <div id="tickerTrack" class="ticker-track">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+        <!-- Up/Down Controls -->
+        <div class="flex shrink-0 flex-col gap-1.5 pr-1">
+          <button id="tickerPrevBtn" type="button" title="รายการก่อนหน้า" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:border-sky-400/50 hover:bg-sky-500/20 hover:text-white">
+            <i class="fa-solid fa-chevron-up text-xs"></i>
+          </button>
+          <button id="tickerNextBtn" type="button" title="รายการถัดไป" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:border-sky-400/50 hover:bg-sky-500/20 hover:text-white">
+            <i class="fa-solid fa-chevron-down text-xs"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ลิงก์งานกิจกรรมอื่นๆ -->
+    <section class="glass-card rounded-3xl p-6 shadow-2xl shadow-black/50 sm:p-8">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-400">
+            <i class="fa-solid fa-link"></i>
+            Activity Links Hub
+          </span>
+          <h2 class="mt-1 text-2xl font-bold text-white">ลิงก์งานกิจกรรมอื่นๆ</h2>
+        </div>
+        <p class="text-sm text-slate-400">รวบรวมลิงก์เอกสาร แบบฟอร์ม และกิจกรรมสำคัญของฝ่าย</p>
+      </div>
+
+      <div id="linksGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Admin Password Modal -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-white">เข้าสู่ระบบ Admin</h3>
+            <p class="text-xs text-slate-400">กรุณาระบุรหัสผ่านเพื่อจัดการข้อมูล</p>
+          </div>
+        </div>
+        <button id="closePinModalBtn" type="button" class="text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <form id="pinForm" class="space-y-4">
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="10" placeholder="กรอกรหัสผ่าน" autocomplete="off"
+          class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-center text-lg tracking-widest text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+        <p id="pinError" class="hidden text-center text-xs text-rose-400">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</p>
+        <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-[#005bac] to-sky-500 py-3 font-semibold text-white transition hover:opacity-95">
+          ยืนยันรหัสผ่าน
+        </button>
+      </form>
     </div>
+  </div>
 
-    <!-- ==================== MODAL: ADMIN SETTINGS PANEL ==================== -->
-    <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md">
-        <div class="glass-panel rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col border border-zinc-700/80 shadow-2xl overflow-hidden">
-            <!-- Panel Header -->
-            <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-borderline bg-zinc-900/70 shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-toray-blue/20 border border-toray-cyan/40 flex items-center justify-center text-toray-cyan">
-                        <i class="fa-solid fa-sliders"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold text-white">Admin Settings Panel</h3>
-                        <p class="text-[11px] text-zinc-400">จัดการประกาศ แผนงานตรวจสอบ และลิงก์กิจกรรม</p>
-                    </div>
-                </div>
-                <button onclick="logoutAdmin()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-medium transition-colors cursor-pointer">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                    <span class="hidden sm:inline">ออกจากโหมด Admin</span>
-                    <span class="sm:hidden">ออก</span>
-                </button>
-            </div>
-
-            <!-- Tabs Navigation -->
-            <div class="flex border-b border-borderline bg-zinc-950/60 px-4 sm:px-6 overflow-x-auto shrink-0">
-                <button onclick="switchAdminTab('announcements')" id="tab-btn-announcements" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-medium border-b-2 border-toray-cyan text-toray-cyan whitespace-nowrap transition-colors cursor-pointer">
-                    <i class="fa-solid fa-bullhorn mr-2"></i>1. ประกาศจากโรงงาน
-                </button>
-                <button onclick="switchAdminTab('statutory')" id="tab-btn-statutory" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-zinc-400 hover:text-white whitespace-nowrap transition-colors cursor-pointer">
-                    <i class="fa-solid fa-scale-balanced mr-2"></i>2. แผนงานตรวจสอบตามกฎหมาย
-                </button>
-                <button onclick="switchAdminTab('links')" id="tab-btn-links" class="admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-zinc-400 hover:text-white whitespace-nowrap transition-colors cursor-pointer">
-                    <i class="fa-solid fa-link mr-2"></i>3. ลิงก์งานกิจกรรมอื่นๆ
-                </button>
-            </div>
-
-            <!-- Tabs Content (Scrollable) -->
-            <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6">
-
-                <!-- TAB 1: ANNOUNCEMENTS -->
-                <div id="admin-tab-announcements" class="space-y-4">
-                    <form id="admin-add-announcement-form" class="flex flex-col sm:flex-row gap-2.5">
-                        <input id="admin-new-announcement" type="text" required placeholder="พิมพ์ข้อความประกาศตัววิ่งใหม่..."
-                            class="flex-1 px-4 py-2.5 rounded-xl bg-zinc-950 border border-borderline focus:border-toray-cyan text-sm text-white outline-none">
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-toray-blue hover:bg-sky-600 text-white text-sm font-medium shrink-0 cursor-pointer transition-colors">
-                            <i class="fa-solid fa-plus mr-1.5"></i>เพิ่มประกาศ
-                        </button>
-                    </form>
-                    <div id="admin-announcement-list" class="space-y-2.5">
-                        <!-- Dynamic list with Edit & Delete -->
-                    </div>
-                </div>
-
-                <!-- TAB 2: STATUTORY PLAN (DYNAMIC LIST - ADD/EDIT/DELETE) -->
-                <div id="admin-tab-statutory" class="hidden space-y-5">
-                    <form id="admin-add-statutory-form" class="p-4 rounded-xl bg-zinc-950/70 border border-toray-blue/30 space-y-3">
-                        <div class="text-xs font-semibold text-toray-cyan uppercase tracking-wider">เพิ่มรายการแผนงานตรวจสอบใหม่</div>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            <div class="md:col-span-2">
-                                <label class="block text-[11px] text-zinc-400 mb-1">ข้อความ / รายละเอียดแผนงาน *</label>
-                                <input id="admin-stat-msg" type="text" required placeholder="เช่น ตรวจสอบหม้อไอน้ำประจำปี (Boiler No.1)"
-                                    class="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-borderline focus:border-toray-cyan text-sm text-white outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] text-zinc-400 mb-1">วันที่ *</label>
-                                <input id="admin-stat-date" type="date" required
-                                    class="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-borderline focus:border-toray-cyan text-sm text-white outline-none [color-scheme:dark]">
-                            </div>
-                        </div>
-                        <div class="flex justify-end">
-                            <button type="submit" class="px-5 py-2 rounded-lg bg-toray-blue hover:bg-sky-600 text-white text-sm font-medium shrink-0 cursor-pointer transition-colors">
-                                <i class="fa-solid fa-plus mr-1.5"></i>เพิ่มรายการ
-                            </button>
-                        </div>
-                    </form>
-                    <div id="admin-statutory-list" class="space-y-2.5">
-                        <!-- Dynamic statutory list with inline edit & delete -->
-                    </div>
-                </div>
-
-                <!-- TAB 3: ACTIVITY LINKS -->
-                <div id="admin-tab-links" class="hidden space-y-5">
-                    <form id="admin-add-link-form" class="p-4 rounded-xl bg-zinc-950/70 border border-toray-blue/30 space-y-3">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-[11px] text-zinc-400 mb-1">ชื่อลิงก์ / งานกิจกรรม *</label>
-                                <input id="admin-link-title" type="text" required placeholder="เช่น แบบฟอร์มแจ้งซ่อมออนไลน์"
-                                    class="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-borderline focus:border-toray-cyan text-sm text-white outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] text-zinc-400 mb-1">หมวดหมู่</label>
-                                <select id="admin-link-category" class="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-borderline focus:border-toray-cyan text-sm text-white outline-none">
-                                    <option value="5ส. & ความปลอดภัย">5ส. & ความปลอดภัย</option>
-                                    <option value="แจ้งซ่อม & งานช่าง">แจ้งซ่อม & งานช่าง</option>
-                                    <option value="อบรม & ปฏิทิน">อบรม & ปฏิทิน</option>
-                                    <option value="เอกสาร ISO">เอกสาร ISO</option>
-                                    <option value="ทั่วไป">ทั่วไป</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="flex flex-col sm:flex-row gap-2.5">
-                            <input id="admin-link-url" type="url" required placeholder="วาง URL ที่นี่ (https://...)"
-                                class="flex-1 px-3.5 py-2 rounded-lg bg-zinc-900 border border-borderline focus:border-toray-cyan text-sm text-white outline-none">
-                            <button type="submit" class="px-5 py-2 rounded-lg bg-toray-blue hover:bg-sky-600 text-white text-sm font-medium shrink-0 cursor-pointer transition-colors">
-                                <i class="fa-solid fa-plus mr-1.5"></i>เพิ่มลิงก์
-                            </button>
-                        </div>
-                    </form>
-                    <div id="admin-links-list" class="space-y-2.5">
-                        <!-- Dynamic links management list -->
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Panel Footer -->
-            <div class="px-5 sm:px-6 py-3.5 border-t border-borderline bg-zinc-900/50 flex items-center justify-between text-xs text-zinc-400 shrink-0">
-                <span><i class="fa-solid fa-cloud text-toray-cyan mr-1.5"></i>ซิงก์ข้อมูล Real-time ผ่าน Firebase Firestore</span>
-                <button onclick="saveAndCloseAll()" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-medium cursor-pointer transition-colors">
-                    ปิดหน้าต่าง
-                </button>
-            </div>
+  <!-- Admin Settings Panel Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="glass-card flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl shadow-2xl">
+      <!-- Modal Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-6 py-4">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Admin Settings Panel</h3>
+            <p class="text-xs text-slate-400">จัดการประกาศ แผนงานตรวจสอบ และลิงก์กิจกรรม</p>
+          </div>
         </div>
-    </div>
+        <button id="logoutAdminBtn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-sm font-medium text-rose-300 transition hover:bg-rose-500/20">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          ออกจากโหมด Admin
+        </button>
+      </div>
 
-    <!-- ==================== TOAST NOTIFICATION ==================== -->
-    <div id="toast" class="fixed bottom-5 right-5 z-[60] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="glass-panel px-4 py-3 rounded-xl border border-toray-cyan/40 shadow-xl flex items-center gap-2.5 text-sm text-white">
-            <i class="fa-solid fa-circle-check text-toray-cyan"></i>
-            <span id="toast-msg">ดำเนินการสำเร็จ</span>
+      <!-- Tabs -->
+      <div class="flex overflow-x-auto border-b border-white/10 bg-black/30 px-4">
+        <button type="button" data-tab="announcements" class="admin-tab whitespace-nowrap border-b-2 border-sky-400 px-5 py-3.5 text-sm font-semibold text-sky-300 transition">
+          <i class="fa-solid fa-bullhorn mr-2"></i>1. ประกาศจากโรงงาน
+        </button>
+        <button type="button" data-tab="inspections" class="admin-tab whitespace-nowrap border-b-2 border-transparent px-5 py-3.5 text-sm font-semibold text-slate-400 transition hover:text-white">
+          <i class="fa-solid fa-scale-balanced mr-2"></i>2. แผนงานตรวจสอบตามกฎหมาย
+        </button>
+        <button type="button" data-tab="links" class="admin-tab whitespace-nowrap border-b-2 border-transparent px-5 py-3.5 text-sm font-semibold text-slate-400 transition hover:text-white">
+          <i class="fa-solid fa-link mr-2"></i>3. ลิงก์งานกิจกรรมอื่นๆ
+        </button>
+      </div>
+
+      <!-- Tab Contents -->
+      <div class="flex-1 overflow-y-auto p-6">
+        <!-- Tab 1: Announcements -->
+        <div id="tab-announcements" class="space-y-4">
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <input id="newAnnouncementInput" type="text" placeholder="พิมพ์ข้อความประกาศตัววิ่งใหม่..."
+              class="flex-1 rounded-xl border border-white/15 bg-black/50 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+            <button id="addAnnouncementBtn" type="button" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-500">
+              <i class="fa-solid fa-plus"></i> เพิ่มประกาศ
+            </button>
+          </div>
+          <div id="adminAnnouncementsList" class="space-y-2.5"></div>
         </div>
+
+        <!-- Tab 2: Inspections -->
+        <div id="tab-inspections" class="hidden space-y-4">
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-12">
+            <input id="newInspectionTitle" type="text" placeholder="รายละเอียดแผนงานตรวจสอบ..."
+              class="rounded-xl border border-white/15 bg-black/50 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none sm:col-span-6" />
+            <input id="newInspectionDay" type="text" placeholder="วันที่ (เช่น 25)"
+              class="rounded-xl border border-white/15 bg-black/50 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none sm:col-span-2" />
+            <input id="newInspectionMonth" type="text" placeholder="เดือน ปี (เช่น ม.ค. 2570)"
+              class="rounded-xl border border-white/15 bg-black/50 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none sm:col-span-2" />
+            <button id="addInspectionBtn" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-500 sm:col-span-2">
+              <i class="fa-solid fa-plus"></i> เพิ่ม
+            </button>
+          </div>
+          <div id="adminInspectionsList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Tab 3: Links -->
+        <div id="tab-links" class="hidden space-y-4">
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-12">
+            <input id="newLinkTitle" type="text" placeholder="ชื่อลิงก์ / กิจกรรม..."
+              class="rounded-xl border border-white/15 bg-black/50 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none sm:col-span-4" />
+            <input id="newLinkUrl" type="url" placeholder="https://..."
+              class="rounded-xl border border-white/15 bg-black/50 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none sm:col-span-4" />
+            <input id="newLinkDesc" type="text" placeholder="คำอธิบายสั้นๆ (ไม่บังคับ)"
+              class="rounded-xl border border-white/15 bg-black/50 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none sm:col-span-2" />
+            <button id="addLinkBtn" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-500 sm:col-span-2">
+              <i class="fa-solid fa-plus"></i> เพิ่ม
+            </button>
+          </div>
+          <div id="adminLinksList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-black/30 px-6 py-3.5">
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <i class="fa-solid fa-cloud text-sky-400"></i>
+          <span>ซิงก์ข้อมูล Real-time ผ่าน Firebase Firestore</span>
+        </div>
+        <button id="closeAdminModalBtn" type="button" class="rounded-xl border border-white/15 bg-white/10 px-5 py-2 text-sm font-medium text-white transition hover:bg-white/20">
+          ปิดหน้าต่าง
+        </button>
+      </div>
     </div>
+  </div>
 
-    <!-- ==================== FIREBASE SDK (MODULE) ==================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  <!-- Firebase + App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // Your web app's Firebase configuration
-        const firebaseConfig = {
-            apiKey: "AIzaSyCj4-sD4QHNMaU5Szh5gISw17QQLq16MPo",
-            authDomain: "tttspm2engineer.firebaseapp.com",
-            projectId: "tttspm2engineer",
-            storageBucket: "tttspm2engineer.firebasestorage.app",
-            messagingSenderId: "515886569027",
-            appId: "1:515886569027:web:2c90ee5a4071ed695a26f6",
-            measurementId: "G-T239B1TQZ8"
-        };
+    // ค่า Firebase Config ของโปรเจกต์ tttspm2engineer
+    const firebaseConfig = {
+      apiKey: "AIzaSyCj4-sD4QHNMaU5Szh5gISw17QQLq16MPo",
+      authDomain: "tttspm2engineer.firebaseapp.com",
+      projectId: "tttspm2engineer",
+      storageBucket: "tttspm2engineer.firebasestorage.app",
+      messagingSenderId: "515886569027",
+      appId: "1:515886569027:web:2c90ee5a4071ed695a26f6",
+      measurementId: "G-T239B1TQZ8"
+    };
 
-        const updateStatusBadge = (state) => {
-            const badge = document.getElementById('fb-status-badge');
-            if (!badge) return;
-            if (state === 'connected') {
-                badge.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 tracking-wider';
-                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Connected</span>`;
-            } else if (state === 'syncing') {
-                badge.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-amber-500/10 text-amber-300 border border-amber-500/25 tracking-wider';
-                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span><span>Syncing</span>`;
-            } else {
-                badge.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-rose-500/10 text-rose-300 border border-rose-500/25 tracking-wider';
-                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span><span>Offline</span>`;
-            }
-        };
+    const ADMIN_PIN = "9921";
+    const STORAGE_KEY = "toray_engineering_portal_v2";
 
-        try {
-            const app = initializeApp(firebaseConfig);
-            const db = getFirestore(app);
-            const portalDocRef = doc(db, "toray_portal", "main_data");
+    // ข้อมูลเริ่มต้น (กรณีฐานข้อมูลว่างหรือยังไม่ได้เชื่อมต่อ)
+    const defaultData = {
+      announcements: [
+        "แจ้งปิดซ่อมบำรุงระบบไฟฟ้าอาคาร A วันเสาร์ที่ 26 ธ.ค. เวลา 08:00 - 12:00 น. กรุณาสำรองข้อมูลก่อนเวลาดังกล่าว",
+        "ขอความร่วมมือทุกแผนกส่งเอกสารรับรองการตรวจสอบปั้นจั่น (ปจ.1/ปจ.2) ภายในสิ้นเดือนนี้",
+        "ยินดีด้วยกับฝ่ายวิศวกรรม สถิติ Zero Accident สะสมครบ 450 วันติดต่อกัน! รักษามาตรฐานความปลอดภัยต่อไป",
+        "กำหนดการซ้อมหนีไฟประจำปีร่วมกับเทศบาล วันที่ 15 ม.ค. 2570 เวลา 13:30 น. ณ ลานรวมพลหน้าโรงงาน"
+      ],
+      inspections: [
+        { title: "ตรวจสอบหม้อไอน้ำ (Boiler) และทดสอบความปลอดภัยประจำปี", day: "10", month: "ม.ค. 2570" },
+        { title: "ตรวจสอบปั้นจั่นและรอกไฟฟ้า (ปจ.1 / ปจ.2) ทุกสายการผลิต", day: "18", month: "ม.ค. 2570" },
+        { title: "ตรวจสอบระบบไฟฟ้าโรงงาน ตู้ MDB และระบบแจ้งเหตุเพลิงไหม้ประจำปี", day: "25", month: "ม.ค. 2570" }
+      ],
+      links: [
+        { title: "กิจกรรม 5ส. ประจำเดือน (รายงานภาพถ่าย)", url: "https://drive.google.com", desc: "อัปโหลดภาพก่อน-หลังทำกิจกรรม" },
+        { title: "แบบฟอร์มแจ้งซ่อมออนไลน์ (CMMS)", url: "https://forms.google.com", desc: "แจ้งซ่อมเครื่องจักรและอาคาร" },
+        { title: "รายงานความปลอดภัยและ Near Miss", url: "https://forms.google.com", desc: "ร่วมแจ้งจุดเสี่ยงเพื่อป้องกันอุบัติเหตุ" }
+      ]
+    };
 
-            // Listen for real-time updates from Cloud Firestore
-            onSnapshot(portalDocRef, (snapshot) => {
-                updateStatusBadge('connected');
-                if (snapshot.exists()) {
-                    const data = snapshot.data();
-                    if (typeof window.applyRemoteData === 'function') {
-                        window.applyRemoteData(data);
-                    }
-                }
-            }, (error) => {
-                console.error("Firestore onSnapshot error:", error);
-                updateStatusBadge('offline');
-            });
+    let portalData = loadLocalData();
+    let currentTickerIndex = 0;
+    let tickerInterval = null;
+    let isTickerPaused = false;
 
-            // Expose save function to global scope
-            window.saveToFirebase = async (payload) => {
-                updateStatusBadge('syncing');
-                try {
-                    await setDoc(portalDocRef, {
-                        announcements: payload.announcements || [],
-                        statutoryRows: payload.statutoryRows || [],
-                        links: payload.links || [],
-                        updatedAt: new Date().toISOString()
-                    });
-                    updateStatusBadge('connected');
-                    return true;
-                } catch (err) {
-                    console.error("Firestore setDoc error:", err);
-                    updateStatusBadge('offline');
-                    return false;
-                }
+    // เชื่อมต่อ Firebase
+    let db = null;
+    let portalDocRef = null;
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      portalDocRef = doc(db, "toray_portal", "main_data");
+      initRealtimeSync();
+    } catch (err) {
+      console.error("Firebase Init Error:", err);
+      setDbStatus("offline");
+    }
+
+    function setDbStatus(status) {
+      const badge = document.getElementById("dbStatusBadge");
+      const dot = document.getElementById("dbStatusDot");
+      const text = document.getElementById("dbStatusText");
+
+      if (status === "connected") {
+        badge.className = "inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300";
+        dot.className = "h-2 w-2 rounded-full bg-emerald-400";
+        text.textContent = "Connected";
+      } else if (status === "syncing") {
+        badge.className = "inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-300";
+        dot.className = "h-2 w-2 animate-pulse rounded-full bg-amber-400";
+        text.textContent = "Syncing";
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-0.5 text-xs font-medium text-rose-300";
+        dot.className = "h-2 w-2 rounded-full bg-rose-400";
+        text.textContent = "Offline";
+      }
+    }
+
+    function loadLocalData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (_) {}
+      return structuredClone(defaultData);
+    }
+
+    function saveLocalData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(portalData));
+      } catch (_) {}
+    }
+
+    function initRealtimeSync() {
+      setDbStatus("syncing");
+      onSnapshot(
+        portalDocRef,
+        (snapshot) => {
+          setDbStatus("connected");
+          if (snapshot.exists()) {
+            const remote = snapshot.data();
+            portalData = {
+              announcements: Array.isArray(remote.announcements) ? remote.announcements : [],
+              inspections: Array.isArray(remote.inspections) ? remote.inspections : [],
+              links: Array.isArray(remote.links) ? remote.links : []
             };
-        } catch (err) {
-            console.error("Firebase init error:", err);
-            updateStatusBadge('offline');
+            saveLocalData();
+            renderAll();
+          } else {
+            // ถ้าใน Firestore ยังไม่มีเอกสาร ให้บันทึกข้อมูลเริ่มต้นขึ้นไปครั้งแรก
+            saveToFirebase();
+          }
+        },
+        (error) => {
+          console.error("Firestore Sync Error:", error);
+          setDbStatus("offline");
         }
-    </script>
+      );
+    }
 
-    <!-- ==================== APPLICATION LOGIC ==================== -->
-    <script>
-        const ADMIN_PIN = '9921';
-
-        // Default realistic mock data for Toray Engineering Department
-        const DEFAULT_ANNOUNCEMENTS = [
-            "แจ้งปิดซ่อมบำรุงระบบไฟฟ้าอาคาร A วันเสาร์ที่ 26 ธ.ค. เวลา 08:00 - 12:00 น. กรุณาสำรองข้อมูลก่อนเวลาดังกล่าว",
-            "ขอความร่วมมือทุกแผนกส่งเอกสารรับรองการตรวจสอบปั้นจั่น (ปจ.1/ปจ.2) ภายในสิ้นเดือนนี้",
-            "ยินดีด้วยกับฝ่ายวิศวกรรม สถิติ Zero Accident สะสมครบ 450 วันติดต่อกัน! รักษามาตรฐานความปลอดภัยต่อไป",
-            "กำหนดการซ้อมหนีไฟประจำปีร่วมกับเทศบาล วันที่ 15 ม.ค. 2570 เวลา 13:30 น. ณ ลานรวมพลหน้าโรงงาน"
-        ];
-
-        const DEFAULT_STATUTORY_ROWS = [
-            { id: 1, message: "ตรวจสอบหม้อไอน้ำประจำปี (Boiler No.1 & No.2) โดยวิศวกรผู้เชี่ยวชาญ", date: "2026-12-28" },
-            { id: 2, message: "ตรวจสอบปั้นจั่นเหนือศีรษะและรอกไฟฟ้า (ปจ.1 / ปจ.2) ประจำไตรมาส", date: "2027-01-12" },
-            { id: 3, message: "ตรวจสอบระบบไฟฟ้าโรงงาน ตู้ MDB และระบบแจ้งเหตุเพลิงไหม้ประจำปี", date: "2027-01-25" }
-        ];
-
-        const DEFAULT_LINKS = [
-            { id: 1, title: "กิจกรรม 5ส. ประจำเดือน (รายงานภาพถ่าย)", category: "5ส. & ความปลอดภัย", url: "https://drive.google.com" },
-            { id: 2, title: "แบบฟอร์มแจ้งซ่อมออนไลน์ (CMMS)", category: "แจ้งซ่อม & งานช่าง", url: "https://forms.google.com" },
-            { id: 3, title: "รายงานความปลอดภัยและ Near Miss", category: "5ส. & ความปลอดภัย", url: "https://docs.google.com" },
-            { id: 4, title: "ปฏิทินอบรมประจำปีฝ่ายวิศวกรรม", category: "อบรม & ปฏิทิน", url: "https://calendar.google.com" },
-            { id: 5, title: "คลังเอกสารมาตรฐาน ISO 9001 / 14001", category: "เอกสาร ISO", url: "https://www.iso.org" }
-        ];
-
-        // Load state from localStorage
-        let announcements = JSON.parse(localStorage.getItem('toray_v3_announcements')) || DEFAULT_ANNOUNCEMENTS;
-        let statutoryRows = JSON.parse(localStorage.getItem('toray_v3_statutory')) || DEFAULT_STATUTORY_ROWS;
-        let links = JSON.parse(localStorage.getItem('toray_v3_links')) || DEFAULT_LINKS;
-
-        // Vertical ticker state
-        let tickerIndex = 0;
-        let tickerInterval = null;
-        let isTickerPaused = false;
-
-        function saveData() {
-            // Always keep localStorage as offline backup
-            localStorage.setItem('toray_v3_announcements', JSON.stringify(announcements));
-            localStorage.setItem('toray_v3_statutory', JSON.stringify(statutoryRows));
-            localStorage.setItem('toray_v3_links', JSON.stringify(links));
-
-            // Sync to Firebase Cloud Firestore if available
-            if (typeof window.saveToFirebase === 'function') {
-                window.saveToFirebase({ announcements, statutoryRows, links });
-            }
-        }
-
-        // Apply incoming real-time updates from Firestore
-        window.applyRemoteData = function(data) {
-            if (Array.isArray(data.announcements)) announcements = data.announcements;
-            if (Array.isArray(data.statutoryRows)) statutoryRows = data.statutoryRows;
-            if (Array.isArray(data.links)) links = data.links;
-
-            // Update local backup
-            localStorage.setItem('toray_v3_announcements', JSON.stringify(announcements));
-            localStorage.setItem('toray_v3_statutory', JSON.stringify(statutoryRows));
-            localStorage.setItem('toray_v3_links', JSON.stringify(links));
-
-            // Re-render public views
-            renderMarquee();
-            renderStatutoryTicker();
-            renderLinks();
-
-            // Re-render admin lists if modal is currently open
-            const adminModal = document.getElementById('admin-panel-modal');
-            if (adminModal && !adminModal.classList.contains('hidden')) {
-                renderAdminAnnouncements();
-                renderAdminStatutory();
-                renderAdminLinks();
-            }
-        };
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2600);
-        }
-
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, m => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            })[m]);
-        }
-
-        // ==================== LIVE CLOCK ====================
-        function updateClock() {
-            const now = new Date();
-            document.getElementById('live-time').textContent = now.toLocaleTimeString('th-TH', { hour12: false });
-            document.getElementById('live-date').textContent = now.toLocaleDateString('th-TH', {
-                weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
-            });
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
-
-        // ==================== RENDER: MARQUEE ====================
-        function renderMarquee() {
-            const track = document.getElementById('marquee-track');
-            if (announcements.length === 0) {
-                track.innerHTML = `<span class="px-8 text-zinc-400">ยังไม่มีประกาศจากโรงงานในขณะนี้</span>`;
-                return;
-            }
-            const html = announcements.map(text => `
-                <span class="inline-flex items-center gap-3 px-8 whitespace-nowrap">
-                    <i class="fa-solid fa-diamond text-[7px] text-toray-cyan"></i>
-                    <span>${escapeHtml(text)}</span>
-                </span>
-            `).join('');
-            track.innerHTML = html + html;
-        }
-
-        // ==================== RENDER: STATUTORY SINGLE-ROW VERTICAL TICKER ====================
-        function getDateParts(dateStr) {
-            const d = new Date(dateStr);
-            if (isNaN(d)) return { day: '--', monthYear: dateStr || '-' };
-            return {
-                day: d.getDate().toString().padStart(2, '0'),
-                monthYear: d.toLocaleDateString('th-TH', { month: 'short', year: 'numeric' })
-            };
-        }
-
-        function getTickerItemHeight() {
-            return window.innerWidth >= 640 ? 84 : 92;
-        }
-
-        function renderStatutoryTicker() {
-            const track = document.getElementById('statutory-ticker-track');
-            const counter = document.getElementById('ticker-counter');
-
-            if (statutoryRows.length === 0) {
-                track.innerHTML = `
-                    <div class="vertical-ticker-item justify-center text-zinc-400 text-sm">
-                        ยังไม่มีรายการแผนงานตรวจสอบตามกฎหมาย
-                    </div>
-                `;
-                counter.textContent = '00 / 00';
-                track.style.transform = 'translateY(0)';
-                stopTickerAutoScroll();
-                return;
-            }
-
-            if (tickerIndex >= statutoryRows.length) tickerIndex = 0;
-
-            track.innerHTML = statutoryRows.map((row, idx) => {
-                const dp = getDateParts(row.date);
-                const num = String(idx + 1).padStart(2, '0');
-                return `
-                    <div class="vertical-ticker-item">
-                        <div class="flex items-center gap-3.5 sm:gap-5 min-w-0 flex-1">
-                            <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-toray-blue/25 border border-toray-cyan/35 flex items-center justify-center text-toray-cyan font-bold text-sm sm:text-base shrink-0 font-mono">
-                                ${num}
-                            </div>
-                            <p class="text-sm sm:text-lg font-medium text-white leading-snug line-clamp-2 sm:truncate">
-                                ${escapeHtml(row.message)}
-                            </p>
-                        </div>
-                        <div class="flex flex-col items-end justify-center shrink-0 pl-3 border-l border-borderline/60 min-w-[76px] sm:min-w-[100px]">
-                            <span class="text-xl sm:text-2xl font-bold text-toray-cyan leading-none font-mono">${dp.day}</span>
-                            <span class="text-[11px] sm:text-xs text-zinc-300 mt-1 font-medium whitespace-nowrap">${dp.monthYear}</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            updateTickerPosition();
-            startTickerAutoScroll();
-        }
-
-        function updateTickerPosition() {
-            const track = document.getElementById('statutory-ticker-track');
-            const counter = document.getElementById('ticker-counter');
-            if (statutoryRows.length === 0) return;
-
-            const itemH = getTickerItemHeight();
-            track.style.transform = `translateY(-${tickerIndex * itemH}px)`;
-            counter.textContent = `${String(tickerIndex + 1).padStart(2, '0')} / ${String(statutoryRows.length).padStart(2, '0')}`;
-        }
-
-        function nextStatutory() {
-            if (statutoryRows.length <= 1) return;
-            tickerIndex = (tickerIndex + 1) % statutoryRows.length;
-            updateTickerPosition();
-            restartTickerAutoScroll();
-        }
-
-        function prevStatutory() {
-            if (statutoryRows.length <= 1) return;
-            tickerIndex = (tickerIndex - 1 + statutoryRows.length) % statutoryRows.length;
-            updateTickerPosition();
-            restartTickerAutoScroll();
-        }
-
-        function startTickerAutoScroll() {
-            stopTickerAutoScroll();
-            if (statutoryRows.length <= 1) return;
-            tickerInterval = setInterval(() => {
-                if (!isTickerPaused) {
-                    tickerIndex = (tickerIndex + 1) % statutoryRows.length;
-                    updateTickerPosition();
-                }
-            }, 3500);
-        }
-
-        function stopTickerAutoScroll() {
-            if (tickerInterval) {
-                clearInterval(tickerInterval);
-                tickerInterval = null;
-            }
-        }
-
-        function restartTickerAutoScroll() {
-            stopTickerAutoScroll();
-            startTickerAutoScroll();
-        }
-
-        // Pause ticker on hover
-        const tickerBox = document.getElementById('statutory-ticker-box');
-        tickerBox.addEventListener('mouseenter', () => {
-            isTickerPaused = true;
-            const badge = document.getElementById('ticker-status-badge');
-            badge.innerHTML = `<i class="fa-solid fa-pause text-[10px]"></i><span>PAUSED</span>`;
-            badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-300';
+    async function saveToFirebase() {
+      saveLocalData();
+      renderAll();
+      if (!portalDocRef) return;
+      setDbStatus("syncing");
+      try {
+        await setDoc(portalDocRef, {
+          announcements: portalData.announcements,
+          inspections: portalData.inspections,
+          links: portalData.links,
+          updatedAt: new Date().toISOString()
         });
-        tickerBox.addEventListener('mouseleave', () => {
-            isTickerPaused = false;
-            const badge = document.getElementById('ticker-status-badge');
-            badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>AUTO</span>`;
-            badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[11px] text-emerald-300';
+        setDbStatus("connected");
+      } catch (err) {
+        console.error("Save Error:", err);
+        setDbStatus("offline");
+        alert("ไม่สามารถบันทึกข้อมูลขึ้น Firebase ได้: " + err.message);
+      }
+    }
+
+    // นาฬิกาเรียลไทม์ภาษาไทย
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent = now.toLocaleTimeString("th-TH", { hour12: false });
+      document.getElementById("liveDate").textContent = now.toLocaleDateString("th-TH", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Render 1: Marquee ประกาศจากโรงงาน (24px ตัวหนา)
+    function renderMarquee() {
+      const track = document.getElementById("marqueeTrack");
+      const items = portalData.announcements.length > 0
+        ? portalData.announcements
+        : ["ยังไม่มีประกาศจากโรงงานในขณะนี้"];
+
+      const chunk = items
+        .map(text => `<span class="marquee-text mx-10 inline-flex items-center gap-3 text-white"><i class="fa-solid fa-circle text-[8px] text-sky-400"></i>${escapeHtml(text)}</span>`)
+        .join("");
+
+      track.innerHTML = chunk + chunk;
+    }
+
+    // Render 2: แผนงานตรวจสอบตามกฎหมาย (1 บรรทัด เลื่อนขึ้น-ลง)
+    function renderTicker() {
+      const track = document.getElementById("tickerTrack");
+      const list = portalData.inspections.length > 0
+        ? portalData.inspections
+        : [{ title: "ยังไม่มีแผนงานตรวจสอบตามกฎหมาย", day: "--", month: "---" }];
+
+      if (currentTickerIndex >= list.length) currentTickerIndex = 0;
+
+      track.innerHTML = list.map((item, idx) => `
+        <div class="ticker-item gap-4 px-3 sm:px-5">
+          <div class="flex min-w-0 items-center gap-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-500/15 font-mono text-sm font-bold text-sky-300">
+              ${String(idx + 1).padStart(2, "0")}
+            </span>
+            <p class="truncate text-lg font-semibold text-white sm:text-xl">${escapeHtml(item.title)}</p>
+          </div>
+          <div class="shrink-0 rounded-xl border border-white/10 bg-white/5 px-4 py-1.5 text-center">
+            <div class="text-xl font-bold leading-none text-sky-400">${escapeHtml(item.day)}</div>
+            <div class="mt-1 text-xs font-medium text-slate-300">${escapeHtml(item.month)}</div>
+          </div>
+        </div>
+      `).join("");
+
+      updateTickerPosition();
+    }
+
+    function updateTickerPosition() {
+      const listLen = Math.max(portalData.inspections.length, 1);
+      const track = document.getElementById("tickerTrack");
+      track.style.transform = `translateY(-${currentTickerIndex * 84}px)`;
+      document.getElementById("tickerCounter").textContent =
+        `${String(currentTickerIndex + 1).padStart(2, "0")} / ${String(listLen).padStart(2, "0")}`;
+    }
+
+    function nextTicker() {
+      const listLen = portalData.inspections.length;
+      if (listLen <= 1) return;
+      currentTickerIndex = (currentTickerIndex + 1) % listLen;
+      updateTickerPosition();
+    }
+
+    function prevTicker() {
+      const listLen = portalData.inspections.length;
+      if (listLen <= 1) return;
+      currentTickerIndex = (currentTickerIndex - 1 + listLen) % listLen;
+      updateTickerPosition();
+    }
+
+    function startTickerAuto() {
+      if (tickerInterval) clearInterval(tickerInterval);
+      tickerInterval = setInterval(() => {
+        if (!isTickerPaused) nextTicker();
+      }, 3500);
+    }
+
+    const tickerWrapper = document.getElementById("tickerWrapper");
+    tickerWrapper.addEventListener("mouseenter", () => {
+      isTickerPaused = true;
+      const badge = document.getElementById("tickerAutoBadge");
+      badge.className = "inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-300";
+      badge.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>PAUSED`;
+    });
+    tickerWrapper.addEventListener("mouseleave", () => {
+      isTickerPaused = false;
+      const badge = document.getElementById("tickerAutoBadge");
+      badge.className = "inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300";
+      badge.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>AUTO`;
+    });
+
+    document.getElementById("tickerNextBtn").addEventListener("click", nextTicker);
+    document.getElementById("tickerPrevBtn").addEventListener("click", prevTicker);
+
+    // Render 3: ลิงก์งานกิจกรรมอื่นๆ
+    function renderLinks() {
+      const grid = document.getElementById("linksGrid");
+      if (portalData.links.length === 0) {
+        grid.innerHTML = `<p class="col-span-full py-8 text-center text-sm text-slate-500">ยังไม่มีลิงก์งานกิจกรรมในระบบ</p>`;
+        return;
+      }
+
+      grid.innerHTML = portalData.links.map(link => `
+        <a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer"
+          class="group flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-sky-500/10">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#005bac]/40 to-sky-500/20 text-sky-400 transition group-hover:scale-105">
+            <i class="fa-solid fa-arrow-up-right-from-square text-lg"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="font-semibold text-white transition group-hover:text-sky-300">${escapeHtml(link.title)}</h3>
+            <p class="mt-1 line-clamp-2 text-xs text-slate-400">${escapeHtml(link.desc || link.url)}</p>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    // Render Admin Lists
+    function renderAdminLists() {
+      // Announcements
+      const aList = document.getElementById("adminAnnouncementsList");
+      aList.innerHTML = portalData.announcements.map((text, idx) => `
+        <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-black/40 p-2.5">
+          <input type="text" value="${escapeHtml(text)}" data-type="announcement" data-index="${idx}"
+            class="admin-edit-input flex-1 rounded-lg bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400" />
+          <button type="button" data-delete="announcement" data-index="${idx}"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-rose-500/20 hover:text-rose-400">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      `).join("");
+
+      // Inspections
+      const iList = document.getElementById("adminInspectionsList");
+      iList.innerHTML = portalData.inspections.map((item, idx) => `
+        <div class="flex flex-col gap-2 rounded-xl border border-white/10 bg-black/40 p-3 sm:flex-row sm:items-center">
+          <input type="text" value="${escapeHtml(item.title)}" data-type="inspection-title" data-index="${idx}"
+            class="admin-edit-input flex-1 rounded-lg bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400" />
+          <input type="text" value="${escapeHtml(item.day)}" data-type="inspection-day" data-index="${idx}"
+            class="admin-edit-input w-full rounded-lg bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400 sm:w-20" />
+          <input type="text" value="${escapeHtml(item.month)}" data-type="inspection-month" data-index="${idx}"
+            class="admin-edit-input w-full rounded-lg bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400 sm:w-32" />
+          <button type="button" data-delete="inspection" data-index="${idx}"
+            class="flex h-9 w-9 shrink-0 items-center justify-center self-end rounded-lg text-slate-400 transition hover:bg-rose-500/20 hover:text-rose-400 sm:self-center">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      `).join("");
+
+      // Links
+      const lList = document.getElementById("adminLinksList");
+      lList.innerHTML = portalData.links.map((item, idx) => `
+        <div class="flex flex-col gap-2 rounded-xl border border-white/10 bg-black/40 p-3 sm:flex-row sm:items-center">
+          <input type="text" value="${escapeHtml(item.title)}" data-type="link-title" data-index="${idx}"
+            class="admin-edit-input flex-1 rounded-lg bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-400" />
+          <input type="url" value="${escapeHtml(item.url)}" data-type="link-url" data-index="${idx}"
+            class="admin-edit-input flex-1 rounded-lg bg-white/5 px-3 py-2 text-sm text-slate-300 focus:outline-none focus:ring-1 focus:ring-sky-400" />
+          <input type="text" value="${escapeHtml(item.desc || "")}" data-type="link-desc" data-index="${idx}" placeholder="คำอธิบาย"
+            class="admin-edit-input w-full rounded-lg bg-white/5 px-3 py-2 text-sm text-slate-300 focus:outline-none focus:ring-1 focus:ring-sky-400 sm:w-44" />
+          <button type="button" data-delete="link" data-index="${idx}"
+            class="flex h-9 w-9 shrink-0 items-center justify-center self-end rounded-lg text-slate-400 transition hover:bg-rose-500/20 hover:text-rose-400 sm:self-center">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      `).join("");
+
+      // Bind inline edits
+      document.querySelectorAll(".admin-edit-input").forEach(input => {
+        input.addEventListener("change", (e) => {
+          const idx = Number(e.target.dataset.index);
+          const type = e.target.dataset.type;
+          const val = e.target.value.trim();
+
+          if (type === "announcement") portalData.announcements[idx] = val;
+          if (type === "inspection-title") portalData.inspections[idx].title = val;
+          if (type === "inspection-day") portalData.inspections[idx].day = val;
+          if (type === "inspection-month") portalData.inspections[idx].month = val;
+          if (type === "link-title") portalData.links[idx].title = val;
+          if (type === "link-url") portalData.links[idx].url = val;
+          if (type === "link-desc") portalData.links[idx].desc = val;
+          saveToFirebase();
         });
+      });
 
-        // Recalculate position on window resize
-        window.addEventListener('resize', updateTickerPosition);
-
-        // ==================== RENDER: ACTIVITY LINKS ====================
-        function getCategoryIcon(cat) {
-            if (cat.includes('5ส')) return { icon: 'fa-shield-halved', color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' };
-            if (cat.includes('แจ้งซ่อม')) return { icon: 'fa-screwdriver-wrench', color: 'text-sky-400 bg-sky-500/10 border-sky-500/20' };
-            if (cat.includes('อบรม')) return { icon: 'fa-calendar-days', color: 'text-amber-400 bg-amber-500/10 border-amber-500/20' };
-            if (cat.includes('ISO')) return { icon: 'fa-award', color: 'text-purple-400 bg-purple-500/10 border-purple-500/20' };
-            return { icon: 'fa-link', color: 'text-zinc-300 bg-zinc-800 border-zinc-700' };
-        }
-
-        function extractDomain(url) {
-            try { return new URL(url).hostname.replace('www.', ''); }
-            catch { return url; }
-        }
-
-        function renderLinks() {
-            const grid = document.getElementById('links-grid');
-            if (links.length === 0) {
-                grid.innerHTML = `<div class="col-span-full py-10 text-center text-zinc-500 text-sm">ยังไม่มีลิงก์งานกิจกรรมที่บันทึกไว้</div>`;
-                return;
-            }
-            grid.innerHTML = links.map(link => {
-                const ic = getCategoryIcon(link.category);
-                return `
-                    <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
-                        <div class="flex items-start gap-3.5 min-w-0">
-                            <div class="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${ic.color}">
-                                <i class="fa-solid ${ic.icon} text-base"></i>
-                            </div>
-                            <div class="min-w-0">
-                                <h4 class="font-medium text-white text-sm sm:text-base leading-snug line-clamp-2">${escapeHtml(link.title)}</h4>
-                                <p class="text-[11px] text-zinc-400 mt-1 truncate">${escapeHtml(link.category)} • <span class="text-zinc-500">${escapeHtml(extractDomain(link.url))}</span></p>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between pt-3 border-t border-borderline/70">
-                            <a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" 
-                                class="inline-flex items-center gap-2 text-xs font-medium text-toray-cyan hover:text-sky-300 transition-colors">
-                                <span>เปิดลิงก์</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
-                            <button onclick="copyLink('${escapeHtml(link.url)}')" title="คัดลอก URL" 
-                                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer">
-                                <i class="fa-regular fa-copy"></i>
-                                <span>คัดลอก</span>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function copyLink(url) {
-            const temp = document.createElement('textarea');
-            temp.value = url;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast('คัดลอกลิงก์เรียบร้อยแล้ว');
-        }
-
-        // ==================== ADMIN AUTHENTICATION (PIN: 9921) ====================
-        function openAdminAuth() {
-            document.getElementById('admin-pin-input').value = '';
-            document.getElementById('admin-login-error').classList.add('hidden');
-            const m = document.getElementById('admin-auth-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
-        }
-
-        function closeAdminAuth() {
-            const m = document.getElementById('admin-auth-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const pin = document.getElementById('admin-pin-input').value.trim();
-            if (pin === ADMIN_PIN) {
-                closeAdminAuth();
-                openAdminPanel();
-                showToast('เข้าสู่โหมด Admin สำเร็จ');
-            } else {
-                document.getElementById('admin-login-error').classList.remove('hidden');
-                document.getElementById('admin-pin-input').value = '';
-                document.getElementById('admin-pin-input').focus();
-            }
+      // Bind deletes
+      document.querySelectorAll("[data-delete]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const idx = Number(e.currentTarget.dataset.index);
+          const type = e.currentTarget.dataset.delete;
+          if (type === "announcement") portalData.announcements.splice(idx, 1);
+          if (type === "inspection") portalData.inspections.splice(idx, 1);
+          if (type === "link") portalData.links.splice(idx, 1);
+          saveToFirebase();
         });
+      });
+    }
 
-        // ==================== ADMIN SETTINGS PANEL ====================
-        function openAdminPanel() {
-            renderAdminAnnouncements();
-            renderAdminStatutory();
-            renderAdminLinks();
-            switchAdminTab('announcements');
-            const m = document.getElementById('admin-panel-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
+    function renderAll() {
+      renderMarquee();
+      renderTicker();
+      renderLinks();
+      renderAdminLists();
+    }
 
-        function logoutAdmin() {
-            const m = document.getElementById('admin-panel-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-            showToast('ออกจากโหมด Admin แล้ว');
-        }
+    // Add Actions
+    document.getElementById("addAnnouncementBtn").addEventListener("click", () => {
+      const input = document.getElementById("newAnnouncementInput");
+      const val = input.value.trim();
+      if (!val) return;
+      portalData.announcements.unshift(val);
+      input.value = "";
+      saveToFirebase();
+    });
 
-        function saveAndCloseAll() {
-            saveData();
-            renderMarquee();
-            renderStatutoryTicker();
-            renderLinks();
-            logoutAdmin();
-        }
+    document.getElementById("addInspectionBtn").addEventListener("click", () => {
+      const title = document.getElementById("newInspectionTitle").value.trim();
+      const day = document.getElementById("newInspectionDay").value.trim() || "-";
+      const month = document.getElementById("newInspectionMonth").value.trim() || "-";
+      if (!title) return;
+      portalData.inspections.push({ title, day, month });
+      document.getElementById("newInspectionTitle").value = "";
+      document.getElementById("newInspectionDay").value = "";
+      document.getElementById("newInspectionMonth").value = "";
+      saveToFirebase();
+    });
 
-        function switchAdminTab(tab) {
-            ['announcements', 'statutory', 'links'].forEach(t => {
-                document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
-                const btn = document.getElementById(`tab-btn-${t}`);
-                if (t === tab) {
-                    btn.className = 'admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-medium border-b-2 border-toray-cyan text-toray-cyan whitespace-nowrap transition-colors cursor-pointer';
-                } else {
-                    btn.className = 'admin-tab-btn px-4 py-3.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-zinc-400 hover:text-white whitespace-nowrap transition-colors cursor-pointer';
-                }
-            });
-        }
+    document.getElementById("addLinkBtn").addEventListener("click", () => {
+      const title = document.getElementById("newLinkTitle").value.trim();
+      const url = document.getElementById("newLinkUrl").value.trim();
+      const desc = document.getElementById("newLinkDesc").value.trim();
+      if (!title || !url) return;
+      portalData.links.push({ title, url, desc });
+      document.getElementById("newLinkTitle").value = "";
+      document.getElementById("newLinkUrl").value = "";
+      document.getElementById("newLinkDesc").value = "";
+      saveToFirebase();
+    });
 
-        // --- TAB 1: Announcements Management ---
-        function renderAdminAnnouncements() {
-            const list = document.getElementById('admin-announcement-list');
-            if (announcements.length === 0) {
-                list.innerHTML = `<p class="text-center text-xs text-zinc-500 py-6">ยังไม่มีประกาศ</p>`;
-                return;
-            }
-            list.innerHTML = announcements.map((text, idx) => `
-                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-zinc-950/70 border border-borderline">
-                    <input type="text" value="${escapeHtml(text)}" onchange="updateAnnouncement(${idx}, this.value)"
-                        class="flex-1 px-3 py-1.5 rounded-lg bg-zinc-900 border border-borderline focus:border-toray-cyan text-xs sm:text-sm text-white outline-none">
-                    <button onclick="deleteAnnouncement(${idx})" title="ลบประกาศ"
-                        class="p-2 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer shrink-0">
-                        <i class="fa-solid fa-trash-can text-xs"></i>
-                    </button>
-                </div>
-            `).join('');
-        }
+    // Modal & Auth Controls
+    const pinModal = document.getElementById("pinModal");
+    const adminModal = document.getElementById("adminModal");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
 
-        document.getElementById('admin-add-announcement-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const input = document.getElementById('admin-new-announcement');
-            const val = input.value.trim();
-            if (!val) return;
-            announcements.unshift(val);
-            saveData();
-            renderMarquee();
-            renderAdminAnnouncements();
-            input.value = '';
-            showToast('เพิ่มประกาศเรียบร้อย');
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      pinError.classList.add("hidden");
+      pinInput.value = "";
+      pinModal.classList.remove("hidden");
+      pinModal.classList.add("flex");
+      setTimeout(() => pinInput.focus(), 50);
+    });
+
+    document.getElementById("closePinModalBtn").addEventListener("click", () => {
+      pinModal.classList.add("hidden");
+      pinModal.classList.remove("flex");
+    });
+
+    document.getElementById("pinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (pinInput.value === ADMIN_PIN) {
+        pinModal.classList.add("hidden");
+        pinModal.classList.remove("flex");
+        adminModal.classList.remove("hidden");
+        adminModal.classList.add("flex");
+        renderAdminLists();
+      } else {
+        pinError.classList.remove("hidden");
+        pinInput.select();
+      }
+    });
+
+    const closeAdmin = () => {
+      adminModal.classList.add("hidden");
+      adminModal.classList.remove("flex");
+    };
+    document.getElementById("closeAdminModalBtn").addEventListener("click", closeAdmin);
+    document.getElementById("logoutAdminBtn").addEventListener("click", closeAdmin);
+
+    // Admin Tabs
+    document.querySelectorAll(".admin-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.tab;
+        document.querySelectorAll(".admin-tab").forEach(t => {
+          t.classList.remove("border-sky-400", "text-sky-300");
+          t.classList.add("border-transparent", "text-slate-400");
         });
+        tab.classList.add("border-sky-400", "text-sky-300");
+        tab.classList.remove("border-transparent", "text-slate-400");
 
-        function updateAnnouncement(idx, val) {
-            announcements[idx] = val.trim();
-            saveData();
-            renderMarquee();
-            showToast('แก้ไขข้อความประกาศแล้ว');
-        }
-
-        function deleteAnnouncement(idx) {
-            announcements.splice(idx, 1);
-            saveData();
-            renderMarquee();
-            renderAdminAnnouncements();
-            showToast('ลบประกาศเรียบร้อย');
-        }
-
-        // --- TAB 2: Statutory Inspection Management (Add / Edit / Delete) ---
-        function renderAdminStatutory() {
-            const list = document.getElementById('admin-statutory-list');
-            if (statutoryRows.length === 0) {
-                list.innerHTML = `<p class="text-center text-xs text-zinc-500 py-6">ยังไม่มีรายการแผนงานตรวจสอบ</p>`;
-                return;
-            }
-            list.innerHTML = statutoryRows.map((row, idx) => `
-                <div class="p-3.5 rounded-xl bg-zinc-950/70 border border-borderline space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-toray-cyan font-mono">รายการที่ ${String(idx + 1).padStart(2, '0')}</span>
-                        <button onclick="deleteStatutory(${row.id})" title="ลบรายการ"
-                            class="text-zinc-500 hover:text-rose-400 text-xs px-2 py-1 rounded hover:bg-rose-500/10 transition-colors cursor-pointer">
-                            <i class="fa-solid fa-trash-can mr-1"></i>ลบ
-                        </button>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
-                        <input type="text" value="${escapeHtml(row.message)}" onchange="updateStatutory(${row.id}, 'message', this.value)"
-                            class="md:col-span-2 px-3 py-1.5 rounded-lg bg-zinc-900 border border-borderline focus:border-toray-cyan text-xs sm:text-sm text-white outline-none">
-                        <input type="date" value="${escapeHtml(row.date)}" onchange="updateStatutory(${row.id}, 'date', this.value)"
-                            class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-borderline focus:border-toray-cyan text-xs sm:text-sm text-zinc-300 outline-none [color-scheme:dark]">
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        document.getElementById('admin-add-statutory-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const message = document.getElementById('admin-stat-msg').value.trim();
-            const date = document.getElementById('admin-stat-date').value;
-            if (!message || !date) return;
-            statutoryRows.push({ id: Date.now(), message, date });
-            saveData();
-            renderStatutoryTicker();
-            renderAdminStatutory();
-            e.target.reset();
-            showToast('เพิ่มแผนงานตรวจสอบเรียบร้อย');
+        ["announcements", "inspections", "links"].forEach(id => {
+          document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== target);
         });
+      });
+    });
 
-        function updateStatutory(id, field, value) {
-            const item = statutoryRows.find(r => r.id === id);
-            if (!item) return;
-            item[field] = value.trim();
-            saveData();
-            renderStatutoryTicker();
-            showToast('อัปเดตแผนงานตรวจสอบแล้ว');
-        }
-
-        function deleteStatutory(id) {
-            statutoryRows = statutoryRows.filter(r => r.id !== id);
-            saveData();
-            renderStatutoryTicker();
-            renderAdminStatutory();
-            showToast('ลบแผนงานตรวจสอบเรียบร้อย');
-        }
-
-        // --- TAB 3: Activity Links Management ---
-        function renderAdminLinks() {
-            const list = document.getElementById('admin-links-list');
-            if (links.length === 0) {
-                list.innerHTML = `<p class="text-center text-xs text-zinc-500 py-6">ยังไม่มีลิงก์งานกิจกรรม</p>`;
-                return;
-            }
-            list.innerHTML = links.map(link => `
-                <div class="p-3.5 rounded-xl bg-zinc-950/70 border border-borderline space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-medium text-toray-cyan">${escapeHtml(link.category)}</span>
-                        <button onclick="deleteLink(${link.id})" title="ลบลิงก์"
-                            class="text-zinc-500 hover:text-rose-400 text-xs px-2 py-1 rounded hover:bg-rose-500/10 transition-colors cursor-pointer">
-                            <i class="fa-solid fa-trash-can mr-1"></i>ลบ
-                        </button>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input type="text" value="${escapeHtml(link.title)}" onchange="updateLink(${link.id}, 'title', this.value)"
-                            class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-borderline focus:border-toray-cyan text-xs sm:text-sm text-white outline-none">
-                        <input type="url" value="${escapeHtml(link.url)}" onchange="updateLink(${link.id}, 'url', this.value)"
-                            class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-borderline focus:border-toray-cyan text-xs sm:text-sm text-zinc-300 outline-none">
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        document.getElementById('admin-add-link-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const title = document.getElementById('admin-link-title').value.trim();
-            const category = document.getElementById('admin-link-category').value;
-            const url = document.getElementById('admin-link-url').value.trim();
-            if (!title || !url) return;
-            links.unshift({ id: Date.now(), title, category, url });
-            saveData();
-            renderLinks();
-            renderAdminLinks();
-            e.target.reset();
-            showToast('เพิ่มลิงก์งานกิจกรรมเรียบร้อย');
-        });
-
-        function updateLink(id, field, value) {
-            const item = links.find(l => l.id === id);
-            if (!item) return;
-            item[field] = value.trim();
-            saveData();
-            renderLinks();
-            showToast('อัปเดตข้อมูลลิงก์แล้ว');
-        }
-
-        function deleteLink(id) {
-            links = links.filter(l => l.id !== id);
-            saveData();
-            renderLinks();
-            renderAdminLinks();
-            showToast('ลบลิงก์เรียบร้อย');
-        }
-
-        // Initial Render
-        renderMarquee();
-        renderStatutoryTicker();
-        renderLinks();
-    </script>
+    // Initial Render
+    renderAll();
+    startTickerAuto();
+  </script>
 </body>
 </html>
