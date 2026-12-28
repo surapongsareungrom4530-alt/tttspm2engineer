@@ -37,20 +37,11 @@
       overscroll-behavior: none;
     }
     /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
     /* Hotspot Pin Pulse Animation */
     @keyframes pinPulse {
       0% { transform: scale(1); opacity: 0.7; }
@@ -81,15 +72,10 @@
       background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
       background-size: 20px 20px;
     }
-    .cursor-crosshair-edit {
-      cursor: crosshair;
-    }
-    .cursor-grab-pan {
-      cursor: grab;
-    }
-    .cursor-grab-pan:active {
-      cursor: grabbing;
-    }
+    .cursor-crosshair-edit { cursor: crosshair; }
+    .cursor-grab-pan { cursor: grab; }
+    .cursor-grab-pan:active { cursor: grabbing; }
+
     /* Factory Announcement Marquee */
     @keyframes marqueeScroll {
       0% { transform: translateX(0%); }
@@ -123,7 +109,7 @@
           <h1 class="text-sm sm:text-base md:text-lg font-bold leading-tight truncate">
             TORAY TEXTILE (THAILAND) — SPM2 LAYOUT <span class="font-normal text-blue-200 text-xs sm:text-sm">(UPDATE 2026)</span>
           </h1>
-          <p class="text-[11px] text-blue-100/90 hidden sm:block">แผนผังโรงงานแบบโต้ตอบ (Interactive Factory Layout & Hotspot Link Map)</p>
+          <p class="text-[11px] text-blue-100/90 hidden sm:block">แผนผังโรงงานแบบโต้ตอบ (Interactive Factory Layout &amp; Hotspot Link Map)</p>
         </div>
       </div>
 
@@ -165,7 +151,7 @@
     <div id="editModeBanner" class="hidden bg-amber-400 text-amber-950 text-xs sm:text-sm font-medium px-4 py-1.5 flex items-center justify-between gap-2 shadow-inner">
       <div class="flex items-center gap-2">
         <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
-        <span id="editModeBannerText"><strong>โหมดแก้ไข:</strong> คลิกบนพื้นที่แผนผังเพื่อปักหมุดใหม่ • ลากหมุดเพื่อย้ายตำแหน่ง • คลิกหมุดเดิมเพื่อแก้ไข/ลบ</span>
+        <span id="editModeBannerText"><strong>โหมดแก้ไข:</strong> คลิกหรือดับเบิลคลิกบนพื้นที่แผนผังเพื่อปักหมุดใหม่ • ลากหมุดเพื่อย้ายตำแหน่ง • คลิกหมุดเดิมเพื่อแก้ไข/ลบ</span>
       </div>
       <button id="quickDoneEditBtn" class="underline font-bold hover:text-black shrink-0">เสร็จสิ้น</button>
     </div>
@@ -252,10 +238,8 @@
       <div id="mapStage" class="origin-top-left will-change-transform relative inline-block shadow-2xl rounded-lg bg-white" style="transform: translate(0px, 0px) scale(1);">
         <!-- Layout Image / SVG Container -->
         <div id="layoutContainer" class="relative w-[1280px] h-[640px] bg-white rounded-lg overflow-hidden border border-slate-300">
-          <!-- Default SVG Factory Layout (Rendered by JS if no custom image) -->
           <img id="customLayoutImg" class="hidden w-full h-full object-contain pointer-events-none select-none" alt="Factory Layout" />
           <div id="defaultSvgContainer" class="w-full h-full pointer-events-none select-none"></div>
-
           <!-- Hotspots Layer -->
           <div id="hotspotsLayer" class="absolute inset-0"></div>
         </div>
@@ -286,7 +270,7 @@
 
   <!-- MODAL: ADD / EDIT HOTSPOT -->
   <div id="editModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200 animate-[fadeIn_0.15s_ease-out]">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200">
       <div class="bg-toray text-white px-5 py-3.5 flex items-center justify-between">
         <h3 id="editModalTitle" class="font-bold text-base flex items-center gap-2">
           <i data-lucide="map-pin" class="w-5 h-5"></i>
@@ -316,9 +300,7 @@
 
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">หมวดหมู่ / สีของหมุด</label>
-          <div id="modalCategoryOptions" class="grid grid-cols-2 gap-2">
-            <!-- Populated by JS -->
-          </div>
+          <div id="modalCategoryOptions" class="grid grid-cols-2 gap-2"></div>
         </div>
 
         <div>
@@ -332,9 +314,7 @@
             ลบหมุดนี้
           </button>
           <div class="flex items-center gap-2 ml-auto">
-            <button type="button" id="cancelEditBtn" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition">
-              ยกเลิก
-            </button>
+            <button type="button" id="cancelEditBtn" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition">ยกเลิก</button>
             <button type="submit" class="px-5 py-2 text-sm font-semibold bg-toray hover:bg-toray-dark text-white rounded-xl shadow-sm transition flex items-center gap-1.5">
               <i data-lucide="save" class="w-4 h-4"></i>
               บันทึกข้อมูล
@@ -413,8 +393,11 @@
           <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-toray/30 focus:border-toray" />
         </div>
 
-        <div class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl">
-          💡 ผู้ดูแลระบบเริ่มต้น: <strong>admin</strong> / รหัสผ่าน (PIN): <strong>9921</strong>
+        <div class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl space-y-0.5">
+          <div>💡 บัญชีเริ่มต้น:</div>
+          <div>• Admin: <strong>admin</strong> / <strong>9921</strong> (ทุกสิทธิ์)</div>
+          <div>• Editor: <strong>editor</strong> / <strong>1234</strong> (เพิ่ม/แก้ไข)</div>
+          <div>• Technician: <strong>tech01</strong> / <strong>1111</strong> (เพิ่มอย่างเดียว)</div>
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-1">
@@ -513,9 +496,7 @@
               เพิ่มผู้ใช้ใหม่
             </button>
           </div>
-          <div id="userListContainer" class="space-y-2 max-h-[55vh] overflow-y-auto pr-1">
-            <!-- Populated by JS -->
-          </div>
+          <div id="userListContainer" class="space-y-2 max-h-[55vh] overflow-y-auto pr-1"></div>
         </div>
 
         <!-- Right: Add / Edit User Form -->
@@ -567,7 +548,7 @@
               </label>
               <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
                 <input type="checkbox" id="permCanEdit" class="rounded text-toray focus:ring-toray" />
-                <span><strong>canEdit</strong> — แก้ไขข้อมูลและลากย้ายตำแหน่งจุด (Drag & Drop) ได้</span>
+                <span><strong>canEdit</strong> — แก้ไขข้อมูลและลากย้ายตำแหน่งจุด (Drag &amp; Drop) ได้</span>
               </label>
               <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
                 <input type="checkbox" id="permCanDelete" class="rounded text-toray focus:ring-toray" />
@@ -606,231 +587,10 @@
     <span id="toastText">บันทึกเรียบร้อย</span>
   </div>
 
-  <!-- Firebase SDK (Modular v11.6.1) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-
-    // นำค่า firebaseConfig จาก Firebase Console มาใส่แทนที่ด้านล่างนี้
-    const fallbackConfig = {
-      apiKey: "AIzaSyB_2DUE2qntobLo1Banom5hxzoaFCbg09s",
-      authDomain: "tttspm2layout.firebaseapp.com",
-      projectId: "tttspm2layout",
-      storageBucket: "tttspm2layout.firebasestorage.app",
-      messagingSenderId: "588852799255",
-      appId: "1:588852799255:web:f586e717af3399daacf952",
-      measurementId: "G-2TYZ1Z9557"
-    };
-
-    const firebaseConfig = typeof __firebase_config !== 'undefined'
-      ? JSON.parse(__firebase_config)
-      : (fallbackConfig.apiKey !== "YOUR_API_KEY" ? fallbackConfig : null);
-
-    let db = null;
-    let auth = null;
-    let fbUser = null;
-
-    window.FB = {
-      ready: false,
-      savePin: async (pin) => {
-        if (!db || !fbUser) return;
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_pins', pin.id), pin);
-        } catch (err) {
-          console.error('Firebase savePin error:', err);
-        }
-      },
-      deletePin: async (pinId) => {
-        if (!db || !fbUser) return;
-        try {
-          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_pins', pinId));
-        } catch (err) {
-          console.error('Firebase deletePin error:', err);
-        }
-      },
-      saveUser: async (userObj) => {
-        if (!db || !fbUser) return;
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_users', userObj.username), userObj);
-        } catch (err) {
-          console.error('Firebase saveUser error:', err);
-        }
-      },
-      deleteUser: async (username) => {
-        if (!db || !fbUser) return;
-        try {
-          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_users', username));
-        } catch (err) {
-          console.error('Firebase deleteUser error:', err);
-        }
-      },
-      saveLayoutImage: async (dataUrl) => {
-        if (!db || !fbUser) return;
-        try {
-          if (dataUrl && dataUrl.length > 950000) {
-            if (typeof window.showToast === 'function') {
-              window.showToast('รูปมีขนาดใหญ่เกิน 1MB ไม่สามารถบันทึกลงฐานข้อมูลคลาวด์ได้');
-            }
-            return;
-          }
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_meta', 'layout'), {
-            dataUrl: dataUrl || '',
-            updatedAt: new Date().toISOString()
-          });
-        } catch (err) {
-          console.error('Firebase saveLayoutImage error:', err);
-        }
-      },
-      saveAnnouncement: async (text) => {
-        if (!db || !fbUser) return;
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_meta', 'announcement'), {
-            text: text || '',
-            updatedAt: new Date().toISOString()
-          });
-        } catch (err) {
-          console.error('Firebase saveAnnouncement error:', err);
-        }
-      },
-      saveAutoRefresh: async (minutes) => {
-        if (!db || !fbUser) return;
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_meta', 'autoRefresh'), {
-            minutes: Math.max(0, Number(minutes) || 0),
-            updatedAt: new Date().toISOString()
-          });
-        } catch (err) {
-          console.error('Firebase saveAutoRefresh error:', err);
-        }
-      }
-    };
-
-    async function initFirebase() {
-      const updateDbStatus = (status, text) => {
-        if (typeof window.setDbStatus === 'function') {
-          window.setDbStatus(status, text);
-        }
-      };
-
-      if (!firebaseConfig) {
-        console.warn('No __firebase_config found. Running in local fallback mode.');
-        updateDbStatus('offline', 'ออฟไลน์ (Local)');
-        return;
-      }
-      updateDbStatus('connecting', 'กำลังเชื่อมต่อ...');
-      try {
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        auth = getAuth(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          fbUser = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          fbUser = cred.user;
-        }
-
-        if (!fbUser) {
-          updateDbStatus('error', 'เชื่อมต่อไม่สำเร็จ');
-          return;
-        }
-        window.FB.ready = true;
-        updateDbStatus('online', 'เชื่อมต่อแล้ว (Live)');
-
-        // 1. Real-time listener: Hotspots / Pins
-        const pinsCol = collection(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_pins');
-        onSnapshot(pinsCol, (snapshot) => {
-          const remotePins = [];
-          snapshot.forEach((d) => remotePins.push(d.data()));
-          if (remotePins.length === 0 && typeof window.DEFAULT_PINS !== 'undefined') {
-            window.DEFAULT_PINS.forEach(p => window.FB.savePin(p));
-          } else if (typeof window.syncPinsFromFirebase === 'function') {
-            window.syncPinsFromFirebase(remotePins);
-          }
-        }, (err) => {
-          console.error('Pins snapshot error:', err);
-          updateDbStatus('error', 'ซิงก์ข้อมูลขัดข้อง');
-        });
-
-        // 2. Real-time listener: Users & Permissions
-        const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_users');
-        onSnapshot(usersCol, (snapshot) => {
-          const remoteUsers = [];
-          snapshot.forEach((d) => remoteUsers.push(d.data()));
-          if (remoteUsers.length === 0 && typeof window.DEFAULT_USERS !== 'undefined') {
-            window.DEFAULT_USERS.forEach(u => window.FB.saveUser(u));
-          } else if (typeof window.syncUsersFromFirebase === 'function') {
-            window.syncUsersFromFirebase(remoteUsers);
-          }
-        }, (err) => {
-          console.error('Users snapshot error:', err);
-          updateDbStatus('error', 'ซิงก์ผู้ใช้ขัดข้อง');
-        });
-
-        // 3. Real-time listener: Custom Layout Image
-        const layoutDoc = doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_meta', 'layout');
-        onSnapshot(layoutDoc, (docSnap) => {
-          if (docSnap.exists() && typeof window.syncLayoutFromFirebase === 'function') {
-            const data = docSnap.data();
-            window.syncLayoutFromFirebase(data.dataUrl || '');
-          }
-        }, (err) => {
-          console.error('Layout snapshot error:', err);
-        });
-
-        // 4. Real-time listener: Factory Announcement
-        const announcementDoc = doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_meta', 'announcement');
-        onSnapshot(announcementDoc, (docSnap) => {
-          if (docSnap.exists() && typeof window.syncAnnouncementFromFirebase === 'function') {
-            const data = docSnap.data();
-            if (typeof data.text === 'string' && data.text.trim() !== '') {
-              window.syncAnnouncementFromFirebase(data.text);
-            }
-          }
-        }, (err) => {
-          console.error('Announcement snapshot error:', err);
-        });
-
-        // 5. Real-time listener: Auto-Refresh Interval
-        const autoRefreshDoc = doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_meta', 'autoRefresh');
-        onSnapshot(autoRefreshDoc, (docSnap) => {
-          if (docSnap.exists() && typeof window.syncAutoRefreshFromFirebase === 'function') {
-            const data = docSnap.data();
-            window.syncAutoRefreshFromFirebase(data.minutes);
-          }
-        }, (err) => {
-          console.error('AutoRefresh snapshot error:', err);
-        });
-
-        if (typeof window.showToast === 'function') {
-          window.showToast('เชื่อมต่อฐานข้อมูล Firebase สำเร็จ');
-        }
-      } catch (err) {
-        console.error('Firebase init error:', err);
-        const code = err?.code || '';
-        if (code === 'auth/configuration-not-found' || code === 'auth/operation-not-allowed') {
-          updateDbStatus('error', 'ยังไม่เปิด Anonymous Auth');
-        } else if (code === 'permission-denied') {
-          updateDbStatus('error', 'Firestore Rules ไม่อนุญาต');
-        } else {
-          updateDbStatus('error', 'เชื่อมต่อไม่สำเร็จ');
-        }
-        const badge = document.getElementById('dbStatusBadge');
-        if (badge) badge.title = `Error: ${err.message || err}`;
-      }
-    }
-
-    initFirebase();
-  </script>
-
+  <!-- =========================================================================
+       SCRIPT 1 (MAIN UI & LOGIC - Runs Immediately Even Offline)
+       ========================================================================= -->
   <script>
-    // =========================================================================
-    // CONFIGURATION & INITIAL DATA
-    // =========================================================================
     const STORAGE_KEY_PINS = 'toray_spm2_hotspots_v1';
     const STORAGE_KEY_LAYOUT = 'toray_spm2_layout_img_v1';
     const STORAGE_KEY_USERS = 'toray_spm2_users_v1';
@@ -846,42 +606,21 @@
         displayName: 'ผู้ดูแลระบบหลัก (Admin)',
         roleName: 'Admin',
         isSystemAdmin: true,
-        permissions: {
-          canAdd: true,
-          canEdit: true,
-          canDelete: true,
-          canUpload: true,
-          canExport: true,
-          canManageUsers: true
-        }
+        permissions: { canAdd: true, canEdit: true, canDelete: true, canUpload: true, canExport: true, canManageUsers: true }
       },
       {
         username: 'editor',
         password: '1234',
         displayName: 'วิศวกรแผนผัง (Editor)',
         roleName: 'Editor',
-        permissions: {
-          canAdd: true,
-          canEdit: true,
-          canDelete: false,
-          canUpload: false,
-          canExport: true,
-          canManageUsers: false
-        }
+        permissions: { canAdd: true, canEdit: true, canDelete: false, canUpload: false, canExport: true, canManageUsers: false }
       },
       {
         username: 'tech01',
         password: '1111',
         displayName: 'ช่างเทคนิค (Technician)',
         roleName: 'Technician',
-        permissions: {
-          canAdd: true,
-          canEdit: false,
-          canDelete: false,
-          canUpload: false,
-          canExport: false,
-          canManageUsers: false
-        }
+        permissions: { canAdd: true, canEdit: false, canDelete: false, canUpload: false, canExport: false, canManageUsers: false }
       }
     ];
 
@@ -901,60 +640,17 @@
     };
 
     const DEFAULT_PINS = [
-      {
-        id: 'pin-main-prod',
-        title: 'อาคารผลิตหลัก (Main Production)',
-        url: 'https://www.toray.co.th/',
-        category: 'production',
-        description: 'โซนสายการผลิตหลัก SPM2 รวมไลน์ทอผ้าและตรวจสอบคุณภาพอัตโนมัติ',
-        x: 34.5,
-        y: 38.0,
-        createdBy: 'admin',
-        updatedBy: 'admin'
-      },
-      {
-        id: 'pin-warehouse-e',
-        title: 'คลังสินค้าตะวันออก (Warehouse Area)',
-        url: 'https://www.toray.co.th/',
-        category: 'warehouse',
-        description: 'พื้นที่จัดเก็บวัตถุดิบและสินค้าสำเร็จรูปฝั่งตะวันออก พร้อมท่าโหลดสินค้า',
-        x: 82.0,
-        y: 78.0,
-        createdBy: 'admin',
-        updatedBy: 'admin'
-      },
-      {
-        id: 'pin-wwtp',
-        title: 'ระบบบำบัดน้ำเสียและถังเก็บน้ำ',
-        url: 'https://www.toray.co.th/',
-        category: 'utility',
-        description: 'สถานีสูบน้ำ ถังตกตะกอน และระบบบำบัดน้ำเสีย (WWTP) ประจำโรงงาน',
-        x: 61.5,
-        y: 46.5,
-        createdBy: 'admin',
-        updatedBy: 'admin'
-      },
-      {
-        id: 'pin-substation',
-        title: 'สถานีไฟฟ้าหลัก (Substation)',
-        url: 'https://www.toray.co.th/',
-        category: 'electrical',
-        description: 'ศูนย์ควบคุมระบบไฟฟ้าแรงสูงและหม้อแปลงหลักของ SPM2',
-        x: 42.0,
-        y: 83.5,
-        createdBy: 'admin',
-        updatedBy: 'admin'
-      }
+      { id: 'pin-main-prod', title: 'อาคารผลิตหลัก (Main Production)', url: 'https://www.toray.co.th/', category: 'production', description: 'โซนสายการผลิตหลัก SPM2 รวมไลน์ทอผ้าและตรวจสอบคุณภาพอัตโนมัติ', x: 34.5, y: 38.0, createdBy: 'admin', updatedBy: 'admin' },
+      { id: 'pin-warehouse-e', title: 'คลังสินค้าตะวันออก (Warehouse Area)', url: 'https://www.toray.co.th/', category: 'warehouse', description: 'พื้นที่จัดเก็บวัตถุดิบและสินค้าสำเร็จรูปฝั่งตะวันออก พร้อมท่าโหลดสินค้า', x: 82.0, y: 78.0, createdBy: 'admin', updatedBy: 'admin' },
+      { id: 'pin-wwtp', title: 'ระบบบำบัดน้ำเสียและถังเก็บน้ำ', url: 'https://www.toray.co.th/', category: 'utility', description: 'สถานีสูบน้ำ ถังตกตะกอน และระบบบำบัดน้ำเสีย (WWTP) ประจำโรงงาน', x: 61.5, y: 46.5, createdBy: 'admin', updatedBy: 'admin' },
+      { id: 'pin-substation', title: 'สถานีไฟฟ้าหลัก (Substation)', url: 'https://www.toray.co.th/', category: 'electrical', description: 'ศูนย์ควบคุมระบบไฟฟ้าแรงสูงและหม้อแปลงหลักของ SPM2', x: 42.0, y: 83.5, createdBy: 'admin', updatedBy: 'admin' }
     ];
 
-    // =========================================================================
-    // STATE
-    // =========================================================================
     let state = {
-      mode: 'view', // 'view' | 'edit'
+      mode: 'view',
       pins: [],
       users: [],
-      currentUser: null, // null = Guest/Viewer
+      currentUser: null,
       selectedCategory: 'all',
       searchQuery: '',
       scale: 1,
@@ -969,9 +665,7 @@
       activeViewPinId: null
     };
 
-    // DOM References
     const el = {
-      modeToggleGroup: document.getElementById('modeToggleGroup'),
       modeViewBtn: document.getElementById('modeViewBtn'),
       modeEditBtn: document.getElementById('modeEditBtn'),
       editModeBanner: document.getElementById('editModeBanner'),
@@ -981,7 +675,6 @@
       layoutUploadInput: document.getElementById('layoutUploadInput'),
       resetBgBtn: document.getElementById('resetBgBtn'),
       layoutSourceLabel: document.getElementById('layoutSourceLabel'),
-      // Auth & Settings UI
       openSettingsBtn: document.getElementById('openSettingsBtn'),
       openLoginBtn: document.getElementById('openLoginBtn'),
       userProfileBar: document.getElementById('userProfileBar'),
@@ -989,7 +682,6 @@
       userDisplayName: document.getElementById('userDisplayName'),
       userRoleBadge: document.getElementById('userRoleBadge'),
       logoutBtn: document.getElementById('logoutBtn'),
-      // Login Modal
       loginModal: document.getElementById('loginModal'),
       closeLoginModalBtn: document.getElementById('closeLoginModalBtn'),
       cancelLoginBtn: document.getElementById('cancelLoginBtn'),
@@ -997,7 +689,6 @@
       loginUsername: document.getElementById('loginUsername'),
       loginPassword: document.getElementById('loginPassword'),
       loginErrorMsg: document.getElementById('loginErrorMsg'),
-      // Settings Modal
       settingsModal: document.getElementById('settingsModal'),
       closeSettingsModalBtn: document.getElementById('closeSettingsModalBtn'),
       announcementText: document.getElementById('announcementText'),
@@ -1046,7 +737,6 @@
       resetViewBtn: document.getElementById('resetViewBtn'),
       zoomLevelText: document.getElementById('zoomLevelText'),
       coordDisplay: document.getElementById('coordDisplay'),
-      // Edit Modal
       editModal: document.getElementById('editModal'),
       editModalTitle: document.getElementById('editModalTitle'),
       closeEditModalBtn: document.getElementById('closeEditModalBtn'),
@@ -1060,7 +750,6 @@
       pinDescInput: document.getElementById('pinDescInput'),
       modalCategoryOptions: document.getElementById('modalCategoryOptions'),
       deletePinBtn: document.getElementById('deletePinBtn'),
-      // View Modal
       viewModal: document.getElementById('viewModal'),
       viewModalHeader: document.getElementById('viewModalHeader'),
       viewModalCategory: document.getElementById('viewModalCategory'),
@@ -1071,14 +760,10 @@
       viewModalLinkBtn: document.getElementById('viewModalLinkBtn'),
       closeViewModalBtn: document.getElementById('closeViewModalBtn'),
       switchToEditFromViewBtn: document.getElementById('switchToEditFromViewBtn'),
-      // Toast
       toast: document.getElementById('toast'),
       toastText: document.getElementById('toastText')
     };
 
-    // =========================================================================
-    // DEFAULT SVG FACTORY LAYOUT (Inspired by SPM2 Layout)
-    // =========================================================================
     function renderDefaultSvg() {
       el.defaultSvgContainer.innerHTML = `
         <svg viewBox="0 0 1280 640" class="w-full h-full bg-white" xmlns="http://www.w3.org/2000/svg">
@@ -1090,26 +775,16 @@
               <line x1="0" y1="0" x2="0" y2="12" stroke="#bae6fd" stroke-width="2" />
             </pattern>
           </defs>
-
-          <!-- Background Grid -->
           <rect width="1280" height="640" fill="url(#grid)" />
-
-          <!-- Outer Factory Boundary -->
           <rect x="30" y="30" width="1140" height="580" rx="6" fill="#fcfdff" stroke="#94a3b8" stroke-width="2" />
-
-          <!-- Compass (Top-Left) -->
           <g transform="translate(65, 65)">
             <circle cx="0" cy="0" r="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
             <polygon points="0,-13 5,2 0,-1 -5,2" fill="#004691"/>
             <polygon points="0,13 5,-2 0,1 -5,-2" fill="#94a3b8"/>
             <text x="0" y="-16" text-anchor="middle" font-size="9" font-weight="bold" fill="#004691">N</text>
           </g>
-
-          <!-- Title Watermark inside Layout -->
           <text x="110" y="64" font-size="22" font-weight="800" fill="#004691" opacity="0.18" font-style="italic">'TORAY'</text>
           <text x="210" y="63" font-size="16" font-weight="700" fill="#334155" opacity="0.22">TORAY TEXTILE (THAILAND) SPM2 LAYOUT (2026)</text>
-
-          <!-- Top Auxiliary Buildings -->
           <g fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5">
             <rect x="45" y="88" width="160" height="44" rx="2"/>
             <rect x="215" y="88" width="75" height="44" rx="2"/>
@@ -1120,13 +795,9 @@
           </g>
           <text x="125" y="114" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600">OFFICE / ADMIN</text>
           <text x="587" y="114" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600">UTILITY ZONE</text>
-
-          <!-- Main Production Building (Center-Left) -->
           <g>
             <rect x="45" y="148" width="615" height="295" rx="4" fill="#eff6ff" stroke="#004691" stroke-width="2" />
-            <!-- Internal Production Lines -->
             <rect x="65" y="168" width="575" height="155" rx="2" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,3"/>
-            <!-- Machine Rows -->
             <g fill="#dbeafe" stroke="#60a5fa" stroke-width="1">
               <rect x="85" y="185" width="160" height="14" rx="2"/>
               <rect x="265" y="185" width="180" height="14" rx="2"/>
@@ -1138,79 +809,55 @@
               <rect x="465" y="252" width="155" height="18" rx="2"/>
               <rect x="85" y="286" width="535" height="20" rx="2"/>
             </g>
-            <!-- Lower Main Factory Rooms -->
             <rect x="65" y="340" width="230" height="88" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
             <rect x="310" y="340" width="330" height="88" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
             <text x="352" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#004691">MAIN PRODUCTION HALL</text>
-            <text x="180" y="388" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600">INSPECTION & PACKING</text>
+            <text x="180" y="388" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600">INSPECTION &amp; PACKING</text>
             <text x="475" y="388" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600">FINISHING / WEAVING</text>
           </g>
-
-          <!-- Bottom-Left Buildings & Substation -->
           <g fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5">
             <rect x="45" y="468" width="80" height="122" rx="2"/>
             <rect x="138" y="468" width="80" height="122" rx="2"/>
             <rect x="230" y="468" width="80" height="122" rx="2"/>
             <rect x="335" y="468" width="325" height="122" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
           </g>
-          <text x="497" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">SUBSTATION & ENGINEERING</text>
+          <text x="497" y="532" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">SUBSTATION &amp; ENGINEERING</text>
           <text x="178" y="532" text-anchor="middle" font-size="10" fill="#64748b">PARKING / STORE</text>
-
-          <!-- Top-Right Grey Block (Future / Storage) -->
           <rect x="745" y="88" width="235" height="82" rx="3" fill="#94a3b8" opacity="0.75"/>
           <text x="862" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">WAREHOUSE / EXPANSION</text>
-
-          <!-- Small Tanks / Utility Grid -->
           <g fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3">
             <rect x="700" y="148" width="35" height="35"/>
             <rect x="700" y="190" width="35" height="35"/>
             <rect x="742" y="190" width="45" height="45"/>
             <rect x="700" y="232" width="35" height="35"/>
           </g>
-
-          <!-- Circular Water Treatment Tanks (WWTP) -->
           <g>
             <circle cx="788" cy="298" r="34" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
             <circle cx="788" cy="298" r="22" fill="#bae6fd" stroke="#0284c7" stroke-width="1"/>
             <text x="788" y="302" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">WWTP 1</text>
-
             <circle cx="855" cy="368" r="28" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
             <circle cx="855" cy="368" r="17" fill="#bae6fd" stroke="#0284c7" stroke-width="1"/>
             <text x="855" y="372" text-anchor="middle" font-size="8" font-weight="700" fill="#0369a1">TANK 2</text>
-
             <circle cx="918" cy="388" r="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
           </g>
-
-          <!-- Holding Pond Shape -->
           <path d="M 885 245 Q 925 220 960 250 Q 980 285 955 320 Q 930 345 895 315 Q 870 285 885 245 Z" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5" />
           <text x="925" y="286" text-anchor="middle" font-size="9" fill="#0284c7">POND</text>
-
-          <!-- Lower Center Engineering Block -->
           <rect x="690" y="458" width="135" height="132" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
           <text x="757" y="528" text-anchor="middle" font-size="10" fill="#64748b" font-weight="600">WORKSHOP</text>
-
-          <!-- Right Side Warehouse Blocks -->
           <g>
-            <!-- Upper Right Vertical Blocks -->
             <rect x="995" y="88" width="38" height="90" rx="2" fill="#94a3b8" opacity="0.8"/>
             <rect x="1042" y="88" width="38" height="90" rx="2" fill="#94a3b8" opacity="0.8"/>
             <rect x="1089" y="88" width="38" height="90" rx="2" fill="#94a3b8" opacity="0.8"/>
-            <!-- Mid Right Blocks -->
             <rect x="1008" y="255" width="70" height="150" rx="3" fill="#64748b" opacity="0.75"/>
             <rect x="1088" y="255" width="70" height="150" rx="3" fill="#64748b" opacity="0.75"/>
-            <!-- Bottom Right Warehouse Blocks -->
             <rect x="860" y="458" width="60" height="132" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
             <rect x="932" y="458" width="70" height="132" rx="3" fill="#64748b" opacity="0.75"/>
             <rect x="1012" y="458" width="70" height="132" rx="3" fill="#64748b" opacity="0.75"/>
             <rect x="1092" y="458" width="70" height="132" rx="3" fill="#64748b" opacity="0.75"/>
             <text x="1048" y="528" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">WAREHOUSE</text>
           </g>
-
-          <!-- Internal Roads -->
           <line x1="675" y1="88" x2="675" y2="600" stroke="#e2e8f0" stroke-width="12"/>
           <line x1="45" y1="448" x2="1165" y2="448" stroke="#e2e8f0" stroke-width="10"/>
-
-          <!-- Coastal / Sea Edge (Right Side) -->
           <rect x="1182" y="30" width="90" height="580" fill="url(#seaHatch)" opacity="0.6"/>
           <path d="M 1185 30 Q 1200 180 1190 320 Q 1180 460 1192 610" fill="none" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
           <text x="1235" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1" letter-spacing="2">SEA</text>
@@ -1220,89 +867,80 @@
       `;
     }
 
-    // =========================================================================
-    // STORAGE HELPERS
-    // =========================================================================
     function loadData() {
       try {
         const savedPins = localStorage.getItem(STORAGE_KEY_PINS);
         state.pins = savedPins ? JSON.parse(savedPins) : [...DEFAULT_PINS];
-      } catch {
-        state.pins = [...DEFAULT_PINS];
-      }
+      } catch { state.pins = [...DEFAULT_PINS]; }
 
       try {
         const savedUsers = localStorage.getItem(STORAGE_KEY_USERS);
         state.users = savedUsers ? JSON.parse(savedUsers) : JSON.parse(JSON.stringify(DEFAULT_USERS));
-      } catch {
-        state.users = JSON.parse(JSON.stringify(DEFAULT_USERS));
-      }
+      } catch { state.users = JSON.parse(JSON.stringify(DEFAULT_USERS)); }
 
       try {
         const savedSessionUsername = localStorage.getItem(STORAGE_KEY_SESSION);
         if (savedSessionUsername) {
           state.currentUser = state.users.find(u => u.username === savedSessionUsername) || null;
         }
-      } catch {
-        state.currentUser = null;
-      }
+      } catch { state.currentUser = null; }
 
       try {
         const savedLayout = localStorage.getItem(STORAGE_KEY_LAYOUT);
-        if (savedLayout) {
-          applyCustomLayoutImage(savedLayout, false);
-        }
-      } catch (e) {
-        console.warn('Could not load saved layout image', e);
-      }
+        if (savedLayout) applyCustomLayoutImage(savedLayout, false);
+      } catch (e) { console.warn('Could not load saved layout image', e); }
 
       try {
         const savedAnnouncement = localStorage.getItem(STORAGE_KEY_ANNOUNCEMENT);
-        if (savedAnnouncement && el.announcementText) {
-          el.announcementText.textContent = savedAnnouncement;
-        }
-      } catch (e) {
-        console.warn('Could not load saved announcement', e);
-      }
+        if (savedAnnouncement && el.announcementText) el.announcementText.textContent = savedAnnouncement;
+      } catch (e) { console.warn('Could not load saved announcement', e); }
 
       try {
         const savedRefreshMin = Number(localStorage.getItem(STORAGE_KEY_AUTO_REFRESH) || 0);
         applyAutoRefresh(savedRefreshMin);
+      } catch (e) { console.warn('Could not load saved auto-refresh setting', e); }
+    }
+
+    function savePins() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PINS, JSON.stringify(state.pins));
+      } catch {
+        showToast('ไม่สามารถบันทึกข้อมูลได้ (พื้นที่จัดเก็บเต็ม)');
+      }
+    }
+
+    function saveUsers() {
+      try {
+        localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(state.users));
       } catch (e) {
-        console.warn('Could not load saved auto-refresh setting', e);
+        console.warn('Could not save users locally', e);
+      }
+      if (window.FB && window.FB.ready && typeof window.FB.saveUser === 'function') {
+        state.users.forEach(u => window.FB.saveUser(u));
       }
     }
 
     let autoRefreshTimer = null;
     function applyAutoRefresh(minutes) {
       const mins = Math.max(0, Math.floor(Number(minutes) || 0));
-      if (autoRefreshTimer) {
-        clearTimeout(autoRefreshTimer);
-        autoRefreshTimer = null;
-      }
+      if (autoRefreshTimer) { clearTimeout(autoRefreshTimer); autoRefreshTimer = null; }
       if (el.autoRefreshInput) el.autoRefreshInput.value = mins;
       if (el.autoRefreshStatus) {
-        el.autoRefreshStatus.textContent = mins > 0
-          ? `เปิดใช้งาน: รีเฟรชอัตโนมัติทุก ${mins} นาที`
-          : 'ปิดใช้งาน (ใส่ 0 เพื่อปิด)';
+        el.autoRefreshStatus.textContent = mins > 0 ? `เปิดใช้งาน: รีเฟรชอัตโนมัติทุก ${mins} นาที` : 'ปิดใช้งาน (ใส่ 0 เพื่อปิด)';
       }
       if (mins > 0) {
-        autoRefreshTimer = setTimeout(() => {
-          window.location.reload();
-        }, mins * 60 * 1000);
+        autoRefreshTimer = setTimeout(() => { window.location.reload(); }, mins * 60 * 1000);
       }
     }
 
     function hasPerm(permKey) {
-      if (!state.currentUser || !state.currentUser.permissions) return false;
-      return Boolean(state.currentUser.permissions[permKey]);
+      return Boolean(state.currentUser && state.currentUser.permissions && state.currentUser.permissions[permKey]);
     }
 
     function applyAuthUI() {
       const user = state.currentUser;
       const canEnterEditMode = hasPerm('canAdd') || hasPerm('canEdit') || hasPerm('canDelete');
 
-      // Header Auth Area
       if (user) {
         el.openLoginBtn.classList.add('hidden');
         el.userProfileBar.classList.remove('hidden');
@@ -1316,52 +954,34 @@
         el.userProfileBar.classList.remove('flex');
       }
 
-      // Settings button (shown if user has any management/edit/upload permission)
       const canOpenSettings = canEnterEditMode || hasPerm('canUpload') || hasPerm('canManageUsers');
-      if (canOpenSettings) {
-        el.openSettingsBtn.classList.remove('hidden');
-        el.openSettingsBtn.classList.add('flex');
-      } else {
-        el.openSettingsBtn.classList.add('hidden');
-        el.openSettingsBtn.classList.remove('flex');
-      }
+      el.openSettingsBtn.classList.toggle('hidden', !canOpenSettings);
+      el.openSettingsBtn.classList.toggle('flex', canOpenSettings);
 
-      // User Management section inside Settings Modal (Admin only)
       if (el.userManagementSection) {
         el.userManagementSection.classList.toggle('hidden', !hasPerm('canManageUsers'));
       }
 
-      // Mode Toggle (Edit Mode)
       if (canEnterEditMode) {
         el.modeEditBtn.classList.remove('opacity-40', 'cursor-not-allowed');
-        el.modeEditBtn.title = 'สลับเป็นโหมดแก้ไข/ปักหมุด';
       } else {
         el.modeEditBtn.classList.add('opacity-40', 'cursor-not-allowed');
-        el.modeEditBtn.title = 'กรุณาเข้าสู่ระบบด้วยบัญชีที่มีสิทธิ์เพิ่ม/แก้ไขจุด';
         if (state.mode === 'edit') setMode('view');
       }
 
-      // Upload Layout Button
-      if (hasPerm('canUpload')) {
-        el.uploadLayoutLabel.classList.remove('opacity-40', 'cursor-not-allowed', 'pointer-events-none');
-        el.resetBgBtn.classList.toggle('hidden', el.customLayoutImg.classList.contains('hidden'));
-      } else {
-        el.uploadLayoutLabel.classList.add('opacity-40', 'cursor-not-allowed', 'pointer-events-none');
-        el.resetBgBtn.classList.add('hidden');
-      }
+      el.uploadLayoutLabel.classList.toggle('opacity-40', !hasPerm('canUpload'));
+      el.uploadLayoutLabel.classList.toggle('pointer-events-none', !hasPerm('canUpload'));
+      el.resetBgBtn.classList.toggle('hidden', !hasPerm('canUpload') || el.customLayoutImg.classList.contains('hidden'));
 
-      // Export / Import JSON Buttons
       const canExport = hasPerm('canExport');
       el.exportJsonBtn.disabled = !canExport;
       el.exportJsonBtn.classList.toggle('opacity-40', !canExport);
-      el.exportJsonBtn.classList.toggle('cursor-not-allowed', !canExport);
       el.importJsonInput.disabled = !canExport;
       el.importJsonInput.parentElement.classList.toggle('opacity-40', !canExport);
       el.importJsonInput.parentElement.classList.toggle('pointer-events-none', !canExport);
 
-      // Update Edit Banner text based on permissions
       const actions = [];
-      if (hasPerm('canAdd')) actions.push('คลิกบนแผนผังเพื่อปักหมุดใหม่');
+      if (hasPerm('canAdd')) actions.push('คลิกหรือดับเบิลคลิกบนแผนผังเพื่อปักหมุดใหม่');
       if (hasPerm('canEdit')) actions.push('ลากหมุดเพื่อย้ายตำแหน่ง / แก้ไข');
       if (hasPerm('canDelete')) actions.push('ลบหมุด');
       el.editModeBannerText.innerHTML = `<strong>โหมดแก้ไข (${escapeHtml(user ? user.username : '')}):</strong> ${actions.join(' • ')}`;
@@ -1369,17 +989,6 @@
       renderHotspots();
     }
 
-    function savePins() {
-      try {
-        localStorage.setItem(STORAGE_KEY_PINS, JSON.stringify(state.pins));
-      } catch (e) {
-        showToast('ไม่สามารถบันทึกข้อมูลได้ (พื้นที่จัดเก็บเต็ม)');
-      }
-    }
-
-    // =========================================================================
-    // TOAST NOTIFICATION
-    // =========================================================================
     let toastTimer = null;
     function showToast(message) {
       el.toastText.textContent = message;
@@ -1392,9 +1001,6 @@
       }, 2800);
     }
 
-    // =========================================================================
-    // MODE MANAGEMENT
-    // =========================================================================
     function setMode(mode) {
       if (mode === 'edit' && !(hasPerm('canAdd') || hasPerm('canEdit') || hasPerm('canDelete'))) {
         showToast('คุณไม่มีสิทธิ์แก้ไขแผนผัง กรุณาเข้าสู่ระบบ');
@@ -1403,7 +1009,6 @@
       }
       state.mode = mode;
       const isEdit = mode === 'edit';
-
       if (isEdit) {
         el.modeEditBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-400 text-amber-950 shadow-sm';
         el.modeViewBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
@@ -1418,22 +1023,15 @@
       renderHotspots();
     }
 
-    // =========================================================================
-    // RENDERING: CATEGORY FILTERS, SIDEBAR, HOTSPOTS
-    // =========================================================================
     function renderCategoryFilters() {
       let html = `<button data-cat="all" class="cat-filter-btn px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
-        state.selectedCategory === 'all'
-          ? 'bg-toray text-white border-toray shadow-sm'
-          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+        state.selectedCategory === 'all' ? 'bg-toray text-white border-toray shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
       }">ทั้งหมด</button>`;
 
       Object.values(CATEGORIES).forEach(cat => {
         const active = state.selectedCategory === cat.id;
         html += `<button data-cat="${cat.id}" class="cat-filter-btn flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
-          active
-            ? 'text-white border-transparent shadow-sm'
-            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+          active ? 'text-white border-transparent shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
         }" style="${active ? `background-color:${cat.color}` : ''}">
           <span class="w-2 h-2 rounded-full" style="background-color:${active ? '#ffffff' : cat.color}"></span>
           ${cat.label}
@@ -1455,10 +1053,7 @@
       const q = state.searchQuery.trim().toLowerCase();
       return state.pins.filter(pin => {
         const matchCat = state.selectedCategory === 'all' || pin.category === state.selectedCategory;
-        const matchText = !q ||
-          pin.title.toLowerCase().includes(q) ||
-          (pin.description || '').toLowerCase().includes(q) ||
-          (pin.url || '').toLowerCase().includes(q);
+        const matchText = !q || pin.title.toLowerCase().includes(q) || (pin.description || '').toLowerCase().includes(q) || (pin.url || '').toLowerCase().includes(q);
         return matchCat && matchText;
       });
     }
@@ -1468,12 +1063,8 @@
       el.pinCount.textContent = filtered.length;
 
       if (filtered.length === 0) {
-        el.pinList.innerHTML = `
-          <div class="text-center py-10 px-4 text-slate-400">
-            <i data-lucide="map-pin-off" class="w-8 h-8 mx-auto mb-2 opacity-60"></i>
-            <p class="text-sm font-medium">ไม่พบรายการจุดที่ตรงกับเงื่อนไข</p>
-          </div>`;
-        lucide.createIcons();
+        el.pinList.innerHTML = `<div class="text-center py-10 px-4 text-slate-400"><i data-lucide="map-pin-off" class="w-8 h-8 mx-auto mb-2 opacity-60"></i><p class="text-sm font-medium">ไม่พบรายการจุดที่ตรงกับเงื่อนไข</p></div>`;
+        if (window.lucide) lucide.createIcons();
         return;
       }
 
@@ -1507,7 +1098,7 @@
         });
       });
 
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderHotspots() {
@@ -1517,16 +1108,10 @@
       el.hotspotsLayer.innerHTML = filtered.map(pin => {
         const cat = CATEGORIES[pin.category] || CATEGORIES.production;
         return `
-          <div
-            data-pin-id="${pin.id}"
-            style="left: ${pin.x}%; top: ${pin.y}%;"
-            class="hotspot-pin absolute -translate-x-1/2 -translate-y-1/2 z-10 group ${isEdit ? 'cursor-move' : 'cursor-pointer'}"
-          >
-            <!-- Pin Circle -->
+          <div data-pin-id="${pin.id}" style="left: ${pin.x}%; top: ${pin.y}%;" class="hotspot-pin absolute -translate-x-1/2 -translate-y-1/2 z-10 group ${isEdit ? 'cursor-move' : 'cursor-pointer'}">
             <div class="pin-pulse relative w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-white shadow-lg border-2 border-white transition-transform duration-150 group-hover:scale-110" style="background-color: ${cat.color};">
               <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
             </div>
-            <!-- Hover Label -->
             <div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute left-1/2 -translate-x-1/2 -top-9 whitespace-nowrap bg-slate-900/90 text-white text-xs font-semibold px-2.5 py-1 rounded-lg shadow-md z-30">
               ${escapeHtml(pin.title)}
               <div class="absolute left-1/2 -translate-x-1/2 -bottom-1 w-2 h-2 bg-slate-900/90 rotate-45"></div>
@@ -1564,22 +1149,22 @@
         pinEl.addEventListener('pointerup', (e) => {
           if (state.draggingPinId === pinId) {
             e.stopPropagation();
-            pinEl.releasePointerCapture(e.pointerId);
+            try { pinEl.releasePointerCapture(e.pointerId); } catch {}
             const wasDrag = state.hasDraggedPin;
             state.draggingPinId = null;
-            if (wasDrag) {
-              const pin = state.pins.find(p => p.id === pinId);
-              if (pin && state.currentUser) pin.updatedBy = state.currentUser.username;
+            const pin = state.pins.find(p => p.id === pinId);
+            if (wasDrag && pin) {
+              if (state.currentUser) pin.updatedBy = state.currentUser.username;
               savePins();
+              if (window.FB && window.FB.ready && typeof window.FB.savePin === 'function') {
+                window.FB.savePin(pin);
+              }
               renderSidebarList();
               showToast('ย้ายตำแหน่งหมุดเรียบร้อย');
-            } else {
-              const pin = state.pins.find(p => p.id === pinId);
-              if (pin && (hasPerm('canEdit') || hasPerm('canDelete'))) {
-                openEditModal(pin);
-              } else if (pin) {
-                openViewModal(pin);
-              }
+            } else if (pin && (hasPerm('canEdit') || hasPerm('canDelete'))) {
+              openEditModal(pin);
+            } else if (pin) {
+              openViewModal(pin);
             }
           }
         });
@@ -1593,7 +1178,7 @@
         });
       });
 
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderModalCategoryOptions(selected = 'production') {
@@ -1612,12 +1197,9 @@
       el.modalCategoryOptions.querySelectorAll('input[name="pinCategory"]').forEach(radio => {
         radio.addEventListener('change', () => renderModalCategoryOptions(radio.value));
       });
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
-    // =========================================================================
-    // PAN, ZOOM & COORDINATES
-    // =========================================================================
     function applyTransform() {
       el.mapStage.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.scale})`;
       el.zoomLevelText.textContent = `${Math.round(state.scale * 100)}%`;
@@ -1628,10 +1210,8 @@
       const vh = el.mapViewport.clientHeight;
       const cw = el.layoutContainer.offsetWidth || 1280;
       const ch = el.layoutContainer.offsetHeight || 640;
-
-      const padding = 32;
-      const scaleX = (vw - padding) / cw;
-      const scaleY = (vh - padding) / ch;
+      const scaleX = (vw - 32) / cw;
+      const scaleY = (vh - 32) / ch;
       state.scale = Math.max(0.25, Math.min(scaleX, scaleY, 1.2));
       state.panX = (vw - cw * state.scale) / 2;
       state.panY = (vh - ch * state.scale) / 2;
@@ -1642,11 +1222,9 @@
       const oldScale = state.scale;
       const newScale = Math.max(0.25, Math.min(3.5, oldScale * factor));
       if (newScale === oldScale) return;
-
       const rect = el.mapViewport.getBoundingClientRect();
       const cx = (centerX ?? (rect.left + rect.width / 2)) - rect.left;
       const cy = (centerY ?? (rect.top + rect.height / 2)) - rect.top;
-
       state.panX = cx - (cx - state.panX) * (newScale / oldScale);
       state.panY = cy - (cy - state.panY) * (newScale / oldScale);
       state.scale = newScale;
@@ -1658,22 +1236,12 @@
       const vh = el.mapViewport.clientHeight;
       const cw = el.layoutContainer.offsetWidth || 1280;
       const ch = el.layoutContainer.offsetHeight || 640;
-
       state.scale = Math.max(state.scale, 1.15);
-      const px = (pin.x / 100) * cw;
-      const py = (pin.y / 100) * ch;
-
-      state.panX = vw / 2 - px * state.scale;
-      state.panY = vh / 2 - py * state.scale;
+      state.panX = vw / 2 - ((pin.x / 100) * cw) * state.scale;
+      state.panY = vh / 2 - ((pin.y / 100) * ch) * state.scale;
       applyTransform();
-
-      // Highlight pin
       const pinEl = el.hotspotsLayer.querySelector(`[data-pin-id="${pin.id}"]`);
-      if (pinEl) {
-        pinEl.classList.remove('pin-highlight');
-        void pinEl.offsetWidth;
-        pinEl.classList.add('pin-highlight');
-      }
+      if (pinEl) { pinEl.classList.remove('pin-highlight'); void pinEl.offsetWidth; pinEl.classList.add('pin-highlight'); }
     }
 
     function getPercentCoords(clientX, clientY) {
@@ -1686,15 +1254,9 @@
       };
     }
 
-    // =========================================================================
-    // MODALS
-    // =========================================================================
     function openEditModal(pin = null, coords = null) {
       if (pin) {
-        if (!hasPerm('canEdit') && !hasPerm('canDelete')) {
-          showToast('คุณไม่มีสิทธิ์แก้ไขหรือลบหมุดนี้');
-          return;
-        }
+        if (!hasPerm('canEdit') && !hasPerm('canDelete')) { showToast('คุณไม่มีสิทธิ์แก้ไขหรือลบหมุดนี้'); return; }
         el.editModalTitle.innerHTML = '<i data-lucide="pencil" class="w-5 h-5"></i> แก้ไขข้อมูลจุดเชื่อมโยง';
         el.pinIdInput.value = pin.id;
         el.pinTitleInput.value = pin.title;
@@ -1704,10 +1266,7 @@
         renderModalCategoryOptions(pin.category);
         el.deletePinBtn.classList.toggle('hidden', !hasPerm('canDelete'));
       } else {
-        if (!hasPerm('canAdd')) {
-          showToast('คุณไม่มีสิทธิ์เพิ่มจุดใหม่บนแผนผัง');
-          return;
-        }
+        if (!hasPerm('canAdd')) { showToast('คุณไม่มีสิทธิ์เพิ่มจุดใหม่บนแผนผัง'); return; }
         el.editModalTitle.innerHTML = '<i data-lucide="map-pin-plus" class="w-5 h-5"></i> เพิ่มจุดเชื่อมโยงใหม่';
         el.pinIdInput.value = '';
         el.pinTitleInput.value = '';
@@ -1717,17 +1276,14 @@
         renderModalCategoryOptions('production');
         el.deletePinBtn.classList.add('hidden');
       }
-
       el.modalCoordX.textContent = `${state.pendingCoord.x.toFixed(1)}%`;
       el.modalCoordY.textContent = `${state.pendingCoord.y.toFixed(1)}%`;
       el.editModal.classList.remove('hidden');
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
       setTimeout(() => el.pinTitleInput.focus(), 50);
     }
 
-    function closeEditModal() {
-      el.editModal.classList.add('hidden');
-    }
+    function closeEditModal() { el.editModal.classList.add('hidden'); }
 
     function openViewModal(pin) {
       state.activeViewPinId = pin.id;
@@ -1738,13 +1294,7 @@
       el.viewModalDesc.textContent = pin.description || 'ไม่มีคำอธิบายเพิ่มเติมสำหรับจุดนี้';
       el.viewModalCoords.textContent = `ตำแหน่งบนแผนผัง: X ${pin.x.toFixed(1)}%, Y ${pin.y.toFixed(1)}%`;
       el.viewModalAudit.textContent = `สร้างโดย: ${pin.createdBy || 'admin'} • แก้ไขล่าสุดโดย: ${pin.updatedBy || pin.createdBy || 'admin'}`;
-
-      if (hasPerm('canEdit') || hasPerm('canDelete')) {
-        el.switchToEditFromViewBtn.classList.remove('hidden');
-      } else {
-        el.switchToEditFromViewBtn.classList.add('hidden');
-      }
-
+      el.switchToEditFromViewBtn.classList.toggle('hidden', !(hasPerm('canEdit') || hasPerm('canDelete')));
       if (pin.url) {
         el.viewModalLinkBtn.href = pin.url;
         el.viewModalLinkBtn.classList.remove('opacity-50', 'pointer-events-none');
@@ -1752,19 +1302,12 @@
         el.viewModalLinkBtn.href = '#';
         el.viewModalLinkBtn.classList.add('opacity-50', 'pointer-events-none');
       }
-
       el.viewModal.classList.remove('hidden');
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
-    function closeViewModal() {
-      el.viewModal.classList.add('hidden');
-      state.activeViewPinId = null;
-    }
+    function closeViewModal() { el.viewModal.classList.add('hidden'); state.activeViewPinId = null; }
 
-    // =========================================================================
-    // LOGIN & USER MANAGEMENT (RBAC)
-    // =========================================================================
     function openLoginModal() {
       el.loginErrorMsg.classList.add('hidden');
       el.loginUsername.value = '';
@@ -1773,34 +1316,21 @@
       setTimeout(() => el.loginUsername.focus(), 50);
     }
 
-    function closeLoginModal() {
-      el.loginModal.classList.add('hidden');
-    }
+    function closeLoginModal() { el.loginModal.classList.add('hidden'); }
 
     function openSettingsModal() {
-      const canEnterEditMode = hasPerm('canAdd') || hasPerm('canEdit') || hasPerm('canDelete');
-      if (!canEnterEditMode && !hasPerm('canUpload') && !hasPerm('canManageUsers')) {
+      if (!(hasPerm('canAdd') || hasPerm('canEdit') || hasPerm('canDelete') || hasPerm('canUpload') || hasPerm('canManageUsers'))) {
         showToast('กรุณาเข้าสู่ระบบด้วยบัญชีที่มีสิทธิ์ตั้งค่า');
         return;
       }
-      if (el.announcementInput && el.announcementText) {
-        el.announcementInput.value = el.announcementText.textContent.trim();
-      }
-      if (el.autoRefreshInput) {
-        const mins = Math.max(0, Math.floor(Number(localStorage.getItem(STORAGE_KEY_AUTO_REFRESH) || 0)));
-        el.autoRefreshInput.value = mins;
-      }
-      if (hasPerm('canManageUsers')) {
-        resetUserForm();
-        renderUserList();
-      }
+      if (el.announcementInput && el.announcementText) el.announcementInput.value = el.announcementText.textContent.trim();
+      if (el.autoRefreshInput) el.autoRefreshInput.value = Math.max(0, Math.floor(Number(localStorage.getItem(STORAGE_KEY_AUTO_REFRESH) || 0)));
+      if (hasPerm('canManageUsers')) { resetUserForm(); renderUserList(); }
       el.settingsModal.classList.remove('hidden');
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
-    function closeSettingsModal() {
-      el.settingsModal.classList.add('hidden');
-    }
+    function closeSettingsModal() { el.settingsModal.classList.add('hidden'); }
 
     function renderUserList() {
       el.userCountLabel.textContent = state.users.length;
@@ -1812,7 +1342,6 @@
         if (u.permissions.canUpload) badges.push('<span class="bg-purple-50 text-purple-700 border border-purple-200 px-1.5 py-0.5 rounded text-[10px] font-semibold">อัปโหลด</span>');
         if (u.permissions.canExport) badges.push('<span class="bg-amber-50 text-amber-700 border border-amber-200 px-1.5 py-0.5 rounded text-[10px] font-semibold">Export</span>');
         if (u.permissions.canManageUsers) badges.push('<span class="bg-indigo-50 text-indigo-700 border border-indigo-200 px-1.5 py-0.5 rounded text-[10px] font-semibold">Admin</span>');
-
         const isProtected = u.username === 'admin' || u.isSystemAdmin;
         return `
           <div class="p-3 bg-white border border-slate-200 rounded-xl hover:border-toray/40 transition flex items-start justify-between gap-2">
@@ -1825,14 +1354,8 @@
               <div class="flex flex-wrap gap-1 mt-1.5">${badges.length ? badges.join('') : '<span class="text-[10px] text-slate-400">ดูอย่างเดียว (Viewer)</span>'}</div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button type="button" data-edit-user="${escapeHtml(u.username)}" class="p-1.5 text-slate-500 hover:text-toray hover:bg-blue-50 rounded-lg transition" title="แก้ไขผู้ใช้">
-                <i data-lucide="pencil" class="w-4 h-4"></i>
-              </button>
-              ${!isProtected ? `
-                <button type="button" data-delete-user="${escapeHtml(u.username)}" class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition" title="ลบผู้ใช้">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
-              ` : `<span class="text-[10px] text-indigo-500 font-semibold px-1.5" title="บัญชีผู้ดูแลหลักไม่สามารถลบได้">หลัก</span>`}
+              <button type="button" data-edit-user="${escapeHtml(u.username)}" class="p-1.5 text-slate-500 hover:text-toray hover:bg-blue-50 rounded-lg transition"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+              ${!isProtected ? `<button type="button" data-delete-user="${escapeHtml(u.username)}" class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : `<span class="text-[10px] text-indigo-500 font-semibold px-1.5">หลัก</span>`}
             </div>
           </div>
         `;
@@ -1848,12 +1371,12 @@
       el.userListContainer.querySelectorAll('[data-delete-user]').forEach(btn => {
         btn.addEventListener('click', () => {
           const username = btn.dataset.deleteUser;
-          if (username === 'admin') {
-            showToast('ไม่สามารถลบผู้ดูแลระบบหลัก (admin) ได้');
-            return;
-          }
+          if (username === 'admin') return;
           state.users = state.users.filter(u => u.username !== username);
           saveUsers();
+          if (window.FB && window.FB.ready && typeof window.FB.deleteUser === 'function') {
+            window.FB.deleteUser(username);
+          }
           if (state.currentUser && state.currentUser.username === username) {
             state.currentUser = null;
             localStorage.removeItem(STORAGE_KEY_SESSION);
@@ -1864,7 +1387,7 @@
         });
       });
 
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function resetUserForm() {
@@ -1876,7 +1399,7 @@
       el.formDisplayName.value = '';
       el.formRoleName.value = 'Technician';
       applyPresetToForm('technician');
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function loadUserIntoForm(user) {
@@ -1893,7 +1416,7 @@
       el.permCanUpload.checked = Boolean(user.permissions.canUpload);
       el.permCanExport.checked = Boolean(user.permissions.canExport);
       el.permCanManageUsers.checked = Boolean(user.permissions.canManageUsers);
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function applyPresetToForm(presetKey) {
@@ -1908,9 +1431,6 @@
       el.permCanManageUsers.checked = preset.permissions.canManageUsers;
     }
 
-    // =========================================================================
-    // CUSTOM LAYOUT IMAGE UPLOAD
-    // =========================================================================
     function applyCustomLayoutImage(dataUrl, save = true) {
       el.customLayoutImg.src = dataUrl;
       el.customLayoutImg.onload = () => {
@@ -1920,14 +1440,8 @@
         el.layoutSourceLabel.textContent = 'พื้นหลัง: รูปภาพที่อัปโหลด';
         fitToViewport();
       };
-
       if (save) {
-        try {
-          localStorage.setItem(STORAGE_KEY_LAYOUT, dataUrl);
-        } catch {
-          console.warn('Image too large for localStorage');
-        }
-        // บันทึกรูป Layout ขึ้น Firebase Firestore เพื่อให้เครื่องอื่นเห็นตรงกัน
+        try { localStorage.setItem(STORAGE_KEY_LAYOUT, dataUrl); } catch {}
         if (window.FB && window.FB.ready && typeof window.FB.saveLayoutImage === 'function') {
           window.FB.saveLayoutImage(dataUrl);
           showToast('อัปโหลดและซิงก์รูป Layout ไปยังทุกเครื่องเรียบร้อย');
@@ -1937,28 +1451,21 @@
       }
     }
 
-    // ย่อ/บีบอัดรูปอัตโนมัติหากไฟล์ใหญ่เกิน 900KB เพื่อให้บันทึกลง Firestore (ลิมิต 1MB) ได้
     function compressImageIfNeeded(dataUrl, callback) {
-      if (dataUrl.length <= 900000 || dataUrl.startsWith('data:image/svg')) {
-        callback(dataUrl);
-        return;
-      }
+      if (dataUrl.length <= 900000 || dataUrl.startsWith('data:image/svg')) { callback(dataUrl); return; }
       const img = new Image();
       img.onload = () => {
         const canvas = document.createElement('canvas');
-        let width = img.width;
-        let height = img.height;
+        let width = img.width, height = img.height;
         const maxDim = 1800;
         if (width > maxDim || height > maxDim) {
           const ratio = Math.min(maxDim / width, maxDim / height);
           width = Math.round(width * ratio);
           height = Math.round(height * ratio);
         }
-        canvas.width = width;
-        canvas.height = height;
+        canvas.width = width; canvas.height = height;
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, width, height);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height);
         ctx.drawImage(img, 0, 0, width, height);
         let quality = 0.82;
         let compressed = canvas.toDataURL('image/jpeg', quality);
@@ -1973,16 +1480,9 @@
     }
 
     function handleImageFile(file) {
-      if (!file || !file.type.startsWith('image/')) {
-        showToast('กรุณาเลือกไฟล์รูปภาพ (PNG, JPG, WEBP, SVG)');
-        return;
-      }
+      if (!file || !file.type.startsWith('image/')) { showToast('กรุณาเลือกไฟล์รูปภาพ'); return; }
       const reader = new FileReader();
-      reader.onload = (e) => {
-        compressImageIfNeeded(e.target.result, (finalDataUrl) => {
-          applyCustomLayoutImage(finalDataUrl, true);
-        });
-      };
+      reader.onload = (e) => compressImageIfNeeded(e.target.result, (url) => applyCustomLayoutImage(url, true));
       reader.readAsDataURL(file);
     }
 
@@ -1993,7 +1493,6 @@
       el.defaultSvgContainer.classList.remove('hidden');
       el.resetBgBtn.classList.add('hidden');
       el.layoutSourceLabel.textContent = 'พื้นหลัง: ผังจำลอง SVG';
-      // ลบรูป Layout บน Firebase ด้วย
       if (window.FB && window.FB.ready && typeof window.FB.saveLayoutImage === 'function') {
         window.FB.saveLayoutImage('');
       }
@@ -2001,54 +1500,29 @@
       showToast('กลับไปใช้แผนผังจำลอง SVG แล้ว');
     }
 
-    // =========================================================================
-    // UTILITIES
-    // =========================================================================
     function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
-    function openSidebar() {
-      el.sidebar.classList.remove('-translate-x-full');
-      el.sidebarBackdrop.classList.remove('hidden');
-    }
+    function openSidebar() { el.sidebar.classList.remove('-translate-x-full'); el.sidebarBackdrop.classList.remove('hidden'); }
+    function closeSidebar() { el.sidebar.classList.add('-translate-x-full'); el.sidebarBackdrop.classList.add('hidden'); }
 
-    function closeSidebar() {
-      el.sidebar.classList.add('-translate-x-full');
-      el.sidebarBackdrop.classList.add('hidden');
-    }
-
-    // =========================================================================
-    // EVENT LISTENERS
-    // =========================================================================
     function bindEvents() {
-      // Mode toggle
       el.modeViewBtn.addEventListener('click', () => setMode('view'));
-      el.modeEditBtn.addEventListener('click', () => {
-        setMode('edit');
-        closeSettingsModal();
-      });
+      el.modeEditBtn.addEventListener('click', () => { setMode('edit'); closeSettingsModal(); });
       el.quickDoneEditBtn.addEventListener('click', () => setMode('view'));
 
-      // Auth & Login
       el.openLoginBtn.addEventListener('click', openLoginModal);
       el.closeLoginModalBtn.addEventListener('click', closeLoginModal);
       el.cancelLoginBtn.addEventListener('click', closeLoginModal);
-      el.loginModal.addEventListener('click', (e) => {
-        if (e.target === el.loginModal) closeLoginModal();
-      });
+      el.loginModal.addEventListener('click', (e) => { if (e.target === el.loginModal) closeLoginModal(); });
 
       el.loginForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const username = el.loginUsername.value.trim();
         const password = el.loginPassword.value;
         const user = state.users.find(u => u.username === username && u.password === password);
-        if (!user) {
-          el.loginErrorMsg.classList.remove('hidden');
-          return;
-        }
+        if (!user) { el.loginErrorMsg.classList.remove('hidden'); return; }
         state.currentUser = user;
         localStorage.setItem(STORAGE_KEY_SESSION, user.username);
         closeLoginModal();
@@ -2061,47 +1535,31 @@
         localStorage.removeItem(STORAGE_KEY_SESSION);
         setMode('view');
         applyAuthUI();
-        showToast('ออกจากระบบเรียบร้อย (โหมดผู้เยี่ยมชม)');
+        showToast('ออกจากระบบเรียบร้อย');
       });
 
-      // Settings / User Management Modal
       el.openSettingsBtn.addEventListener('click', openSettingsModal);
       el.closeSettingsModalBtn.addEventListener('click', closeSettingsModal);
-      el.settingsModal.addEventListener('click', (e) => {
-        if (e.target === el.settingsModal) closeSettingsModal();
+      el.settingsModal.addEventListener('click', (e) => { if (e.target === el.settingsModal) closeSettingsModal(); });
+
+      el.saveAnnouncementBtn.addEventListener('click', () => {
+        const text = el.announcementInput.value.trim() || DEFAULT_ANNOUNCEMENT;
+        el.announcementText.textContent = text;
+        try { localStorage.setItem(STORAGE_KEY_ANNOUNCEMENT, text); } catch {}
+        if (window.FB && window.FB.ready) window.FB.saveAnnouncement(text);
+        showToast('บันทึกข้อความประกาศเรียบร้อย');
       });
 
-      if (el.saveAnnouncementBtn) {
-        el.saveAnnouncementBtn.addEventListener('click', () => {
-          const text = el.announcementInput.value.trim() || DEFAULT_ANNOUNCEMENT;
-          if (el.announcementText) el.announcementText.textContent = text;
-          try { localStorage.setItem(STORAGE_KEY_ANNOUNCEMENT, text); } catch {}
-          if (window.FB && window.FB.ready && typeof window.FB.saveAnnouncement === 'function') {
-            window.FB.saveAnnouncement(text);
-            showToast('บันทึกและซิงก์ข้อความประกาศไปยังทุกเครื่องเรียบร้อย');
-          } else {
-            showToast('บันทึกข้อความประกาศเรียบร้อย (โหมดออฟไลน์)');
-          }
-        });
-      }
-
-      if (el.saveAutoRefreshBtn) {
-        el.saveAutoRefreshBtn.addEventListener('click', () => {
-          const mins = Math.max(0, Math.floor(Number(el.autoRefreshInput.value) || 0));
-          try { localStorage.setItem(STORAGE_KEY_AUTO_REFRESH, String(mins)); } catch {}
-          applyAutoRefresh(mins);
-          if (window.FB && window.FB.ready && typeof window.FB.saveAutoRefresh === 'function') {
-            window.FB.saveAutoRefresh(mins);
-            showToast(mins > 0 ? `ตั้งค่ารีเฟรชทุก ${mins} นาที และซิงก์แล้ว` : 'ปิดการรีเฟรชอัตโนมัติแล้ว');
-          } else {
-            showToast(mins > 0 ? `ตั้งค่ารีเฟรชทุก ${mins} นาทีแล้ว (โหมดออฟไลน์)` : 'ปิดการรีเฟรชอัตโนมัติแล้ว');
-          }
-        });
-      }
+      el.saveAutoRefreshBtn.addEventListener('click', () => {
+        const mins = Math.max(0, Math.floor(Number(el.autoRefreshInput.value) || 0));
+        try { localStorage.setItem(STORAGE_KEY_AUTO_REFRESH, String(mins)); } catch {}
+        applyAutoRefresh(mins);
+        if (window.FB && window.FB.ready) window.FB.saveAutoRefresh(mins);
+        showToast(mins > 0 ? `ตั้งค่ารีเฟรชทุก ${mins} นาทีแล้ว` : 'ปิดการรีเฟรชอัตโนมัติแล้ว');
+      });
 
       el.newUserBtn.addEventListener('click', resetUserForm);
       el.resetUserFormBtn.addEventListener('click', resetUserForm);
-
       el.settingsModal.querySelectorAll('.preset-btn').forEach(btn => {
         btn.addEventListener('click', () => applyPresetToForm(btn.dataset.preset));
       });
@@ -2113,7 +1571,6 @@
         const password = el.formPassword.value;
         const displayName = el.formDisplayName.value.trim() || username;
         const roleName = el.formRoleName.value.trim() || 'User';
-
         const isMainAdmin = originalUsername === 'admin' || username === 'admin';
         const permissions = {
           canAdd: el.permCanAdd.checked,
@@ -2142,32 +1599,27 @@
           state.users.push({ username, password, displayName, roleName, permissions });
           showToast(`เพิ่มผู้ใช้ "${username}" เรียบร้อย`);
         }
-
         saveUsers();
         renderUserList();
         resetUserForm();
       });
 
-      // Sidebar mobile
       el.toggleSidebarBtn.addEventListener('click', openSidebar);
       el.closeSidebarBtn.addEventListener('click', closeSidebar);
       el.sidebarBackdrop.addEventListener('click', closeSidebar);
 
-      // Search
       el.searchInput.addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
         renderSidebarList();
         renderHotspots();
       });
 
-      // Upload image
       el.layoutUploadInput.addEventListener('change', (e) => {
         if (e.target.files[0]) handleImageFile(e.target.files[0]);
         e.target.value = '';
       });
       el.resetBgBtn.addEventListener('click', resetLayoutToDefault);
 
-      // Drag & drop image onto viewport
       el.mapViewport.addEventListener('dragover', (e) => {
         e.preventDefault();
         if (hasPerm('canUpload')) el.dropOverlay.classList.remove('hidden');
@@ -2178,32 +1630,27 @@
       el.mapViewport.addEventListener('drop', (e) => {
         e.preventDefault();
         el.dropOverlay.classList.add('hidden');
-        if (!hasPerm('canUpload')) {
-          showToast('คุณไม่มีสิทธิ์อัปโหลดรูปแผนผัง');
-          return;
-        }
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-          handleImageFile(e.dataTransfer.files[0]);
-        }
+        if (!hasPerm('canUpload')) { showToast('คุณไม่มีสิทธิ์อัปโหลดรูปแผนผัง'); return; }
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
       });
 
-      // Panning & Click-to-pin
+      // FIXED: Save mouseDownTarget BEFORE setPointerCapture + add dblclick listener
       let mouseDownPos = { x: 0, y: 0 };
+      let mouseDownTarget = null;
 
       el.mapViewport.addEventListener('pointerdown', (e) => {
         if (e.target.closest('.hotspot-pin') || e.button !== 0) return;
         state.isPanning = true;
         mouseDownPos = { x: e.clientX, y: e.clientY };
+        mouseDownTarget = e.target;
         state.panStartX = e.clientX - state.panX;
         state.panStartY = e.clientY - state.panY;
         el.mapViewport.setPointerCapture(e.pointerId);
       });
 
       el.mapViewport.addEventListener('pointermove', (e) => {
-        // Update coords display
         const coords = getPercentCoords(e.clientX, e.clientY);
         el.coordDisplay.textContent = `X: ${coords.x.toFixed(1)}%, Y: ${coords.y.toFixed(1)}%`;
-
         if (!state.isPanning) return;
         state.panX = e.clientX - state.panStartX;
         state.panY = e.clientY - state.panStartY;
@@ -2213,38 +1660,36 @@
       el.mapViewport.addEventListener('pointerup', (e) => {
         if (!state.isPanning) return;
         state.isPanning = false;
-        el.mapViewport.releasePointerCapture(e.pointerId);
-
+        try { el.mapViewport.releasePointerCapture(e.pointerId); } catch {}
         const movedDist = Math.hypot(e.clientX - mouseDownPos.x, e.clientY - mouseDownPos.y);
-        // If clicked without panning while in Edit Mode -> add pin
-        if (movedDist < 5 && state.mode === 'edit' && e.target.closest('#layoutContainer')) {
-          if (!hasPerm('canAdd')) {
-            showToast('คุณไม่มีสิทธิ์เพิ่มจุดใหม่บนแผนผัง');
-            return;
-          }
+        if (movedDist < 6 && state.mode === 'edit' && mouseDownTarget && mouseDownTarget.closest('#layoutContainer')) {
+          if (!hasPerm('canAdd')) { showToast('คุณไม่มีสิทธิ์เพิ่มจุดใหม่บนแผนผัง'); return; }
           const coords = getPercentCoords(e.clientX, e.clientY);
           openEditModal(null, coords);
         }
+        mouseDownTarget = null;
       });
 
-      // Mouse wheel zoom
+      el.layoutContainer.addEventListener('dblclick', (e) => {
+        if (e.target.closest('.hotspot-pin')) return;
+        if (state.mode !== 'edit') return;
+        if (!hasPerm('canAdd')) { showToast('คุณไม่มีสิทธิ์เพิ่มจุดใหม่บนแผนผัง'); return; }
+        const coords = getPercentCoords(e.clientX, e.clientY);
+        openEditModal(null, coords);
+      });
+
       el.mapViewport.addEventListener('wheel', (e) => {
         e.preventDefault();
-        const factor = e.deltaY < 0 ? 1.12 : 0.89;
-        zoomAt(factor, e.clientX, e.clientY);
+        zoomAt(e.deltaY < 0 ? 1.12 : 0.89, e.clientX, e.clientY);
       }, { passive: false });
 
-      // Zoom buttons
       el.zoomInBtn.addEventListener('click', () => zoomAt(1.2));
       el.zoomOutBtn.addEventListener('click', () => zoomAt(0.82));
       el.resetViewBtn.addEventListener('click', fitToViewport);
 
-      // Edit Modal events
       el.closeEditModalBtn.addEventListener('click', closeEditModal);
       el.cancelEditBtn.addEventListener('click', closeEditModal);
-      el.editModal.addEventListener('click', (e) => {
-        if (e.target === el.editModal) closeEditModal();
-      });
+      el.editModal.addEventListener('click', (e) => { if (e.target === el.editModal) closeEditModal(); });
 
       el.hotspotForm.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -2275,6 +1720,9 @@
         }
 
         savePins();
+        if (window.FB && window.FB.ready && typeof window.FB.savePin === 'function') {
+          window.FB.savePin(data);
+        }
         renderSidebarList();
         renderHotspots();
         closeEditModal();
@@ -2285,32 +1733,25 @@
         if (!id) return;
         state.pins = state.pins.filter(p => p.id !== id);
         savePins();
+        if (window.FB && window.FB.ready && typeof window.FB.deletePin === 'function') {
+          window.FB.deletePin(id);
+        }
         renderSidebarList();
         renderHotspots();
         closeEditModal();
         showToast('ลบหมุดเรียบร้อย');
       });
 
-      // View Modal events
       el.closeViewModalBtn.addEventListener('click', closeViewModal);
-      el.viewModal.addEventListener('click', (e) => {
-        if (e.target === el.viewModal) closeViewModal();
-      });
+      el.viewModal.addEventListener('click', (e) => { if (e.target === el.viewModal) closeViewModal(); });
       el.switchToEditFromViewBtn.addEventListener('click', () => {
         const pin = state.pins.find(p => p.id === state.activeViewPinId);
         closeViewModal();
-        if (pin) {
-          setMode('edit');
-          openEditModal(pin);
-        }
+        if (pin) { setMode('edit'); openEditModal(pin); }
       });
 
-      // Export JSON
       el.exportJsonBtn.addEventListener('click', () => {
-        if (!hasPerm('canExport')) {
-          showToast('คุณไม่มีสิทธิ์ Export ข้อมูล');
-          return;
-        }
+        if (!hasPerm('canExport')) { showToast('คุณไม่มีสิทธิ์ Export ข้อมูล'); return; }
         const payload = {
           project: 'TORAY TEXTILE (THAILAND) — SPM2 LAYOUT (UPDATE 2026)',
           exportedAt: new Date().toISOString(),
@@ -2327,7 +1768,6 @@
         showToast('ส่งออกไฟล์ JSON เรียบร้อย');
       });
 
-      // Import JSON
       el.importJsonInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
@@ -2339,6 +1779,7 @@
             if (!Array.isArray(list)) throw new Error('Invalid format');
             state.pins = list;
             savePins();
+            if (window.FB && window.FB.ready) list.forEach(p => window.FB.savePin(p));
             if (hasPerm('canManageUsers') && Array.isArray(parsed.users) && parsed.users.length > 0) {
               state.users = parsed.users;
               saveUsers();
@@ -2346,21 +1787,15 @@
             renderSidebarList();
             renderHotspots();
             showToast(`นำเข้าข้อมูลสำเร็จ (${list.length} จุด)`);
-          } catch {
-            showToast('ไฟล์ JSON ไม่ถูกต้อง');
-          }
+          } catch { showToast('ไฟล์ JSON ไม่ถูกต้อง'); }
         };
         reader.readAsText(file);
         e.target.value = '';
       });
 
-      // Resize handler
       window.addEventListener('resize', () => fitToViewport());
     }
 
-    // =========================================================================
-    // INIT
-    // =========================================================================
     window.DEFAULT_PINS = DEFAULT_PINS;
     window.DEFAULT_USERS = DEFAULT_USERS;
     window.showToast = showToast;
@@ -2371,15 +1806,10 @@
       if (!dot || !label) return;
       label.textContent = text;
       dot.className = 'w-2 h-2 rounded-full shrink-0 ';
-      if (status === 'online') {
-        dot.className += 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]';
-      } else if (status === 'connecting') {
-        dot.className += 'bg-amber-400 animate-pulse';
-      } else if (status === 'error') {
-        dot.className += 'bg-red-400';
-      } else {
-        dot.className += 'bg-slate-400';
-      }
+      if (status === 'online') dot.className += 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]';
+      else if (status === 'connecting') dot.className += 'bg-amber-400 animate-pulse';
+      else if (status === 'error') dot.className += 'bg-red-400';
+      else dot.className += 'bg-slate-400';
     };
 
     window.syncPinsFromFirebase = (remotePins) => {
@@ -2393,19 +1823,15 @@
       state.users = remoteUsers;
       try { localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(state.users)); } catch {}
       if (state.currentUser) {
-        const refreshed = state.users.find(u => u.username === state.currentUser.username);
-        state.currentUser = refreshed || null;
+        state.currentUser = state.users.find(u => u.username === state.currentUser.username) || null;
         applyAuthUI();
       }
-      if (!el.settingsModal.classList.contains('hidden') && hasPerm('canManageUsers')) {
-        renderUserList();
-      }
+      if (!el.settingsModal.classList.contains('hidden') && hasPerm('canManageUsers')) renderUserList();
     };
 
     window.syncLayoutFromFirebase = (dataUrl) => {
-      if (dataUrl) {
-        applyCustomLayoutImage(dataUrl, false);
-      } else {
+      if (dataUrl) applyCustomLayoutImage(dataUrl, false);
+      else {
         el.customLayoutImg.classList.add('hidden');
         el.customLayoutImg.src = '';
         el.defaultSvgContainer.classList.remove('hidden');
@@ -2415,9 +1841,7 @@
     };
 
     window.syncAnnouncementFromFirebase = (text) => {
-      if (el.announcementText) {
-        el.announcementText.textContent = text;
-      }
+      if (el.announcementText) el.announcementText.textContent = text;
       try { localStorage.setItem(STORAGE_KEY_ANNOUNCEMENT, text); } catch {}
     };
 
@@ -2428,9 +1852,7 @@
     };
 
     window.addEventListener('DOMContentLoaded', () => {
-      if (typeof renderDefaultSvg === 'function') {
-        renderDefaultSvg();
-      }
+      renderDefaultSvg();
       loadData();
       applyAuthUI();
       renderCategoryFilters();
@@ -2438,10 +1860,138 @@
       renderHotspots();
       bindEvents();
       setTimeout(fitToViewport, 60);
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        lucide.createIcons();
-      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') lucide.createIcons();
     });
+  </script>
+
+  <!-- =========================================================================
+       SCRIPT 2 (FIREBASE REAL-TIME SYNC MODULE v11.6.1)
+       Isolated so the UI always loads instantaneously even offline.
+       ========================================================================= -->
+  <script type="module">
+    try {
+      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
+      const { getAuth, signInAnonymously, signInWithCustomToken } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
+      const { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+
+      const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+      const fallbackConfig = {
+        apiKey: "AIzaSyB_2DUE2qntobLo1Banom5hxzoaFCbg09s",
+        authDomain: "tttspm2layout.firebaseapp.com",
+        projectId: "tttspm2layout",
+        storageBucket: "tttspm2layout.firebasestorage.app",
+        messagingSenderId: "588852799255",
+        appId: "1:588852799255:web:f586e717af3399daacf952",
+        measurementId: "G-2TYZ1Z9557"
+      };
+
+      const firebaseConfig = typeof __firebase_config !== 'undefined'
+        ? JSON.parse(__firebase_config)
+        : (fallbackConfig.apiKey !== "YOUR_API_KEY" ? fallbackConfig : null);
+
+      let db = null;
+      let fbUser = null;
+
+      window.FB = {
+        ready: false,
+        savePin: async (pin) => {
+          if (!db || !fbUser) return;
+          try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_pins', pin.id), pin); }
+          catch (err) { console.error('Firebase savePin error:', err); }
+        },
+        deletePin: async (pinId) => {
+          if (!db || !fbUser) return;
+          try { await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_pins', pinId)); }
+          catch (err) { console.error('Firebase deletePin error:', err); }
+        },
+        saveUser: async (userObj) => {
+          if (!db || !fbUser) return;
+          try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_users', userObj.username), userObj); }
+          catch (err) { console.error('Firebase saveUser error:', err); }
+        },
+        deleteUser: async (username) => {
+          if (!db || !fbUser) return;
+          try { await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_users', username)); }
+          catch (err) { console.error('Firebase deleteUser error:', err); }
+        },
+        saveLayoutImage: async (dataUrl) => {
+          if (!db || !fbUser) return;
+          try {
+            if (dataUrl && dataUrl.length > 950000) {
+              if (typeof window.showToast === 'function') window.showToast('รูปมีขนาดใหญ่เกิน 1MB');
+              return;
+            }
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_meta', 'layout'), {
+              dataUrl: dataUrl || '',
+              updatedAt: new Date().toISOString()
+            });
+          } catch (err) { console.error('Firebase saveLayoutImage error:', err); }
+        },
+        saveAnnouncement: async (text) => {
+          if (!db || !fbUser) return;
+          try {
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_meta', 'announcement'), {
+              text: text || '',
+              updatedAt: new Date().toISOString()
+            });
+          } catch (err) { console.error('Firebase saveAnnouncement error:', err); }
+        },
+        saveAutoRefresh: async (minutes) => {
+          if (!db || !fbUser) return;
+          try {
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_meta', 'autoRefresh'), {
+              minutes: Math.max(0, Number(minutes) || 0),
+              updatedAt: new Date().toISOString()
+            });
+          } catch (err) { console.error('Firebase saveAutoRefresh error:', err); }
+        }
+      };
+
+      const updateStatus = (s, t) => { if (typeof window.setDbStatus === 'function') window.setDbStatus(s, t); };
+      if (!firebaseConfig) { updateStatus('offline', 'ออฟไลน์ (Local)'); }
+      else {
+        updateStatus('connecting', 'กำลังเชื่อมต่อ...');
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        const auth = getAuth(app);
+
+        const cred = (typeof __initial_auth_token !== 'undefined' && __initial_auth_token)
+          ? await signInWithCustomToken(auth, __initial_auth_token)
+          : await signInAnonymously(auth);
+        fbUser = cred.user;
+        window.FB.ready = true;
+        updateStatus('online', 'เชื่อมต่อแล้ว (Live)');
+
+        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_pins'), (snap) => {
+          const list = [];
+          snap.forEach(d => list.push(d.data()));
+          if (list.length === 0 && window.DEFAULT_PINS) window.DEFAULT_PINS.forEach(p => window.FB.savePin(p));
+          else if (window.syncPinsFromFirebase) window.syncPinsFromFirebase(list);
+        });
+
+        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_users'), (snap) => {
+          const list = [];
+          snap.forEach(d => list.push(d.data()));
+          if (list.length === 0 && window.DEFAULT_USERS) window.DEFAULT_USERS.forEach(u => window.FB.saveUser(u));
+          else if (window.syncUsersFromFirebase) window.syncUsersFromFirebase(list);
+        });
+
+        onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_meta', 'layout'), (d) => {
+          if (d.exists() && window.syncLayoutFromFirebase) window.syncLayoutFromFirebase(d.data().dataUrl || '');
+        });
+
+        onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_meta', 'announcement'), (d) => {
+          if (d.exists() && d.data().text && window.syncAnnouncementFromFirebase) window.syncAnnouncementFromFirebase(d.data().text);
+        });
+
+        onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'toray_spm2_meta', 'autoRefresh'), (d) => {
+          if (d.exists() && window.syncAutoRefreshFromFirebase) window.syncAutoRefreshFromFirebase(d.data().minutes);
+        });
+      }
+    } catch (err) {
+      console.warn('Firebase module failed (running in offline mode):', err);
+      if (typeof window.setDbStatus === 'function') window.setDbStatus('error', 'ออฟไลน์ (Local)');
+    }
   </script>
 </body>
 </html>
