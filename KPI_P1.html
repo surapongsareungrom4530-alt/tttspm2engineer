@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TORAY - KPI งานซ่อม</title>
+  <style>
+    :root {
+      --toray-blue: #00338D;
+      --toray-blue-light: #0052CC;
+      --bg-page: #f0f4f8;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, "Sarabun", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(90deg, var(--toray-blue), var(--toray-blue-light));
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .toray-logo {
+      background: #ffffff;
+      color: var(--toray-blue);
+      font-weight: 900;
+      letter-spacing: 2px;
+      font-size: 20px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+    .divider-v {
+      width: 1px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+    .app-title {
+      font-size: 19px;
+      font-weight: 600;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-upload {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .btn-upload:hover { background: rgba(255, 255, 255, 0.28); }
+    .btn-add {
+      background: #10b981;
+      color: #ffffff;
+    }
+    .btn-add:hover { background: #059669; }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-primary {
+      background: var(--toray-blue);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #00266b; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .filters-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    select, input[type="text"] {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      background: #f8fafc;
+      color: var(--text-main);
+      outline: none;
+    }
+    select:focus, input[type="text"]:focus {
+      border-color: var(--toray-blue-light);
+      background: #ffffff;
+    }
+    .btn-link {
+      background: none;
+      border: none;
+      color: var(--toray-blue-light);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 8px 6px;
+      text-decoration: underline;
+    }
+
+    .kpi-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 10px 16px;
+    }
+    .kpi-item .lbl { font-size: 11px; color: var(--text-muted); }
+    .kpi-item .val { font-size: 14px; font-weight: 700; }
+    .kpi-sep { width: 1px; height: 28px; background: #bfdbfe; }
+    .text-pass { color: #059669; }
+    .text-fail { color: #dc2626; }
+    .text-blue { color: var(--toray-blue); }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-card.total-card {
+      background: var(--toray-blue);
+      color: #ffffff;
+      border-color: var(--toray-blue);
+    }
+    .stat-card .st-title {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .stat-card.total-card .st-title { color: #bfdbfe; }
+    .stat-card .st-num {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 4px 0;
+    }
+    .stat-card .st-pct {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .stat-card.total-card .st-pct { color: #93c5fd; }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 500px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .chart-header h2 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .chart-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .chart-canvas-wrap {
+      width: 100%;
+      height: 250px;
+      position: relative;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .table-header h2 { font-size: 15px; font-weight: 700; }
+    .table-scroll {
+      overflow-x: auto;
+      max-height: 420px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    thead th {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    tbody td {
+      padding: 9px 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    tbody tr:hover { background: #f8fafc; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    .modal-card h3 {
+      color: var(--toray-blue);
+      margin-bottom: 14px;
+      font-size: 17px;
+    }
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .form-grid input, .form-grid select { width: 100%; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .hidden-input { display: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="toray-logo">TORAY</div>
+        <div class="divider-v"></div>
+        <div class="app-title">KPI งานซ่อม</div>
+      </div>
+      <div class="header-actions">
+        <label class="btn btn-upload">
+          <span>📂 นำเข้าไฟล์ CSV</span>
+          <input type="file" id="fileInput" accept=".csv,.txt" class="hidden-input" />
+        </label>
+        <button type="button" class="btn btn-add" onclick="openModal()">+ เพิ่มงานซ่อม</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Filter & KPI Bar -->
+    <section class="panel filter-bar">
+      <div class="filters-left">
+        <div class="field-group">
+          <label for="groupFilter">กลุ่มงาน (Group)</label>
+          <select id="groupFilter" onchange="applyFilters()"></select>
+        </div>
+        <div class="field-group">
+          <label for="sectionFilter">แผนก (Section)</label>
+          <select id="sectionFilter" onchange="applyFilters()"></select>
+        </div>
+        <div class="field-group">
+          <label for="statusFilter">สถานะ (Status)</label>
+          <select id="statusFilter" onchange="applyFilters()">
+            <option value="ALL">ทุกสถานะ</option>
+            <option value="รอดำเนินการ">รอดำเนินการ</option>
+            <option value="รับเรื่องแล้ว รอจ่ายงาน">รับเรื่องแล้ว รอจ่ายงาน</option>
+            <option value="จ่ายงานแล้ว รอซ่อม">จ่ายงานแล้ว รอซ่อม</option>
+            <option value="กำลังซ่อม">กำลังซ่อม</option>
+            <option value="รออนุมัติปิดงาน">รออนุมัติปิดงาน</option>
+            <option value="เสร็จสิ้น">เสร็จสิ้น</option>
+          </select>
+        </div>
+        <button type="button" class="btn-link" onclick="resetFilters()">ล้างตัวกรอง</button>
+      </div>
+
+      <div class="kpi-box">
+        <div class="kpi-item">
+          <div class="lbl">ฐาน Breakdown เดิม/เดือน</div>
+          <div class="val">159 งาน</div>
+        </div>
+        <div class="kpi-sep"></div>
+        <div class="kpi-item">
+          <div class="lbl">เป้าหมาย (ลดลง &gt; 5%)</div>
+          <div class="val text-blue">≤ 151 งาน/เดือน</div>
+        </div>
+        <div class="kpi-sep"></div>
+        <div class="kpi-item" id="kpiResult"></div>
+      </div>
+    </section>
+
+    <!-- 7 Cards -->
+    <section class="cards-grid" id="summaryCards"></section>
+
+    <!-- Charts -->
+    <section class="charts-grid">
+      <div class="panel">
+        <div class="chart-header">
+          <h2>กราฟจำนวนงานแบ่งตาม 6 สถานะ</h2>
+          <span class="chart-sub" id="chartTotalLabel">รวม 115 งาน</span>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="statusCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="chart-header">
+          <h2>กราฟติดตาม KPI รายเดือน (Apr'26 – Mar)</h2>
+          <span class="chart-sub text-pass">Target: Less than -5% (≤151)</span>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="monthlyCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table -->
+    <section class="panel">
+      <div class="table-header">
+        <h2>รายการแจ้งซ่อมบำรุงเครื่องจักร (<span id="tableCount">0</span> รายการ)</h2>
+        <button type="button" class="btn btn-secondary" onclick="exportCSV()">⬇ ส่งออกไฟล์ CSV</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>วันที่</th>
+              <th>แผนก</th>
+              <th>เครื่องจักร</th>
+              <th>ปัญหาที่พบ</th>
+              <th>กลุ่มงาน</th>
+              <th>กรณี</th>
+              <th>สถานะ</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Job Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal-card">
+      <h3>เพิ่มรายการแจ้งซ่อมใหม่</h3>
+      <div class="form-grid">
+        <div class="field-group">
+          <label>วันที่</label>
+          <input type="text" id="inDate" value="30/11/2569" />
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label>แผนก (Section)</label>
+            <input type="text" id="inSection" placeholder="เช่น 222-TDY" />
+          </div>
+          <div class="field-group">
+            <label>กลุ่มงาน (Group)</label>
+            <select id="inGroup">
+              <option value="Other">Other</option>
+              <option value="Electric">Electric</option>
+              <option value="Utility">Utility</option>
+              <option value="Safety">Safety</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>ชื่อเครื่องจักร</label>
+          <input type="text" id="inMachine" placeholder="เช่น TJ09 - JET DYEING" />
+        </div>
+        <div class="field-group">
+          <label>ปัญหาที่พบ</label>
+          <input type="text" id="inProblem" placeholder="ระบุอาการเสีย" />
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label>กรณี (Case)</label>
+            <select id="inCase">
+              <option value="CBM">CBM</option>
+              <option value="BD">BD (Breakdown)</option>
+              <option value="">ไม่ระบุ</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>สถานะงาน</label>
+            <select id="inStatus">
+              <option value="รอดำเนินการ">รอดำเนินการ</option>
+              <option value="รับเรื่องแล้ว รอจ่ายงาน">รับเรื่องแล้ว รอจ่ายงาน</option>
+              <option value="จ่ายงานแล้ว รอซ่อม">จ่ายงานแล้ว รอซ่อม</option>
+              <option value="กำลังซ่อม">กำลังซ่อม</option>
+              <option value="รออนุมัติปิดงาน">รออนุมัติปิดงาน</option>
+              <option value="เสร็จสิ้น">เสร็จสิ้น</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">ยกเลิก</button>
+        <button type="button" class="btn btn-primary" onclick="addJob()">บันทึกข้อมูล</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STATUS_META = [
+      { key: "รอดำเนินการ", short: "รอดำเนินการ", color: "#64748b", bg: "#f1f5f9", text: "#334155" },
+      { key: "รับเรื่องแล้ว รอจ่ายงาน", short: "รับเรื่องฯ", color: "#d97706", bg: "#fef3c7", text: "#92400e" },
+      { key: "จ่ายงานแล้ว รอซ่อม", short: "จ่ายงานฯ", color: "#ea580c", bg: "#ffedd5", text: "#9a3412" },
+      { key: "กำลังซ่อม", short: "กำลังซ่อม", color: "#2563eb", bg: "#dbeafe", text: "#1e40af" },
+      { key: "รออนุมัติปิดงาน", short: "รออนุมัติฯ", color: "#7c3aed", bg: "#ede9fe", text: "#5b21b6" },
+      { key: "เสร็จสิ้น", short: "เสร็จสิ้น", color: "#059669", bg: "#d1fae5", text: "#065f46" }
+    ];
+
+    const initialCounts = [
+      { status: "เสร็จสิ้น", count: 69 },
+      { status: "จ่ายงานแล้ว รอซ่อม", count: 30 },
+      { status: "รับเรื่องแล้ว รอจ่ายงาน", count: 8 },
+      { status: "กำลังซ่อม", count: 7 },
+      { status: "รอดำเนินการ", count: 1 }
+    ];
+
+    const sampleMachines = [
+      "TJ21 - JET DYEING", "TSC3 - SCOURING MACHINE", "TDR3 - CYLINDER DRYER",
+      "JD10 - JET DYEING", "SA04 - SANFORIZING MACHINE", "TRS2 - FINAL SETTING STENTER"
+    ];
+    const sampleSections = [
+      "222-TDY", "121-DJD", "222-TPR", "121-FIN", "929-ADM",
+      "222-TFI", "222-TMU", "222-PPC", "222-TEC"
+    ];
+
+    let jobs = [];
+    let counter = 1;
+    initialCounts.forEach(item => {
+      for (let i = 0; i < item.count; i++) {
+        jobs.push({
+          date: String((counter % 28) + 1).padStart(2, "0") + "/11/2569",
+          section: sampleSections[counter % sampleSections.length],
+          machine: sampleMachines[counter % sampleMachines.length],
+          problem: "รายการซ่อมบำรุง #" + counter + " (" + item.status + ")",
+          group: counter <= 74 ? "Other" : counter <= 109 ? "Electric" : counter <= 113 ? "Utility" : "Safety",
+          caseType: counter % 6 === 0 ? "BD" : (counter % 2 === 0 ? "CBM" : ""),
+          status: item.status
+        });
+        counter++;
+      }
+    });
+
+    function normalizeStatus(raw) {
+      if (!raw) return "รอดำเนินการ";
+      const s = String(raw).trim();
+      if (s.indexOf("เสร็จ") !== -1) return "เสร็จสิ้น";
+      if (s.indexOf("อนุมัติ") !== -1) return "รออนุมัติปิดงาน";
+      if (s.indexOf("กำลัง") !== -1) return "กำลังซ่อม";
+      if (s.indexOf("จ่ายงานแล้ว") !== -1) return "จ่ายงานแล้ว รอซ่อม";
+      if (s.indexOf("รับเรื่อง") !== -1) return "รับเรื่องแล้ว รอจ่ายงาน";
+      return "รอดำเนินการ";
+    }
+
+    function populateFilters() {
+      const gSel = document.getElementById("groupFilter");
+      const sSel = document.getElementById("sectionFilter");
+      const groups = Array.from(new Set(jobs.map(j => j.group).filter(Boolean))).sort();
+      const sections = Array.from(new Set(jobs.map(j => j.section).filter(Boolean))).sort();
+
+      gSel.innerHTML = '<option value="ALL">ทั้งหมด (' + groups.length + ' กลุ่ม)</option>' +
+        groups.map(g => '<option value="' + g + '">' + g + '</option>').join("");
+      sSel.innerHTML = '<option value="ALL">ทั้งหมด (' + sections.length + ' แผนก)</option>' +
+        sections.map(s => '<option value="' + s + '">' + s + '</option>').join("");
+    }
+
+    function applyFilters() {
+      const gVal = document.getElementById("groupFilter").value;
+      const sVal = document.getElementById("sectionFilter").value;
+      const stVal = document.getElementById("statusFilter").value;
+
+      const filtered = jobs.filter(j =>
+        (gVal === "ALL" || j.group === gVal) &&
+        (sVal === "ALL" || j.section === sVal) &&
+        (stVal === "ALL" || j.status === stVal)
+      );
+      renderAll(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById("groupFilter").value = "ALL";
+      document.getElementById("sectionFilter").value = "ALL";
+      document.getElementById("statusFilter").value = "ALL";
+      applyFilters();
+    }
+
+    function renderAll(data) {
+      const total = data.length;
+      const counts = {};
+      STATUS_META.forEach(s => counts[s.key] = 0);
+      data.forEach(j => {
+        const st = normalizeStatus(j.status);
+        counts[st] = (counts[st] || 0) + 1;
+      });
+
+      // KPI Calculation
+      const baseline = 159;
+      const diffPct = (((total - baseline) / baseline) * 100).toFixed(1);
+      const isPass = total <= 151;
+      document.getElementById("kpiResult").innerHTML =
+        '<div class="lbl">ผลเทียบฐาน (' + total + ' vs 159)</div>' +
+        '<div class="val ' + (isPass ? 'text-pass' : 'text-fail') + '">' +
+        diffPct + '% (' + (isPass ? 'ผ่านเกณฑ์ KPI' : 'เกินเป้าหมาย') + ')</div>';
+
+      // Summary Cards
+      let cardsHtml =
+        '<div class="stat-card total-card">' +
+          '<div class="st-title">งานทั้งหมด</div>' +
+          '<div class="st-num">' + total + '</div>' +
+          '<div class="st-pct">100.0%</div>' +
+        '</div>';
+
+      STATUS_META.forEach(st => {
+        const c = counts[st.key] || 0;
+        const pct = total > 0 ? ((c / total) * 100).toFixed(1) : "0.0";
+        cardsHtml +=
+          '<div class="stat-card">' +
+            '<div class="st-title">' + st.key + '</div>' +
+            '<div class="st-num">' + c + '</div>' +
+            '<div class="st-pct" style="color:' + st.color + '">' + pct + '%</div>' +
+          '</div>';
+      });
+      document.getElementById("summaryCards").innerHTML = cardsHtml;
+      document.getElementById("chartTotalLabel").innerText = "รวม " + total + " งาน";
+
+      // Table
+      document.getElementById("tableCount").innerText = total;
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = data.map(j => {
+        const meta = STATUS_META.find(m => m.key === j.status) || STATUS_META[0];
+        return '<tr>' +
+          '<td>' + (j.date || '-') + '</td>' +
+          '<td><strong>' + (j.section || '-') + '</strong></td>' +
+          '<td>' + (j.machine || '-') + '</td>' +
+          '<td>' + (j.problem || '-') + '</td>' +
+          '<td>' + (j.group || '-') + '</td>' +
+          '<td>' + (j.caseType || '-') + '</td>' +
+          '<td><span class="badge" style="background:' + meta.bg + ';color:' + meta.text + '">' + j.status + '</span></td>' +
+        '</tr>';
+      }).join("");
+
+      drawStatusChart(counts);
+      drawMonthlyChart(total);
+    }
+
+    function setupCanvas(canvas) {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      return { ctx, w: rect.width, h: rect.height };
+    }
+
+    function drawStatusChart(counts) {
+      const canvas = document.getElementById("statusCanvas");
+      const { ctx, w, h } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = { top: 24, right: 16, bottom: 42, left: 38 };
+      const plotW = w - pad.left - pad.right;
+      const plotH = h - pad.top - pad.bottom;
+
+      const vals = STATUS_META.map(s => counts[s.key] || 0);
+      const maxVal = Math.max(10, Math.ceil(Math.max(...vals) * 1.2));
+
+      // Grid lines
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.fillStyle = "#64748b";
+      ctx.font = "11px sans-serif";
+      ctx.textAlign = "right";
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (plotH * i) / 4;
+        const v = Math.round(maxVal * (1 - i / 4));
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(w - pad.right, y);
+        ctx.stroke();
+        ctx.fillText(v, pad.left - 6, y + 4);
+      }
+
+      // Bars
+      const slotW = plotW / STATUS_META.length;
+      const barW = Math.min(44, slotW * 0.56);
+      STATUS_META.forEach((st, idx) => {
+        const val = counts[st.key] || 0;
+        const barH = (val / maxVal) * plotH;
+        const x = pad.left + idx * slotW + (slotW - barW) / 2;
+        const y = pad.top + plotH - barH;
+
+        ctx.fillStyle = st.color;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(x, y, barW, barH, [5, 5, 0, 0]) : ctx.rect(x, y, barW, barH);
+        ctx.fill();
+
+        ctx.fillStyle = "#1e293b";
+        ctx.font = "bold 12px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(val, x + barW / 2, y - 6);
+
+        ctx.fillStyle = "#475569";
+        ctx.font = "11px sans-serif";
+        ctx.fillText(st.short, x + barW / 2, h - 14);
+      });
+    }
+
+    function drawMonthlyChart(currentTotal) {
+      const canvas = document.getElementById("monthlyCanvas");
+      const { ctx, w, h } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+
+      const months = ["Apr'26", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar"];
+      const actuals = [54, 76, 129, 145, 137, 117, null, currentTotal, null, null, null, null];
+      const maxVal = 200;
+
+      const pad = { top: 28, right: 16, bottom: 36, left: 38 };
+      const plotW = w - pad.left - pad.right;
+      const plotH = h - pad.top - pad.bottom;
+
+      // Grid
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.fillStyle = "#64748b";
+      ctx.font = "11px sans-serif";
+      ctx.textAlign = "right";
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (plotH * i) / 4;
+        const v = Math.round(maxVal * (1 - i / 4));
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(w - pad.right, y);
+        ctx.stroke();
+        ctx.fillText(v, pad.left - 6, y + 4);
+      }
+
+      // Bars
+      const slotW = plotW / months.length;
+      const barW = Math.min(24, slotW * 0.58);
+      months.forEach((m, idx) => {
+        const val = actuals[idx];
+        const cx = pad.left + idx * slotW + slotW / 2;
+        if (val !== null) {
+          const barH = (val / maxVal) * plotH;
+          const y = pad.top + plotH - barH;
+          ctx.fillStyle = idx === 7 ? "#00338D" : "#3b82f6";
+          ctx.fillRect(cx - barW / 2, y, barW, barH);
+
+          ctx.fillStyle = "#1e293b";
+          ctx.font = "bold 10px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(val, cx, y - 4);
+        }
+        ctx.fillStyle = "#475569";
+        ctx.font = "10px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(m, cx, h - 12);
+      });
+
+      // Baseline 159 dashed line
+      const y159 = pad.top + plotH * (1 - 159 / maxVal);
+      ctx.save();
+      ctx.strokeStyle = "#64748b";
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, y159);
+      ctx.lineTo(w - pad.right, y159);
+      ctx.stroke();
+      ctx.restore();
+
+      // Target 151 solid red line
+      const y151 = pad.top + plotH * (1 - 151 / maxVal);
+      ctx.strokeStyle = "#dc2626";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, y151);
+      ctx.lineTo(w - pad.right, y151);
+      ctx.stroke();
+
+      // Legend
+      ctx.font = "11px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#64748b";
+      ctx.fillText("--- ฐานเดิม (159)", pad.left + 6, 14);
+      ctx.fillStyle = "#dc2626";
+      ctx.fillText("— Target ≤151 (-5%)", pad.left + 115, 14);
+    }
+
+    // CSV Parser
+    function parseCSVLine(line) {
+      const result = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          result.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur.trim());
+      return result;
+    }
+
+    document.getElementById("fileInput").addEventListener("change", function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const text = evt.target.result;
+        const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+        let headerIdx = lines.findIndex(l => l.indexOf("Section") !== -1 || l.indexOf("Status") !== -1);
+        if (headerIdx === -1) headerIdx = 0;
+
+        const headers = parseCSVLine(lines[headerIdx]);
+        const idxDate = headers.findIndex(h => h === "Date" || h === "วันที่");
+        const idxSec = headers.findIndex(h => h === "Section" || h === "แผนก");
+        const idxMac = headers.findIndex(h => h === "Machine" || h === "ชื่อเครื่อง");
+        const idxProb = headers.findIndex(h => h === "Problem" || h.indexOf("ปัญหา") !== -1);
+        const idxGrp = headers.findIndex(h => h === "Group" || h === "กลุ่ม");
+        const idxCase = headers.findIndex(h => h === "Case" || h === "กรณี");
+        const idxStat = headers.findIndex(h => h === "Status" || h === "สถานะ");
+
+        const parsed = [];
+        for (let i = headerIdx + 1; i < lines.length; i++) {
+          const cols = parseCSVLine(lines[i]);
+          const rawStatus = idxStat !== -1 ? cols[idxStat] : cols[cols.length - 1];
+          const rawDate = idxDate !== -1 ? cols[idxDate] : cols[0];
+          if (!rawStatus || rawDate === "วันที่" || rawStatus === "สถานะ") continue;
+          parsed.push({
+            date: rawDate || "",
+            section: idxSec !== -1 ? cols[idxSec] : "",
+            machine: idxMac !== -1 ? cols[idxMac] : "",
+            problem: idxProb !== -1 ? cols[idxProb] : "",
+            group: (idxGrp !== -1 && cols[idxGrp]) ? cols[idxGrp] : "Other",
+            caseType: idxCase !== -1 ? cols[idxCase] : "",
+            status: normalizeStatus(rawStatus)
+          });
+        }
+
+        if (parsed.length > 0) {
+          jobs = parsed;
+          populateFilters();
+          applyFilters();
+          alert("นำเข้าข้อมูลสำเร็จจำนวน " + parsed.length + " รายการ");
+        } else {
+          alert("ไม่พบข้อมูลสถานะงานซ่อม กรุณาบันทึกไฟล์ Excel เป็น CSV (UTF-8) แล้วลองอีกครั้ง");
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    });
+
+    function openModal() { document.getElementById("addModal").classList.add("open"); }
+    function closeModal() { document.getElementById("addModal").classList.remove("open"); }
+
+    function addJob() {
+      jobs.unshift({
+        date: document.getElementById("inDate").value,
+        section: document.getElementById("inSection").value || "222-TDY",
+        machine: document.getElementById("inMachine").value || "-",
+        problem: document.getElementById("inProblem").value || "-",
+        group: document.getElementById("inGroup").value,
+        caseType: document.getElementById("inCase").value,
+        status: document.getElementById("inStatus").value
+      });
+      populateFilters();
+      applyFilters();
+      closeModal();
+    }
+
+    function exportCSV() {
+      const bom = "\uFEFF";
+      const header = "Date,Section,Machine,Problem,Group,Case,Status\n";
+      const rows = jobs.map(j =>
+        [j.date, j.section, j.machine, j.problem, j.group, j.caseType, j.status]
+          .map(v => '"' + String(v || "").replace(/"/g, '""') + '"').join(",")
+      ).join("\n");
+      const blob = new Blob([bom + header + rows], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "TORAY_KPI_Repair.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener("resize", applyFilters);
+    populateFilters();
+    applyFilters();
+  </script>
+</body>
+</html>
