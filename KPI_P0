@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TORAY - KPI งานซ่อม</title>
+  <script src="https://tailwindcss.com"></script>
+  <script src="https://jsdelivr.net"></script>
+  <script src="https://jsdelivr.net"></script>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body { font-family: 'Prompt', sans-serif; background-color: #f0f4f8; }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-[#00338D] to-[#0052CC] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <div class="bg-white text-[#00338D] font-extrabold tracking-widest text-xl px-3 py-1 rounded shadow-sm select-none">
+          TORAY
+        </div>
+        <div class="h-6 w-px bg-blue-300/40"></div>
+        <h1 class="text-lg sm:text-xl font-semibold tracking-wide">KPI งานซ่อม</h1>
+      </div>
+      <div class="flex items-center space-x-2">
+        <label class="cursor-pointer bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-white/20">
+          <span>📂 นำเข้า Excel / CSV</span>
+          <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" class="hidden" />
+        </label>
+        <button onclick="openModal()" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-lg shadow transition">
+          + เพิ่มงานซ่อม
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Filter & KPI Target Bar -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">กลุ่มงาน (Group)</label>
+          <select id="groupFilter" onchange="applyFilters()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="ALL">ทั้งหมด (All Groups)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">แผนก (Section)</label>
+          <select id="sectionFilter" onchange="applyFilters()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="ALL">ทั้งหมด (All Sections)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">สถานะ (Status)</label>
+          <select id="statusFilter" onchange="applyFilters()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="ALL">ทุกสถานะ</option>
+            <option value="รอดำเนินการ">รอดำเนินการ</option>
+            <option value="รับเรื่องแล้ว รอจ่ายงาน">รับเรื่องแล้ว รอจ่ายงาน</option>
+            <option value="จ่ายงานแล้ว รอซ่อม">จ่ายงานแล้ว รอซ่อม</option>
+            <option value="กำลังซ่อม">กำลังซ่อม</option>
+            <option value="รออนุมัติปิดงาน">รออนุมัติปิดงาน</option>
+            <option value="เสร็จสิ้น">เสร็จสิ้น</option>
+          </select>
+        </div>
+        <div class="pt-4">
+          <button onclick="resetFilters()" class="text-xs text-blue-600 hover:underline px-2 py-1">ล้างตัวกรอง</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 bg-blue-50/80 border border-blue-200 rounded-lg px-4 py-2.5">
+        <div>
+          <div class="text-xs text-slate-500">ฐาน Breakdown เดิม/เดือน</div>
+          <div class="font-bold text-slate-800">159 งาน</div>
+        </div>
+        <div class="h-8 w-px bg-blue-200"></div>
+        <div>
+          <div class="text-xs text-slate-500">เป้าหมาย (ลดลง &gt; 5%)</div>
+          <div class="font-bold text-[#00338D]">≤ 151 งาน/เดือน</div>
+        </div>
+        <div class="h-8 w-px bg-blue-200"></div>
+        <div id="kpiBadge"></div>
+      </div>
+    </div>
+
+    <!-- 7 Status Summary Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3" id="summaryCards"></div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-semibold text-slate-800">สัดส่วนสถานะงานซ่อมปัจจุบัน (6 สถานะ)</h2>
+          <span class="text-xs text-slate-400" id="chartTotalLabel">รวม 115 งาน</span>
+        </div>
+        <div class="h-64">
+          <canvas id="statusChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-semibold text-slate-800">ติดตามผล KPI รายเดือน (Apr'26 – Mar)</h2>
+          <span class="text-xs text-emerald-600 font-medium">Target: Less than -5% (≤151)</span>
+        </div>
+        <div class="h-64">
+          <canvas id="monthlyChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <h2 class="font-semibold text-slate-800">รายการแจ้งซ่อมบำรุงเครื่องจักร (<span id="tableCount">0</span> รายการ)</h2>
+        <button onclick="exportCSV()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-3 py-1.5 rounded-lg border border-slate-300 transition">
+          ⬇ ส่งออก CSV
+        </button>
+      </div>
+      <div class="overflow-x-auto max-h-[420px]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead class="bg-slate-100 text-slate-600 sticky top-0 z-10 text-xs uppercase">
+            <tr>
+              <th class="py-3 px-4 border-b">วันที่</th>
+              <th class="py-3 px-4 border-b">แผนก</th>
+              <th class="py-3 px-4 border-b">เครื่องจักร</th>
+              <th class="py-3 px-4 border-b">ปัญหาที่พบ</th>
+              <th class="py-3 px-4 border-b">กลุ่มงาน</th>
+              <th class="py-3 px-4 border-b">กรณี</th>
+              <th class="py-3 px-4 border-b">สถานะ</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal เพิ่มรายการ -->
+  <div id="addModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 class="text-lg font-bold text-[#00338D]">เพิ่มรายการแจ้งซ่อมใหม่</h3>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-slate-600 mb-1">วันที่</label>
+          <input type="text" id="inDate" value="30/11/2569" class="w-full border rounded-lg px-3 py-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-600 mb-1">แผนก (Section)</label>
+            <input type="text" id="inSection" placeholder="เช่น 222-TDY" class="w-full border rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-slate-600 mb-1">กลุ่มงาน (Group)</label>
+            <select id="inGroup" class="w-full border rounded-lg px-3 py-2">
+              <option value="Other">Other</option>
+              <option value="Electric">Electric</option>
+              <option value="Utility">Utility</option>
+              <option value="Safety">Safety</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-slate-600 mb-1">ชื่อเครื่องจักร</label>
+          <input type="text" id="inMachine" placeholder="เช่น TJ09 - JET DYEING" class="w-full border rounded-lg px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-slate-600 mb-1">ปัญหาที่พบ</label>
+          <input type="text" id="inProblem" placeholder="ระบุอาการเสีย" class="w-full border rounded-lg px-3 py-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-600 mb-1">กรณี (Case)</label>
+            <select id="inCase" class="w-full border rounded-lg px-3 py-2">
+              <option value="CBM">CBM</option>
+              <option value="BD">BD (Breakdown)</option>
+              <option value="">ไม่ระบุ</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-600 mb-1">สถานะงาน</label>
+            <select id="inStatus" class="w-full border rounded-lg px-3 py-2">
+              <option value="รอดำเนินการ">รอดำเนินการ</option>
+              <option value="รับเรื่องแล้ว รอจ่ายงาน">รับเรื่องแล้ว รอจ่ายงาน</option>
+              <option value="จ่ายงานแล้ว รอซ่อม">จ่ายงานแล้ว รอซ่อม</option>
+              <option value="กำลังซ่อม">กำลังซ่อม</option>
+              <option value="รออนุมัติปิดงาน">รออนุมัติปิดงาน</option>
+              <option value="เสร็จสิ้น">เสร็จสิ้น</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal()" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg">ยกเลิก</button>
+        <button onclick="addJob()" class="px-4 py-2 text-sm bg-[#00338D] text-white rounded-lg hover:bg-blue-800">บันทึกข้อมูล</button>
